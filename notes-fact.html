@@ -837,7 +837,7 @@
 <ul>
 <li>分层空间被形如 $\mathbb{R}^i \times \mathbb{R}_{\geq 0}^j \times C(Z)$ 的基本开集 (又叫<strong>奇点类型</strong>) 覆盖, 其中 $Z$ 是更低维的分层空间;</li>
 <li>分层空间的态射 $f\colon C(X)\to C(Y)$ (锥点为单独一层, 锥点打到锥点) 给出链环之间的 “切映射” $Df \colon X \to Y$.</li>
-<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathsf{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathsf{Exit}(X)\to\mathsf{Exit}(Y)$.</li>
+<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathrm{Exit}(X)\to\mathrm{Exit}(Y)$.</li>
 </ul>
 <p>光滑流形的 $(1,1)$-范畴是分层空间范畴的全子范畴
 $$
@@ -874,7 +874,7 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
 <h3>1.3 条纹层</h3>
@@ -892,14 +892,14 @@ $$
 {*} + {*} &amp; \rightarrow &amp; {*}.
 \end{array}
 $$</p>
-<p>由出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
+<p>由出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
 <p><strong>定义</strong>. <strong>条纹层</strong> (striation sheaf) 的范畴
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat})
 $$
 是 $\mathsf{Strat}$ 上将前述 “特殊余极限” 变为极限图的预层构成的全子范畴.</p>
 <p>当然, 条纹层不构成意象; 事实上这个 “层条件” 不构成 Grothendieck 拓扑. (毕竟 $\mathsf{Stri} \simeq \mathsf{Cat}$ 而 $\mathsf{Cat}$ 不是 $(\infty,1)$-意象.)</p>
-<p><strong>定理</strong>. 出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
+<p><strong>定理</strong>. 出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
 <p>下面我们将定义几个 $\mathsf{Strat}$ 上的条纹层, 可视为分层空间上几种结构的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>. 在此之前引入一种一般性的构造.</p>
 <p><strong>定义</strong>. 我们定义如下条纹层, 从而定义相应的范畴:</p>
 <ul>
@@ -912,15 +912,15 @@ $$
 <li>$\mathsf{Bun}$ 的对象是分层空间, 态射是 $\Delta^1$ 上的可构造丛 (注意, 态射不仅是分层空间之间的态射, 还包含了 “配边”, 更一般地, $\mathsf{Bun}$ 的 $K$-点是分层空间的 $K$ 参数化的 “配边”;</li>
 <li>$\mathsf{Exit}$ 的对象是分层空间带一个指定的点, 态射是 $\Delta^1$ 上的可构造丛带一个截面;</li>
 </ul>
-<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathsf{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathsf{Exit}(X)\to\mathsf{Exit}$; 有拉回图
+<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathrm{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathrm{Exit}(X)\to\mathsf{Exit}$; 有拉回图
 $$
 \begin{array}{ccc}
-\mathsf{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
+\mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathsf{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
+\mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
 \end{array}
 $$</p>
-<p>特别地, $K = {*}$ 时, 我们知道 $\mathsf{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
+<p>特别地, $K = {*}$ 时, 我们知道 $\mathrm{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
 <h3>1.4 几类态射</h3>
 <p>我们定义 $\mathsf{Bun}$ 中的几类特殊的态射.</p>
 <p>下列是两种构造 $\mathsf{Bun}$ 中的态射 (即 $\Delta^1$ 上的可构造丛) 的方式:</p>
@@ -959,7 +959,7 @@ $$</p>
 <p>记 $\mathsf{Vect}^{\mathrm{inj}}$ 为实线性空间, 线性单射以及线性单射中的同伦构成的 $(\infty,1)$-范畴. 其中 $\operatorname{Hom}(\mathbb{R}^i,\mathbb{R}^j)\simeq\mathrm{O}(j) / \mathrm{O}(j-i)$.</p>
 <p>每个分层空间都给出一个函子
 $$
-T_X\colon \mathsf{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
+T_X\colon \mathrm{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
 $$
 称为其<strong>切丛</strong>. 事实上该构造关于 $X$ 有很好的函子性, 以至于可以写成 “万有出路范畴” 出发的函子
 $$
@@ -976,7 +976,7 @@ $$
 \begin{array}{ccc}
  &amp;  &amp; \mathcal B \\
  &amp; \nearrow &amp; \downarrow \\
-\mathsf{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
+\mathrm{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
 \end{array}
 $$
 定义 $\mathcal B$-分层空间的范畴为
@@ -1029,7 +1029,7 @@ $$
 <p>$$
   \mathrm{sfr}_n (V) = \{V\hookrightarrow \mathbb R^n\}.
 $$</p>
-<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathsf{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
+<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathrm{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
 <p>一般而言, 稳固 $n$-标架既不能确保存在变标架, 也不能确保其唯一.</p>
 <h4>稳固切结构与变标架的关系</h4>
 <h2>3 圆盘</h2>
@@ -1072,7 +1072,7 @@ $$
 \langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}.
 $$</p>
 <img src="/assets/cellular-realization.svg" alt="450" width="300" style="display:block; margin:auto;">
-<p>注意这个函子不是全忠实的, 也不是本质满的.</p>
+<p>注意这个函子不是全忠实的 (见作者的勘误), 也不是本质满的.</p>
 <h2>4 分解同调</h2>
 <h3>4.2</h3>
 <p><strong>引理</strong>. 函子 $\Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>
@@ -1122,11 +1122,17 @@ $$</p>
 <h3>配边假设与缠结假设</h3>
 <ul>
 <li>百科页面: <span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>, <span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>, <span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边假设</a></span></li>
-<li>相关笔记: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>, <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+<li>相关笔记:
+<ul>
+<li><span class="link local"><a href="./notes-AF-cob.html" title="配边假设 (AF) [notes-AF-cob]">配边假设 (AF)</a></span></li>
+<li><span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>,</li>
+<li>(草稿) <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+</ul>
+</li>
 <li>参考文献:
 <ul>
 <li><span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis, The cobordism hypothesis</a></span></li>
-<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></li>
+<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">Ayala–Francis, The Tangle Hypothesis: Dimension 1</a></span></li>
 </ul>
 </li>
 </ul>
@@ -1137,10 +1143,74 @@ $$</p>
 <li>相关笔记: <span class="link local"><a href="./notes-manifold-diagrams.html" title="高阶范畴的流形图示 [notes-manifold-diagrams]">高阶范畴的流形图示</a></span></li>
 <li>参考文献: <span class="link local"><a href="./HeidemannMfdDiag.html" title="Manifold Diagrams for Higher Categories [HeidemannMfdDiag]">Heidemann, Manifold Diagrams for Higher Categories</a></span></li>
 </ul>
+</details></section><section class="block" data-taxon=""><details ><summary id="notes-AF-cob"><header><h1><span class="taxon"></span>配边假设 (AF) <a class="slug" href="./notes-AF-cob.html">[notes-AF-cob]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis, The cobordism hypothesis</a></span></p>
+<p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
+<h2>前置内容</h2>
+<p>本文可视为 Ayala–Francis(–Rozenblyum) <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴系列文章</a></span>的阶段性集成之作, 故在此我们梳理前面作品的主旨.</p>
+<h3>AFR1. 分层空间与范畴</h3>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisRozenblyumStrat.html" title="A stratified homotopy hypothesis [AyalaFrancisRozenblyumStrat]">Ayala–Francis–Rozenblyum, A stratified homotopy hypothesis</a></span></p>
+<p>相关笔记: <span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></p>
+<p>把<span class="link local"><a href="./单纯形范畴.html" title="单纯形范畴 [单纯形范畴]">单形</a></span>做成<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>, 从而可以<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>一大类我们关心的分层空间. 具体地, 这种分层空间称为<strong>锥光滑分层空间</strong>, 但我们简称为分层空间; 它们构成一个 $(\infty,1)$-范畴 $\mathsf{Strat}$, 其中同伦视为相等, 也就是直线 $\mathbb{R}$ 等价于一个点.</p>
+<p>嵌入函子 $\Delta\hookrightarrow\mathsf{Strat}$ 给出一个<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子, 称为<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$.</p>
+<p>反过来, 我们又可以通过 $\mathrm{Exit}$, 用分层空间去探测范畴, 给出脉函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$.</p>
+<p>进一步, 我们可以写出具体的条件判定 $\mathsf{Psh}(\mathsf{Strat})$ 的对象何时来自一个范畴; 除单纯生象的 Segal 条件和完备性 (泛等性) 外, 还有一个新的条件即锥局部性.</p>
+<p>通过这个故事, 我们可以通过定义 $\mathsf{Strat}$ 上的满足一些条件的预层来定义一个范畴. 文章用这种方法定义了两个重要的范畴, 万有出路范畴 $\mathsf{Exit}$ 与丛的分类空间 $\mathsf{Bun}$, 函子 $\mathsf{Exit} \to \mathsf{Bun}$ 即万有的可构造丛, 每个可构造丛 $X \to K$ 都给出拉回图
+$$
+\begin{array}{ccc}
+\mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
+\downarrow &amp;  &amp; \downarrow \\
+\mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
+\end{array}
+$$</p>
+<h3>范畴的分解同调</h3>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisRozenblyumI.html" title="Factorization homology I: higher categories [AyalaFrancisRozenblyumI]">Ayala–Francis–Rozenblyum, Factorization homology I: higher categories</a></span></p>
+<p>相关笔记: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
+<p>胞腔实现函子
+$$
+\langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}
+$$
+的脉函子给出
+$$
+\mathfrak C\colon (\mathsf{cDisk}_n^{\mathrm{vfr}})^{\mathrm{op}} \to \mathsf{Cat}_{(\infty,n)}\subset\mathsf{Psh}(\Theta_n),
+$$
+进而 $\mathfrak C$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子, 也即沿 $\langle - \rangle$ 的<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">右 Kan 扩张</a></span>给出函子
+$$
+\mathsf{Cat}_{(\infty,n)} \to \mathsf{Fun}(\mathsf{cDisk}_n^{\mathrm{vfr}},\mathsf{Ani}).\ (\star)
+$$</p>
+<p><strong>注</strong>. 作者在勘误中表明 $\langle - \rangle$ 一般<strong>不是</strong><span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 这就导致 $(\star)$ 的全忠实性失败.</p>
+<p>一般 $(\infty,n)$-范畴的分解同调就定义为函子
+$$
+\int \colon \mathsf{Cat}_{(\infty,n)}\to \mathsf{Fun}(\mathsf{cDisk}_n^{\mathrm{vfr}},\mathsf{Ani})\hookrightarrow \mathsf{Fun}(\mathsf{cMfd}_n^{\mathrm{vfr}},\mathsf{Ani}),
+$$
+其中后一个函子是沿 $\mathsf{cDisk}_n^{\mathrm{vfr}}\hookrightarrow\mathsf{cMfd}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">左 Kan 扩张</a></span>; 具体地,
+$$
+\int_M \mathcal C = \operatorname{colim}_{D\in\mathsf{cDisk}_n^{\mathrm{vfr}},D\to M}\operatorname{Hom}(\mathfrak C(D),\mathcal C).
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-tang-1"><header><h1><span class="taxon"></span>缠结假设 (1 维) <a class="slug" href="./notes-tang-1.html">[notes-tang-1]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>参考文献: <span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></p>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
-<p>上一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
+<p>前置:</p>
+<ul>
+<li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
+</ul>
+<h2>引言</h2>
+<p>一维<span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>说的是: 标架缠结的 $(\infty,1)$-范畴 $\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)$ 是一个对象自由生成的刚性 $\mathbb E_n$-幺半 $(\infty,1)$-范畴. 这里 “一维” 指的是</p>
+<ul>
+<li>范畴的不可逆态射阶数为 $1$;</li>
+<li>缠结的最高维数为 $1$.</li>
+</ul>
+<p>这个命题在<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半范畴</a></span>即 $\mathbb E_2$-幺半范畴的特例可以覆盖已知的 Jones 多项式和 Reshetikhin–Turaev 等纽结不变量. 由辫幺半范畴中 $\mathcal C$ 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> $V$, 可构造标架链环的不变量
+$$
+\{\text{标架链环}\} = \operatorname{Hom}_{\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)}(\varnothing,\varnothing)\overset{Z_V}{\to}\operatorname{Hom}_{\mathcal C} (1,1).
+$$
+当 $\mathcal C$ 是所谓量子群表示范畴时, 就得到 Johns–Conway 不变量.</p>
+<p>取 $n\to\infty$ 时的余极限, 可得一维<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>:
+$$
+\mathsf{Bord}_1^{\mathrm{fr}} = \operatorname{colim}\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)
+$$
+是一个对象自由生成的刚性对称幺半范畴.</p>
 <h2>1 标架缠结的拓扑模空间</h2>
 <h2>2 用 $\mathsf{Bun}$ 定义缠结 $(\infty,1)$-范畴</h2>
 <h3>2.1 $\mathcal D_{[k]}^{\mathrm{sfr}}$ 与 $\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</h3>
@@ -1209,6 +1279,16 @@ $$
 $$
 \Theta_n^{\mathrm{op}} \overset{\langle-\rangle}{\to}\mathsf{Mfd}_n^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^{n-1},-)}\mathsf{Ani}.
 $$</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="notes-tang-V"><header><h1><span class="taxon"></span>缠结假设 (分层流形版本) <a class="slug" href="./notes-tang-V.html">[notes-tang-V]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
+<p>前置:</p>
+<ul>
+<li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
+</ul>
+<p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
+<h2>回顾</h2>
+<p>回忆 $\mathsf{Strat}$ 为 (锥光滑) 分层空间的 $(\infty,1)$-范畴.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="strat-cat"><header><h1><span class="taxon"></span>分层空间与范畴 <a class="slug" href="./strat-cat.html">[strat-cat]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>参考文献:</p>
 <ul>
@@ -1218,11 +1298,11 @@ $$</p>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
 <p>下一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
 <h2>简介</h2>
-<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即 “只允许走向更高分层” 的道路构成的范畴:
+<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即只允许走向更高分层的道路构成的范畴:
 $$
-\mathsf{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
+\mathrm{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
 $$
-且在本文研究的 “锥光滑分层空间” 的子范畴上, $\mathsf{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
+且当分层空间这一概念指的是一类较规则的空间 (即锥光滑分层空间) 时, $\mathrm{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
 <p>由于上述构造, $\infty$-范畴可以用锥光滑分层空间来<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 从而视为这种分层空间的范畴上的层. 本文具体给出了一个层构成 $\infty$-范畴须满足的条件, 称之为<strong>条纹层</strong> (striation sheaves),
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat}),
@@ -1352,10 +1432,10 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
-<p><strong>命题</strong>. 函子 $\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
+<p><strong>命题</strong>. 函子 $\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
 <h2>4 条纹层</h2>
 <p>考虑函子
 $$
@@ -1369,7 +1449,7 @@ $$
     \\
     &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{st}^*\mathrm{y}(X),F)
     \\
-    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathsf{Exit}(X),F),
+    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{Exit}(X),F),
     \end{aligned}
 $$
 且

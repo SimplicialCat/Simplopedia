@@ -928,6 +928,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -1087,7 +1089,7 @@ $$</p>
 <ul>
 <li>分层空间被形如 $\mathbb{R}^i \times \mathbb{R}_{\geq 0}^j \times C(Z)$ 的基本开集 (又叫<strong>奇点类型</strong>) 覆盖, 其中 $Z$ 是更低维的分层空间;</li>
 <li>分层空间的态射 $f\colon C(X)\to C(Y)$ (锥点为单独一层, 锥点打到锥点) 给出链环之间的 “切映射” $Df \colon X \to Y$.</li>
-<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathsf{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathsf{Exit}(X)\to\mathsf{Exit}(Y)$.</li>
+<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathrm{Exit}(X)\to\mathrm{Exit}(Y)$.</li>
 </ul>
 <p>光滑流形的 $(1,1)$-范畴是分层空间范畴的全子范畴
 $$
@@ -1124,7 +1126,7 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
 <h3>1.3 条纹层</h3>
@@ -1142,14 +1144,14 @@ $$
 {*} + {*} &amp; \rightarrow &amp; {*}.
 \end{array}
 $$</p>
-<p>由出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
+<p>由出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
 <p><strong>定义</strong>. <strong>条纹层</strong> (striation sheaf) 的范畴
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat})
 $$
 是 $\mathsf{Strat}$ 上将前述 “特殊余极限” 变为极限图的预层构成的全子范畴.</p>
 <p>当然, 条纹层不构成意象; 事实上这个 “层条件” 不构成 Grothendieck 拓扑. (毕竟 $\mathsf{Stri} \simeq \mathsf{Cat}$ 而 $\mathsf{Cat}$ 不是 $(\infty,1)$-意象.)</p>
-<p><strong>定理</strong>. 出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
+<p><strong>定理</strong>. 出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
 <p>下面我们将定义几个 $\mathsf{Strat}$ 上的条纹层, 可视为分层空间上几种结构的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>. 在此之前引入一种一般性的构造.</p>
 <p><strong>定义</strong>. 我们定义如下条纹层, 从而定义相应的范畴:</p>
 <ul>
@@ -1162,15 +1164,15 @@ $$
 <li>$\mathsf{Bun}$ 的对象是分层空间, 态射是 $\Delta^1$ 上的可构造丛 (注意, 态射不仅是分层空间之间的态射, 还包含了 “配边”, 更一般地, $\mathsf{Bun}$ 的 $K$-点是分层空间的 $K$ 参数化的 “配边”;</li>
 <li>$\mathsf{Exit}$ 的对象是分层空间带一个指定的点, 态射是 $\Delta^1$ 上的可构造丛带一个截面;</li>
 </ul>
-<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathsf{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathsf{Exit}(X)\to\mathsf{Exit}$; 有拉回图
+<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathrm{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathrm{Exit}(X)\to\mathsf{Exit}$; 有拉回图
 $$
 \begin{array}{ccc}
-\mathsf{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
+\mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathsf{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
+\mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
 \end{array}
 $$</p>
-<p>特别地, $K = {*}$ 时, 我们知道 $\mathsf{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
+<p>特别地, $K = {*}$ 时, 我们知道 $\mathrm{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
 <h3>1.4 几类态射</h3>
 <p>我们定义 $\mathsf{Bun}$ 中的几类特殊的态射.</p>
 <p>下列是两种构造 $\mathsf{Bun}$ 中的态射 (即 $\Delta^1$ 上的可构造丛) 的方式:</p>
@@ -1209,7 +1211,7 @@ $$</p>
 <p>记 $\mathsf{Vect}^{\mathrm{inj}}$ 为实线性空间, 线性单射以及线性单射中的同伦构成的 $(\infty,1)$-范畴. 其中 $\operatorname{Hom}(\mathbb{R}^i,\mathbb{R}^j)\simeq\mathrm{O}(j) / \mathrm{O}(j-i)$.</p>
 <p>每个分层空间都给出一个函子
 $$
-T_X\colon \mathsf{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
+T_X\colon \mathrm{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
 $$
 称为其<strong>切丛</strong>. 事实上该构造关于 $X$ 有很好的函子性, 以至于可以写成 “万有出路范畴” 出发的函子
 $$
@@ -1226,7 +1228,7 @@ $$
 \begin{array}{ccc}
  &amp;  &amp; \mathcal B \\
  &amp; \nearrow &amp; \downarrow \\
-\mathsf{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
+\mathrm{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
 \end{array}
 $$
 定义 $\mathcal B$-分层空间的范畴为
@@ -1279,7 +1281,7 @@ $$
 <p>$$
   \mathrm{sfr}_n (V) = \{V\hookrightarrow \mathbb R^n\}.
 $$</p>
-<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathsf{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
+<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathrm{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
 <p>一般而言, 稳固 $n$-标架既不能确保存在变标架, 也不能确保其唯一.</p>
 <h4>稳固切结构与变标架的关系</h4>
 <h2>3 圆盘</h2>
@@ -1322,7 +1324,7 @@ $$
 \langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}.
 $$</p>
 <img src="/assets/cellular-realization.svg" alt="450" width="300" style="display:block; margin:auto;">
-<p>注意这个函子不是全忠实的, 也不是本质满的.</p>
+<p>注意这个函子不是全忠实的 (见作者的勘误), 也不是本质满的.</p>
 <h2>4 分解同调</h2>
 <h3>4.2</h3>
 <p><strong>引理</strong>. 函子 $\Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>

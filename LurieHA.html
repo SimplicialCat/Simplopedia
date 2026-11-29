@@ -958,6 +958,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -1146,7 +1148,7 @@ $$
 <p>对于积性模式 $\mathcal O$, 定义 $\mathcal O$-<strong>幺半范畴</strong>为 $\mathsf{Cat}$ 中的 $\mathcal O$-幺半群. 其<span class="link local"><a href="./直化.html" title="直化 [直化]">直化</a></span>为 $\mathcal O$ 上的<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">拉回纤维化</a></span> $\mathcal V\to \mathcal O$.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h3>含幺算畴</h3>
+<h2>含幺算畴</h2>
 <p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
 <p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
 <p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
@@ -1169,6 +1171,43 @@ $$
 <li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
 </ul>
 <h3>幺化</h3>
+<p>todo</p>
+<h2>广义算畴</h2>
+<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<ul>
+<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
+<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+</ul>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<ol>
+<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
+<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+</ol>
+<ul>
+<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
+<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $\mathcal O_c$ 中的 $p$-水平 (Cartesian) 提升 $\bar\alpha\colon Y\to X$.</li>
+<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+</ul>
+<h2>近似</h2>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-水平 (Cartesian) 提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-水平提升 $X\to \widetilde Y$.</li>
+<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+</ul>
+<p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
+<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+</ul>
+<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
+<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-2-mod"><header><h1><span class="taxon"></span>HADR (2) 代数与模 <a class="slug" href="./HADR-2-mod.html">[HADR-2-mod]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 3 章 Algebras and Modules over $\infty$-Operads.</p>
@@ -1295,6 +1334,55 @@ $$
 $$
 为等价.</p>
 </details></section></p>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h3>算畴 $\mathsf{BTop}(n)$</h3>
+<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+</ul>
+<h4>与 $\mathbb E_n$ 的关系</h4>
+<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathsf{BTop}(n).
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
+<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<h3>算畴 $\mathbb E_B$</h3>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义
+$$
+\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
+$$</p>
+</details></section></p>
+</details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h3>算畴 $\mathsf{BTop}(n)$</h3>
+<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+</ul>
+<h4>与 $\mathbb E_n$ 的关系</h4>
+<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathsf{BTop}(n).
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
+<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<h3>算畴 $\mathbb E_B$</h3>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义
+$$
+\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-Ek"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h3>算畴 $\mathbb E_k$</h3>
 <p>固定一个自然数 $k$, 记 $\square^k = (-1,1)^k$ 为 $k$ 维开方块. 开方块之间的<strong>平直嵌入</strong> (rectilinear embedding) 是形如 $(x_1,\cdots,x_k)\mapsto (a_1x_1+b_1,\cdots)$ ($a_i &gt; 0$) 的嵌入. 对于有限集 $S$ 与嵌入 $f\colon \square^k\times S\to \square^k$, 若 $f$ 在每个分支上为平直嵌入, 也称 $f$ 为平直嵌入.</p>
@@ -1412,6 +1500,67 @@ $$
 <p><strong>注</strong> (与平坦性和模的关系). 凝聚性有一条等价的刻画: 半惰性映射构成的模式沿源点投影平坦 (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 3.3.2.2).
 这与 <span class="link local"><a href="./BlomLoubatonRuitAlgd.html" title="Day convolution for algebraic patterns [BlomLoubatonRuitAlgd]">Blom–Loubaton–Ruit</a></span> 中的平坦性判据属于同一类 Conduché 型条件, 但作用在不同的纤维化上.
 凝聚性的用处在于模: 当 $\mathcal O$ 凝聚时, 代数 $A$ 上的模构成 $\mathcal O$ 上的算畴, 于是可以谈论模的张量积 (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 3.3.3.9).</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>含幺算畴</h2>
+<p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
+<p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
+<p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
+<p><strong>例</strong>.</p>
+<ul>
+<li>$\Gamma$ 自身是含幺算畴, 因为 $\langle 0\rangle = \varnothing$ 是零对象.</li>
+<li>$\mathbb E_0$ 是含幺算畴, 但 $\mathsf{Triv}$ 不是含幺算畴. 注意 $\mathbb E_0$ 中存在唯一的态射 $\langle 1\rangle\to\langle 0 \rangle = \varnothing$, 代表 $0$ 元运算 “取基点”, 而平凡算畴 $\mathsf{Triv}$ 中不存在这个态射.</li>
+</ul>
+<h3>不含幺算畴</h3>
+<p>考虑<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span> $\Gamma_{\mathrm{nu}}\subset\Gamma$, 一个态射 $\langle n \rangle \to \langle m \rangle$ 属于 $\Gamma_{\mathrm{nu}}$ 当且仅当其对每个 $i\in\{1,\cdots,n\}$ 指定一个<strong>非空</strong>子集 $S_i\subset\{1,\cdots,m\}$.</p>
+<p>注意 $\Gamma_{\mathrm{nu}} \simeq \mathsf{Surj}^{\mathrm{op}}$ 为有限集与满射构成的范畴的反范畴.</p>
+<p>对任意算畴 $\mathcal O \to \Gamma$, 定义其<strong>去幺化</strong>为代数模式
+$$
+\mathcal O_{\mathrm{nu}} = \mathcal O \times_{\Gamma} \Gamma_{\mathrm{nu}}.
+$$
+注意</p>
+<ul>
+<li>$\mathcal O_{\mathrm{nu}}$ 的对象, 基本对象和惰性映射都原封不动地继承自 $\mathcal O$.</li>
+<li>$\mathcal O_{\mathrm{nu}}$ 中被去掉的态射是 $\mathcal O$ 中将某些颜色变为空的态射.</li>
+<li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
+</ul>
+<h3>幺化</h3>
+<p>todo</p>
+<h2>广义算畴</h2>
+<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<ul>
+<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
+<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+</ul>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<ol>
+<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
+<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+</ol>
+<ul>
+<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
+<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $\mathcal O_c$ 中的 $p$-水平 (Cartesian) 提升 $\bar\alpha\colon Y\to X$.</li>
+<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+</ul>
+<h2>近似</h2>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-水平 (Cartesian) 提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-水平提升 $X\to \widetilde Y$.</li>
+<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+</ul>
+<p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
+<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+</ul>
+<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
+<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-ope"><header><h1><span class="taxon"></span>HADR - 算畴 <a class="slug" href="./HADR-ope.html">[HADR-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>对称算畴</h2>
 <h3>引子: 代数模式 $\mathrm{Assoc}$</h3>
@@ -1469,6 +1618,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -2379,7 +2530,8 @@ $$</p>
 <li>给定 $X \in \mathcal P_N$, $Y\in\mathcal P_M$ 以及 $\mathcal O$ 中的态射 $f\colon N\to M$,
 $$
    \operatorname{Hom}^f(X,Y) \simeq \operatorname{lim}_{g\colon E\rightarrowtail N}\operatorname{Hom}^{fg}(g^*X,Y).
-$$</li>
+$$
+这个条件又可表述为: $X$ 是其中所有基本对象 (即所有 $g\colon E \rightarrowtail N$ 给出的水平提升 $g^* X\rightarrowtail X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$p$-余极限</a></span>.</li>
 </ul>
 <p>弱 Segal 纤维化之间的态射是保持惰性映射的水平提升的态射.</p>
 <h3>通过分层树的代数模式</h3>

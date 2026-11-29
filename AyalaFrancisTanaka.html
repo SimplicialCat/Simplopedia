@@ -864,11 +864,17 @@
 <h3>配边假设与缠结假设</h3>
 <ul>
 <li>百科页面: <span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>, <span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>, <span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边假设</a></span></li>
-<li>相关笔记: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>, <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+<li>相关笔记:
+<ul>
+<li><span class="link local"><a href="./notes-AF-cob.html" title="配边假设 (AF) [notes-AF-cob]">配边假设 (AF)</a></span></li>
+<li><span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>,</li>
+<li>(草稿) <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+</ul>
+</li>
 <li>参考文献:
 <ul>
 <li><span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis, The cobordism hypothesis</a></span></li>
-<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></li>
+<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">Ayala–Francis, The Tangle Hypothesis: Dimension 1</a></span></li>
 </ul>
 </li>
 </ul>
@@ -888,11 +894,11 @@
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
 <p>下一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
 <h2>简介</h2>
-<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即 “只允许走向更高分层” 的道路构成的范畴:
+<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即只允许走向更高分层的道路构成的范畴:
 $$
-\mathsf{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
+\mathrm{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
 $$
-且在本文研究的 “锥光滑分层空间” 的子范畴上, $\mathsf{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
+且当分层空间这一概念指的是一类较规则的空间 (即锥光滑分层空间) 时, $\mathrm{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
 <p>由于上述构造, $\infty$-范畴可以用锥光滑分层空间来<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 从而视为这种分层空间的范畴上的层. 本文具体给出了一个层构成 $\infty$-范畴须满足的条件, 称之为<strong>条纹层</strong> (striation sheaves),
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat}),
@@ -1022,10 +1028,10 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
-<p><strong>命题</strong>. 函子 $\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
+<p><strong>命题</strong>. 函子 $\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
 <h2>4 条纹层</h2>
 <p>考虑函子
 $$
@@ -1039,7 +1045,7 @@ $$
     \\
     &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{st}^*\mathrm{y}(X),F)
     \\
-    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathsf{Exit}(X),F),
+    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{Exit}(X),F),
     \end{aligned}
 $$
 且

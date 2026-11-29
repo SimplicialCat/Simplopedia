@@ -1455,7 +1455,27 @@ $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-tang-1"><header><h1><span class="taxon"></span>缠结假设 (1 维) <a class="slug" href="./notes-tang-1.html">[notes-tang-1]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>参考文献: <span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></p>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
-<p>上一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
+<p>前置:</p>
+<ul>
+<li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
+</ul>
+<h2>引言</h2>
+<p>一维<span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>说的是: 标架缠结的 $(\infty,1)$-范畴 $\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)$ 是一个对象自由生成的刚性 $\mathbb E_n$-幺半 $(\infty,1)$-范畴. 这里 “一维” 指的是</p>
+<ul>
+<li>范畴的不可逆态射阶数为 $1$;</li>
+<li>缠结的最高维数为 $1$.</li>
+</ul>
+<p>这个命题在<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半范畴</a></span>即 $\mathbb E_2$-幺半范畴的特例可以覆盖已知的 Jones 多项式和 Reshetikhin–Turaev 等纽结不变量. 由辫幺半范畴中 $\mathcal C$ 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> $V$, 可构造标架链环的不变量
+$$
+\{\text{标架链环}\} = \operatorname{Hom}_{\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)}(\varnothing,\varnothing)\overset{Z_V}{\to}\operatorname{Hom}_{\mathcal C} (1,1).
+$$
+当 $\mathcal C$ 是所谓量子群表示范畴时, 就得到 Johns–Conway 不变量.</p>
+<p>取 $n\to\infty$ 时的余极限, 可得一维<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>:
+$$
+\mathsf{Bord}_1^{\mathrm{fr}} = \operatorname{colim}\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)
+$$
+是一个对象自由生成的刚性对称幺半范畴.</p>
 <h2>1 标架缠结的拓扑模空间</h2>
 <h2>2 用 $\mathsf{Bun}$ 定义缠结 $(\infty,1)$-范畴</h2>
 <h3>2.1 $\mathcal D_{[k]}^{\mathrm{sfr}}$ 与 $\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</h3>
@@ -1588,10 +1608,11 @@ $$
 </ul>
 <p><strong>命题</strong>. 范畴 $\mathbf{B}^n \mathsf{Tang}_{k}^{\mathbb{R}^n}$ 是一个基点的<span class="link local"><a href="./完全可对偶对象.html" title="完全可对偶对象 [完全可对偶对象]">完全可伴随</a></span> $n$ 阶自同态所<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由</a></span>生成的 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,n+k)$-范畴</a></span>.</p>
 <h3>一般背景流形的版本</h3>
+<p>设 $V$ 为 $n$ 维 $(n+k)$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架流形</a></span>.</p>
 <p>缠结范畴 $\mathsf{Tang}_k^{\mathbb{R}^n}$ 可视为范畴 $\mathsf{Tang}_k^{V}$ 在 $V = \mathbb{R}^n$ 的特例. 其大致描述如下:</p>
 <ul>
 <li>$\mathsf{Tang}_k^{V}$ 的对象为 $V$ 的 $0$ 维 $k$-标架紧子流形;</li>
-<li>一般地, $\mathsf{Tang}_k^{V}$ 的 $i\leq k$ 阶态射为 $V\times\mathbb{R}^i$ 中的 $k$-标架紧子流形;</li>
+<li>一般地, $\mathsf{Tang}_k^{V}$ 的 $i\leq k$ 阶态射为 $V\times\mathbb{R}^i$ 中的 $i$ 维 $k$-标架紧子流形;</li>
 </ul>
 <p>很明显, $\mathsf{Tang}_k^{V}$ 具有 <span class="link local"><a href="./E_M-算畴.html" title="E_M-算畴 [E_M-算畴]">$\mathbb E_V$</a></span>-结构.</p>
 <h3>与配边假设的关系</h3>

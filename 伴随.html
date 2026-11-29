@@ -1057,6 +1057,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -1722,6 +1724,10 @@ $$
 $$
 \int_{c\in \mathcal C} F(c) \times \operatorname{Hom}_{\mathcal C}(-,X) \simeq F(X).
 $$</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="依值积"><header><h1><span class="taxon"></span>依值积 <a class="slug" href="./依值积.html">[依值积]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span>, <span class="link local"><a href="./类型论.html" title="类型论 [类型论]">类型论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p>依值积的直观是<span class="link local"><a href="./依值类型.html" title="依值类型 [依值类型]">依值类型</a></span>中所有类型的积, <span class="link local"><a href="./范畴语义.html" title="范畴语义 [范畴语义]">范畴语义</a></span>是<span class="link local"><a href="./拉回.html" title="拉回 (范畴论) [拉回]">拉回</a></span>的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">右伴随</a></span>.</p>
+<h2>例</h2>
 </details></section><section class="block" data-taxon=""><details ><summary id="充实范畴上的模"><header><h1><span class="taxon"></span>充实范畴上的模 <a class="slug" href="./充实范畴上的模.html">[充实范畴上的模]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
 <p><span class="link local"><a href="./结合代数.html" title="结合代数 [结合代数]">结合代数</a></span>可视为单对象<span class="link local"><a href="./充实范畴.html" title="充实范畴 [充实范畴]">充实范畴</a></span>. <strong>充实范畴上的模</strong>是结合代数上的模和<span class="link local"><a href="./预层.html" title="预层 [预层]">预层</a></span>的共同的推广.</p>
@@ -3344,8 +3350,8 @@ $$
 $$
 \{(M\subset V\times\mathbb{R}^n,\{t^1_{0} &lt; \cdots &lt; t^1_{k_1}\},\cdots,\{t^n_0 &lt; \cdots &lt; t^n_{k_n}\})\},
 $$
-其中 $M\subset V\times\mathbb{R}^n$ 为 $n$ 维标架流形, 投影 $M \to \mathbb{R}^n$ 为紧合映射, 其临界值避开所选的坐标点. 直观上它是随 $n$ 个参数变化的一族 $V$ 中的嵌入紧子流形, 并且每个参数各有一些关键节点, 在这些节点附近这个子流形的变化是平缓的.</p>
-<p>这样一个元素可理解为用网格形对 $n$-范畴 $\mathsf{PreBord}_n^{V,\mathrm{fr}}$ 的一个<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 而我们完全可以想象不限于网格的形状, 因为本质的要求只是某种横截性.</p>
+其中 $M\subset V\times\mathbb{R}^n$ 为 $n$ 维标架流形 (根据其它场合的需要还可能要求具有其它结构), 投影 $M \to \mathbb{R}^n$ 为紧合映射, 其临界值避开所选的坐标点. 直观上它是随 $n$ 个参数变化的一族 $V$ 中的嵌入紧子流形, 并且每个参数各有一些关键节点, 在这些节点附近这个子流形的变化是平缓的.</p>
+<p>这样一个元素可理解为用网格形对 $n$-范畴 $\mathsf{PreBord}_n^{V,\mathrm{fr}}$ 的一个<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 我们完全可以想象不限于网格的形状, 因为本质的要求只是某种横截性.</p>
 <p>令
 $$
 \mathsf{PreBord}_n^{\mathrm{fr}} := \operatorname{colim}_{V\subset\mathbb{R}^{\infty}} \mathsf{PreBord}_n^{V,\mathrm{fr}},

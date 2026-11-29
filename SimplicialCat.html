@@ -4164,6 +4164,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -4352,7 +4354,7 @@ $$
 <p>对于积性模式 $\mathcal O$, 定义 $\mathcal O$-<strong>幺半范畴</strong>为 $\mathsf{Cat}$ 中的 $\mathcal O$-幺半群. 其<span class="link local"><a href="./直化.html" title="直化 [直化]">直化</a></span>为 $\mathcal O$ 上的<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">拉回纤维化</a></span> $\mathcal V\to \mathcal O$.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h3>含幺算畴</h3>
+<h2>含幺算畴</h2>
 <p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
 <p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
 <p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
@@ -4375,6 +4377,43 @@ $$
 <li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
 </ul>
 <h3>幺化</h3>
+<p>todo</p>
+<h2>广义算畴</h2>
+<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<ul>
+<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
+<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+</ul>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<ol>
+<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
+<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+</ol>
+<ul>
+<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
+<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $\mathcal O_c$ 中的 $p$-水平 (Cartesian) 提升 $\bar\alpha\colon Y\to X$.</li>
+<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+</ul>
+<h2>近似</h2>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-水平 (Cartesian) 提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-水平提升 $X\to \widetilde Y$.</li>
+<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+</ul>
+<p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
+<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+</ul>
+<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
+<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section></p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-2-mod"><header><h1><span class="taxon"></span>HADR (2) 代数与模 <a class="slug" href="./HADR-2-mod.html">[HADR-2-mod]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
@@ -4504,6 +4543,31 @@ $$
 $$
 为等价.</p>
 </details></section></p>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h3>算畴 $\mathsf{BTop}(n)$</h3>
+<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+</ul>
+<h4>与 $\mathbb E_n$ 的关系</h4>
+<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathsf{BTop}(n).
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
+<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<h3>算畴 $\mathbb E_B$</h3>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义
+$$
+\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
+$$</p>
+</details></section></p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-1-ope"><header><h1><span class="taxon"></span>HADR (1) 代数模式与算畴 <a class="slug" href="./HADR-1-ope.html">[HADR-1-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 2 章 $\infty$-Operads.</p>
@@ -4624,6 +4688,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -4812,7 +4878,7 @@ $$
 <p>对于积性模式 $\mathcal O$, 定义 $\mathcal O$-<strong>幺半范畴</strong>为 $\mathsf{Cat}$ 中的 $\mathcal O$-幺半群. 其<span class="link local"><a href="./直化.html" title="直化 [直化]">直化</a></span>为 $\mathcal O$ 上的<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">拉回纤维化</a></span> $\mathcal V\to \mathcal O$.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h3>含幺算畴</h3>
+<h2>含幺算畴</h2>
 <p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
 <p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
 <p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
@@ -4835,6 +4901,43 @@ $$
 <li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
 </ul>
 <h3>幺化</h3>
+<p>todo</p>
+<h2>广义算畴</h2>
+<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<ul>
+<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
+<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+</ul>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<ol>
+<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
+<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+</ol>
+<ul>
+<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
+<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $\mathcal O_c$ 中的 $p$-水平 (Cartesian) 提升 $\bar\alpha\colon Y\to X$.</li>
+<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+</ul>
+<h2>近似</h2>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-水平 (Cartesian) 提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-水平提升 $X\to \widetilde Y$.</li>
+<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+</ul>
+<p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
+<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+</ul>
+<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
+<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-2-mod"><header><h1><span class="taxon"></span>HADR (2) 代数与模 <a class="slug" href="./HADR-2-mod.html">[HADR-2-mod]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 3 章 Algebras and Modules over $\infty$-Operads.</p>
@@ -4961,6 +5064,55 @@ $$
 $$
 为等价.</p>
 </details></section></p>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h3>算畴 $\mathsf{BTop}(n)$</h3>
+<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+</ul>
+<h4>与 $\mathbb E_n$ 的关系</h4>
+<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathsf{BTop}(n).
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
+<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<h3>算畴 $\mathbb E_B$</h3>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义
+$$
+\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
+$$</p>
+</details></section></p>
+</details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h3>算畴 $\mathsf{BTop}(n)$</h3>
+<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+</ul>
+<h4>与 $\mathbb E_n$ 的关系</h4>
+<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathsf{BTop}(n).
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
+<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<h3>算畴 $\mathbb E_B$</h3>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义
+$$
+\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-Ek"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h3>算畴 $\mathbb E_k$</h3>
 <p>固定一个自然数 $k$, 记 $\square^k = (-1,1)^k$ 为 $k$ 维开方块. 开方块之间的<strong>平直嵌入</strong> (rectilinear embedding) 是形如 $(x_1,\cdots,x_k)\mapsto (a_1x_1+b_1,\cdots)$ ($a_i &gt; 0$) 的嵌入. 对于有限集 $S$ 与嵌入 $f\colon \square^k\times S\to \square^k$, 若 $f$ 在每个分支上为平直嵌入, 也称 $f$ 为平直嵌入.</p>
@@ -5176,7 +5328,7 @@ $$
 这与 <span class="link local"><a href="./BlomLoubatonRuitAlgd.html" title="Day convolution for algebraic patterns [BlomLoubatonRuitAlgd]">Blom–Loubaton–Ruit</a></span> 中的平坦性判据属于同一类 Conduché 型条件, 但作用在不同的纤维化上.
 凝聚性的用处在于模: 当 $\mathcal O$ 凝聚时, 代数 $A$ 上的模构成 $\mathcal O$ 上的算畴, 于是可以谈论模的张量积 (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 3.3.3.9).</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h3>含幺算畴</h3>
+<h2>含幺算畴</h2>
 <p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
 <p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
 <p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
@@ -5199,6 +5351,43 @@ $$
 <li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
 </ul>
 <h3>幺化</h3>
+<p>todo</p>
+<h2>广义算畴</h2>
+<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<ul>
+<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
+<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+</ul>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<ol>
+<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
+<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+</ol>
+<ul>
+<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
+<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $\mathcal O_c$ 中的 $p$-水平 (Cartesian) 提升 $\bar\alpha\colon Y\to X$.</li>
+<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+</ul>
+<h2>近似</h2>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-水平 (Cartesian) 提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-水平提升 $X\to \widetilde Y$.</li>
+<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+</ul>
+<p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
+<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<ul>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+</ul>
+<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
+<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-ope"><header><h1><span class="taxon"></span>HADR - 算畴 <a class="slug" href="./HADR-ope.html">[HADR-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>对称算畴</h2>
 <h3>引子: 代数模式 $\mathrm{Assoc}$</h3>
@@ -5256,6 +5445,8 @@ $$
 <p><strong>例</strong>. 记 $\mathsf{Triv} := \Gamma_{\mathrm{int}} \to \Gamma$, 称之为平凡算畴. 平凡算畴的代数就是没有任何结构的对象.</p>
 <p><strong>例</strong>. 记 $\mathbb E_0 \to \Gamma$ 为 $\Gamma$ 中 “将每个元素对应到一个至多一元子集” 的映射构成的宽子范畴, $\mathbb E_0$-代数就是<span class="link local"><a href="./带基点对象.html" title="带基点对象 [带基点对象]">带基点对象</a></span>.</p>
 <p><strong>例</strong>. $\Gamma$ 上的 Segal 纤维化 $\mathcal C \to \Gamma$, 对应于 Segal 对象 $\Gamma^{\mathrm{op}} \to \mathsf{Cat}$, 即<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (其底层范畴为 $\mathcal C_{\langle 1\rangle}$); 它也构成对称算畴.</p>
+<p><strong>例</strong>. 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$, 其 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$; 给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</p>
+<p><strong>例</strong>. $1^\sqcup = \Gamma$.</p>
 <h2>弱 Segal 纤维化</h2>
 <p><span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>之间的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>是满足如下条件的态射 $p\colon \mathcal P \to \mathcal O$:</p>
 <ul>
@@ -11496,11 +11687,17 @@ Princeton 的会议处理的正是这个问题.</p>
 <h3>配边假设与缠结假设</h3>
 <ul>
 <li>百科页面: <span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>, <span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>, <span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边假设</a></span></li>
-<li>相关笔记: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>, <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+<li>相关笔记:
+<ul>
+<li><span class="link local"><a href="./notes-AF-cob.html" title="配边假设 (AF) [notes-AF-cob]">配边假设 (AF)</a></span></li>
+<li><span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span>,</li>
+<li>(草稿) <span class="link local"><a href="./notes-tang-V.html" title="缠结假设 (分层流形版本) [notes-tang-V]">缠结假设 (分层流形版本)</a></span></li>
+</ul>
+</li>
 <li>参考文献:
 <ul>
 <li><span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis, The cobordism hypothesis</a></span></li>
-<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></li>
+<li><span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">Ayala–Francis, The Tangle Hypothesis: Dimension 1</a></span></li>
 </ul>
 </li>
 </ul>
@@ -11984,6 +12181,50 @@ $$</p>
 <li><span class="link local"><a href="./OP-DAHA-QCV.html" title="正交多项式, 双仿射 Hecke 代数与量子特征簇 [OP-DAHA-QCV]">正交多项式, 双仿射 Hecke 代数与量子特征簇</a></span> (2026 年 2 月)</li>
 <li><span class="link local"><a href="./quantumtori.html" title="量子圆环 [quantumtori]">量子圆环</a></span></li>
 </ul>
+</details></section><section class="block" data-taxon=""><details ><summary id="notes-AF-cob"><header><h1><span class="taxon"></span>配边假设 (AF) <a class="slug" href="./notes-AF-cob.html">[notes-AF-cob]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis, The cobordism hypothesis</a></span></p>
+<p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
+<h2>前置内容</h2>
+<p>本文可视为 Ayala–Francis(–Rozenblyum) <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴系列文章</a></span>的阶段性集成之作, 故在此我们梳理前面作品的主旨.</p>
+<h3>AFR1. 分层空间与范畴</h3>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisRozenblyumStrat.html" title="A stratified homotopy hypothesis [AyalaFrancisRozenblyumStrat]">Ayala–Francis–Rozenblyum, A stratified homotopy hypothesis</a></span></p>
+<p>相关笔记: <span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></p>
+<p>把<span class="link local"><a href="./单纯形范畴.html" title="单纯形范畴 [单纯形范畴]">单形</a></span>做成<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>, 从而可以<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>一大类我们关心的分层空间. 具体地, 这种分层空间称为<strong>锥光滑分层空间</strong>, 但我们简称为分层空间; 它们构成一个 $(\infty,1)$-范畴 $\mathsf{Strat}$, 其中同伦视为相等, 也就是直线 $\mathbb{R}$ 等价于一个点.</p>
+<p>嵌入函子 $\Delta\hookrightarrow\mathsf{Strat}$ 给出一个<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子, 称为<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$.</p>
+<p>反过来, 我们又可以通过 $\mathrm{Exit}$, 用分层空间去探测范畴, 给出脉函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$.</p>
+<p>进一步, 我们可以写出具体的条件判定 $\mathsf{Psh}(\mathsf{Strat})$ 的对象何时来自一个范畴; 除单纯生象的 Segal 条件和完备性 (泛等性) 外, 还有一个新的条件即锥局部性.</p>
+<p>通过这个故事, 我们可以通过定义 $\mathsf{Strat}$ 上的满足一些条件的预层来定义一个范畴. 文章用这种方法定义了两个重要的范畴, 万有出路范畴 $\mathsf{Exit}$ 与丛的分类空间 $\mathsf{Bun}$, 函子 $\mathsf{Exit} \to \mathsf{Bun}$ 即万有的可构造丛, 每个可构造丛 $X \to K$ 都给出拉回图
+$$
+\begin{array}{ccc}
+\mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
+\downarrow &amp;  &amp; \downarrow \\
+\mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
+\end{array}
+$$</p>
+<h3>范畴的分解同调</h3>
+<p>参考文献: <span class="link local"><a href="./AyalaFrancisRozenblyumI.html" title="Factorization homology I: higher categories [AyalaFrancisRozenblyumI]">Ayala–Francis–Rozenblyum, Factorization homology I: higher categories</a></span></p>
+<p>相关笔记: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
+<p>胞腔实现函子
+$$
+\langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}
+$$
+的脉函子给出
+$$
+\mathfrak C\colon (\mathsf{cDisk}_n^{\mathrm{vfr}})^{\mathrm{op}} \to \mathsf{Cat}_{(\infty,n)}\subset\mathsf{Psh}(\Theta_n),
+$$
+进而 $\mathfrak C$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子, 也即沿 $\langle - \rangle$ 的<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">右 Kan 扩张</a></span>给出函子
+$$
+\mathsf{Cat}_{(\infty,n)} \to \mathsf{Fun}(\mathsf{cDisk}_n^{\mathrm{vfr}},\mathsf{Ani}).\ (\star)
+$$</p>
+<p><strong>注</strong>. 作者在勘误中表明 $\langle - \rangle$ 一般<strong>不是</strong><span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 这就导致 $(\star)$ 的全忠实性失败.</p>
+<p>一般 $(\infty,n)$-范畴的分解同调就定义为函子
+$$
+\int \colon \mathsf{Cat}_{(\infty,n)}\to \mathsf{Fun}(\mathsf{cDisk}_n^{\mathrm{vfr}},\mathsf{Ani})\hookrightarrow \mathsf{Fun}(\mathsf{cMfd}_n^{\mathrm{vfr}},\mathsf{Ani}),
+$$
+其中后一个函子是沿 $\mathsf{cDisk}_n^{\mathrm{vfr}}\hookrightarrow\mathsf{cMfd}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">左 Kan 扩张</a></span>; 具体地,
+$$
+\int_M \mathcal C = \operatorname{colim}_{D\in\mathsf{cDisk}_n^{\mathrm{vfr}},D\to M}\operatorname{Hom}(\mathfrak C(D),\mathcal C).
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-AGKRRV"><header><h1><span class="taxon"></span>AGKRRV <a class="slug" href="./notes-AGKRRV.html">[notes-AGKRRV]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本文是 <span class="link local"><a href="./AGKRRV1.html" title="The stack of local systems with restricted variation and geometric Langlands theory with nilpotent singular support [AGKRRV1]">AGKRRV</a></span> 的阅读笔记.</p>
 <h2>观念</h2>
@@ -12948,7 +13189,7 @@ $$</p>
 <ul>
 <li>分层空间被形如 $\mathbb{R}^i \times \mathbb{R}_{\geq 0}^j \times C(Z)$ 的基本开集 (又叫<strong>奇点类型</strong>) 覆盖, 其中 $Z$ 是更低维的分层空间;</li>
 <li>分层空间的态射 $f\colon C(X)\to C(Y)$ (锥点为单独一层, 锥点打到锥点) 给出链环之间的 “切映射” $Df \colon X \to Y$.</li>
-<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathsf{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathsf{Exit}(X)\to\mathsf{Exit}(Y)$.</li>
+<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathrm{Exit}(X)\to\mathrm{Exit}(Y)$.</li>
 </ul>
 <p>光滑流形的 $(1,1)$-范畴是分层空间范畴的全子范畴
 $$
@@ -12985,7 +13226,7 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
 <h3>1.3 条纹层</h3>
@@ -13003,14 +13244,14 @@ $$
 {*} + {*} &amp; \rightarrow &amp; {*}.
 \end{array}
 $$</p>
-<p>由出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
+<p>由出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
 <p><strong>定义</strong>. <strong>条纹层</strong> (striation sheaf) 的范畴
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat})
 $$
 是 $\mathsf{Strat}$ 上将前述 “特殊余极限” 变为极限图的预层构成的全子范畴.</p>
 <p>当然, 条纹层不构成意象; 事实上这个 “层条件” 不构成 Grothendieck 拓扑. (毕竟 $\mathsf{Stri} \simeq \mathsf{Cat}$ 而 $\mathsf{Cat}$ 不是 $(\infty,1)$-意象.)</p>
-<p><strong>定理</strong>. 出路范畴函子 $\mathsf{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
+<p><strong>定理</strong>. 出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
 <p>下面我们将定义几个 $\mathsf{Strat}$ 上的条纹层, 可视为分层空间上几种结构的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>. 在此之前引入一种一般性的构造.</p>
 <p><strong>定义</strong>. 我们定义如下条纹层, 从而定义相应的范畴:</p>
 <ul>
@@ -13023,15 +13264,15 @@ $$
 <li>$\mathsf{Bun}$ 的对象是分层空间, 态射是 $\Delta^1$ 上的可构造丛 (注意, 态射不仅是分层空间之间的态射, 还包含了 “配边”, 更一般地, $\mathsf{Bun}$ 的 $K$-点是分层空间的 $K$ 参数化的 “配边”;</li>
 <li>$\mathsf{Exit}$ 的对象是分层空间带一个指定的点, 态射是 $\Delta^1$ 上的可构造丛带一个截面;</li>
 </ul>
-<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathsf{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathsf{Exit}(X)\to\mathsf{Exit}$; 有拉回图
+<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathrm{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathrm{Exit}(X)\to\mathsf{Exit}$; 有拉回图
 $$
 \begin{array}{ccc}
-\mathsf{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
+\mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathsf{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
+\mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
 \end{array}
 $$</p>
-<p>特别地, $K = {*}$ 时, 我们知道 $\mathsf{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
+<p>特别地, $K = {*}$ 时, 我们知道 $\mathrm{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
 <h3>1.4 几类态射</h3>
 <p>我们定义 $\mathsf{Bun}$ 中的几类特殊的态射.</p>
 <p>下列是两种构造 $\mathsf{Bun}$ 中的态射 (即 $\Delta^1$ 上的可构造丛) 的方式:</p>
@@ -13070,7 +13311,7 @@ $$</p>
 <p>记 $\mathsf{Vect}^{\mathrm{inj}}$ 为实线性空间, 线性单射以及线性单射中的同伦构成的 $(\infty,1)$-范畴. 其中 $\operatorname{Hom}(\mathbb{R}^i,\mathbb{R}^j)\simeq\mathrm{O}(j) / \mathrm{O}(j-i)$.</p>
 <p>每个分层空间都给出一个函子
 $$
-T_X\colon \mathsf{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
+T_X\colon \mathrm{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
 $$
 称为其<strong>切丛</strong>. 事实上该构造关于 $X$ 有很好的函子性, 以至于可以写成 “万有出路范畴” 出发的函子
 $$
@@ -13087,7 +13328,7 @@ $$
 \begin{array}{ccc}
  &amp;  &amp; \mathcal B \\
  &amp; \nearrow &amp; \downarrow \\
-\mathsf{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
+\mathrm{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
 \end{array}
 $$
 定义 $\mathcal B$-分层空间的范畴为
@@ -13140,7 +13381,7 @@ $$
 <p>$$
   \mathrm{sfr}_n (V) = \{V\hookrightarrow \mathbb R^n\}.
 $$</p>
-<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathsf{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
+<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathrm{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
 <p>一般而言, 稳固 $n$-标架既不能确保存在变标架, 也不能确保其唯一.</p>
 <h4>稳固切结构与变标架的关系</h4>
 <h2>3 圆盘</h2>
@@ -13183,7 +13424,7 @@ $$
 \langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}.
 $$</p>
 <img src="/assets/cellular-realization.svg" alt="450" width="300" style="display:block; margin:auto;">
-<p>注意这个函子不是全忠实的, 也不是本质满的.</p>
+<p>注意这个函子不是全忠实的 (见作者的勘误), 也不是本质满的.</p>
 <h2>4 分解同调</h2>
 <h3>4.2</h3>
 <p><strong>引理</strong>. 函子 $\Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>
@@ -14580,7 +14821,27 @@ $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-tang-1"><header><h1><span class="taxon"></span>缠结假设 (1 维) <a class="slug" href="./notes-tang-1.html">[notes-tang-1]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>参考文献: <span class="link local"><a href="./AyalaFrancisTangDim1.html" title="The Tangle Hypothesis: Dimension 1 [AyalaFrancisTangDim1]">The Tangle Hypothesis: Dimension 1</a></span></p>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
-<p>上一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
+<p>前置:</p>
+<ul>
+<li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
+</ul>
+<h2>引言</h2>
+<p>一维<span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>说的是: 标架缠结的 $(\infty,1)$-范畴 $\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)$ 是一个对象自由生成的刚性 $\mathbb E_n$-幺半 $(\infty,1)$-范畴. 这里 “一维” 指的是</p>
+<ul>
+<li>范畴的不可逆态射阶数为 $1$;</li>
+<li>缠结的最高维数为 $1$.</li>
+</ul>
+<p>这个命题在<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半范畴</a></span>即 $\mathbb E_2$-幺半范畴的特例可以覆盖已知的 Jones 多项式和 Reshetikhin–Turaev 等纽结不变量. 由辫幺半范畴中 $\mathcal C$ 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> $V$, 可构造标架链环的不变量
+$$
+\{\text{标架链环}\} = \operatorname{Hom}_{\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)}(\varnothing,\varnothing)\overset{Z_V}{\to}\operatorname{Hom}_{\mathcal C} (1,1).
+$$
+当 $\mathcal C$ 是所谓量子群表示范畴时, 就得到 Johns–Conway 不变量.</p>
+<p>取 $n\to\infty$ 时的余极限, 可得一维<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>:
+$$
+\mathsf{Bord}_1^{\mathrm{fr}} = \operatorname{colim}\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)
+$$
+是一个对象自由生成的刚性对称幺半范畴.</p>
 <h2>1 标架缠结的拓扑模空间</h2>
 <h2>2 用 $\mathsf{Bun}$ 定义缠结 $(\infty,1)$-范畴</h2>
 <h3>2.1 $\mathcal D_{[k]}^{\mathrm{sfr}}$ 与 $\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</h3>
@@ -14651,6 +14912,11 @@ $$
 $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-tang-V"><header><h1><span class="taxon"></span>缠结假设 (分层流形版本) <a class="slug" href="./notes-tang-V.html">[notes-tang-V]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
+<p>前置:</p>
+<ul>
+<li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
+</ul>
 <p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
 <h2>回顾</h2>
 <p>回忆 $\mathsf{Strat}$ 为 (锥光滑) 分层空间的 $(\infty,1)$-范畴.</p>
@@ -15430,12 +15696,51 @@ $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="pre-tangle"><header><h1><span class="taxon"></span>Tangle Hypothesis <a class="slug" href="./pre-tangle.html">[pre-tangle]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>In this page I collect material for my final presentation of professor Reshetikhin’s course “Knots and 3-manifolds” in 2026 fall. I try to list all essential ideas to the story. Due to the time limit, some content may not appear in the actual presentation.</p>
 <p>This page contains no AI-generated content.</p>
-<h2>The category of tangles</h2>
-<p>Given a framed manifold $V$ and a natural number $k$, we may define a $k$-category $\mathsf{Tang}_k^V$. It can be roughly described as follows.</p>
+<h2>Conventions</h2>
+<p>This talk uses the concept of $(\infty,n)$-categories. To make notation more friendly, we will just call them $n$-categories.</p>
 <ul>
-<li>An object $X$ of $\mathsf{Tang}_k^V$ is a framed compact $0$-dimensional submanifold of $V$.</li>
-<li>A $1$-morphism $X\to Y$ is a framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$.</li>
-<li>For $i \leq k$, an $i$-morphism between $(i-1)$-morphisms is an $i$-dimensional framed submanifold of $V\times [0,1]^i$ that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
+<li>A $0$-category can be thought of as a space.</li>
+<li>A $1$-category is what we usually call a category.</li>
+<li>An $n$-category can have noninvertible $i$-morphisms for $i\leq n$.</li>
+</ul>
+<p><strong>How to think of an $n$-category?</strong></p>
+<p>To me, the best way to think of an $n$-category $\mathcal C$ is as a rule that assigns every mesh the space of diagrams in $\mathcal C$ of that shape. Technically, it is a presheaf on the category of meshes.</p>
+<ul>
+<li>$\mathcal C (*)$ is the space of objects in $\mathcal C$;</li>
+<li>$\mathcal C (*\to *)$ is the space of morphisms in $\mathcal C$;</li>
+<li>$\mathcal C (\begin{array}{ccc}* &amp; \rightarrow &amp; * \\ \downarrow &amp; \Rightarrow &amp; \downarrow \\ * &amp; \rightarrow &amp; *\end{array})$ is the space of $2$-morphisms in $\mathcal C$;</li>
+<li>$\mathcal C (* \to * \to *)$ is the space of composable pairs of morphisms in $\mathcal C$;</li>
+<li>composition is given by the map $\mathcal C (*\to *\to *) \to \mathcal C (*\to *)$;</li>
+<li>etc.</li>
+</ul>
+<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms. But from the description, the composition is almost evident.</p>
+<h2>Framed submanifolds</h2>
+<p>To fully understand the statement of Tangle Hypothesis, we have to introduce the correct notion of <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framed manifolds and submanifolds</a></span>.</p>
+<p><strong>Definition</strong>. Let $n,k$ be natural numbers and let $0\leq i\leq k$. An $(n+k)$-framing on an $(n+i)$-dimensional manifold $X$ is a trivialization of $T_X\oplus\mathbb{R}^{k-i}$.</p>
+<p><strong>Definition</strong>. Let $X$ be an $(n+k)$-framed $(n+i)$-manifold and $M\subset X$ be an $i$-dimensional submanifold. A $k$-framing of $M$ is a null homotopy of the Gauss map $M\to\mathrm{Gr}_n (\mathbb{R}^{n+k})$ given by the normal bundle of $M\subset X$. Equivalently, it is a trivialization of the map $\nu_M\hookrightarrow (T_X\oplus\mathbb{R}^{k-i})|_M$ compatible with the given trivialization of $T_X\oplus\mathbb{R}^{k-i}$. The latter formulation helps to define compatibility of framings across boundaries.</p>
+<p>A framing of a submanifold is not just a trivialization of its normal bundle. For example, consider $\mathbb{R}^{1+1}$ with the usual $(1+1)$-framing and the submanifold $S^1\subset\mathbb{R}^{1+1}$. The normal bundle is trivial but the Gauss map $S^1\to\mathrm{Gr}_1 (\mathbb{R}^{1+1}) = \mathbb{R}P^1$ is not null-homotopic.</p>
+<p>Let us consider $k$-framings of a point in an $(n+k)$-framed $n$-manifold ($n,k\geq 1$). By definition, it is a null homotopy of $*\to\mathrm{Gr}_n (\mathbb{R}^{n+k})$, which is a loop. Up to equivalence there are $\pi_1\mathrm{Gr}_n (\mathbb{R}^{n+k})$ different framings.
+We have
+$$
+\pi_1 \mathrm{Gr}_n (\mathbb{R}^{n+k}) \simeq 
+\begin{cases}
+\mathbb{Z} / 2 &amp; n+k\geq 3\\
+\mathbb{Z} &amp; n+k=2
+\end{cases}
+.
+$$
+This means that in almost all cases, a framing of a point can be identified as a $+ / -$ sign, while for $n=k = 1$ a framing is labeled by an integer.</p>
+<p>If the codimension $n$ tends to infinity, then the concept of a $k$-framed submanifold converges to that of a $k$-framed manifold. This is manifest in e.g. the fact that
+$$
+\operatorname{colim}_{n\to\infty}\mathrm{Gr}_n(\mathbb{R}^{n+k}) = \mathbf{B}\mathrm{O}(k).
+$$</p>
+<h2>The category of tangles</h2>
+<p>Let $n,k$ be natural numbers.
+Given an $(n+k)$-framed $n$-manifold $V$, we may define a $k$-category $\mathsf{Tang}_k^V$. It can be roughly described as follows.</p>
+<ul>
+<li>An object $X$ of $\mathsf{Tang}_k^V$ is a $k$-framed compact $0$-dimensional submanifold of $V$.</li>
+<li>A $1$-morphism $X\to Y$ is a $k$-framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$.</li>
+<li>For $i \leq k$, an $i$-morphism between $(i-1)$-morphisms is an $i$-dimensional $k$-framed submanifold of $V\times [0,1]^i$ that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
 </ul>
 <p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$.</p>
 <img src="/assets/tangle-Tang-1-E2.svg" alt="" width="270" style="display:block; margin:auto;">
@@ -15445,7 +15750,7 @@ $$</p>
 <h2>$\mathbb E_n$-structure</h2>
 <p>We now explain the concept of an $\mathbb E_n$-structure. It is an algebraic structure where elements can be “tensored together along $\mathbb{R}^n$”.</p>
 <ul>
-<li>An $\mathbb E_1$-mondoial category is just a <strong>monoidal category</strong>: objects can be tensored together along a line (so they must be linearly ordered).</li>
+<li>An $\mathbb E_1$-monoidal category is just a <strong>monoidal category</strong>: objects can be tensored together along a line (so they must be linearly ordered).</li>
 <li>An $\mathbb E_2$-monoidal category is a <strong>braided monoidal category</strong>: objects can be tensored along a plane (so one object can travel around another in loops, resulting in nontrivial automorphisms).</li>
 <li>An $\mathbb E_n$-monoidal category ($2 &lt; n &lt; \infty$) has more structure than a braiding, but is still not symmetric in general because of higher homotopies.</li>
 <li>An $\mathbb E_\infty$-monoidal category is a <strong>symmetric monoidal category</strong>: objects can be tensored along any direction in any order.</li>
@@ -15471,8 +15776,8 @@ $$
 \mathsf{Tang}_k^{\mathbb R^n} \to \mathcal C
 $$
 sending the point $*\in\mathbb{R}^n$ to $x$. In other words, $\mathsf{Tang}_k^{\mathbb{R}^n}$ is the free rigid $\mathbb E_n$-monoidal category generated by one object.</p>
-<p>Note an interesting special case $k=0$. A $0$-category is just a space, and $\mathsf{Tang}_0^{\mathbb E_n}$ is just the free $\mathbb E_n$-monoid generated by one element.</p>
-<p>The case $k=1$ deserves some special explanation. We have not defined the <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framing</a></span> carefully, but under the correct definition, an object of $\mathsf{Tang}_1^{\mathbb{R}^1}$ is a finite set of points on $\mathbb{R}^1$, each labeled with an integer. The point with label $0$ has a left dual $(-1)$ and a right dual $(+1)$ (see the picture below), and the left and right duals are not the same.</p>
+<p>Note an interesting special case $k=0$. The space $\mathsf{Tang}_0^{\mathbb E_n}$ is just the free $\mathbb E_n$-monoid generated by one element.</p>
+<p>The case $k=1$ deserves some special explanation. By definition, an object of $\mathsf{Tang}_1^{\mathbb{R}^1}$ is a finite set of points on $\mathbb{R}^1$, each labeled with an integer. The point with label $0$ has a left dual $(-1)$ and a right dual $(+1)$ (see the picture below), and the left and right duals are not the same.</p>
 <img src="/assets/tangle-hypothesis-example-1.svg" alt="" width="450" style="display:block; margin:auto;">
 <h2>The category of (co)bordisms</h2>
 <p>The category of (co)bordisms $\mathsf{Bord}_k$ is a symmetric monoidal $k$-category.</p>
@@ -15498,6 +15803,13 @@ sending the point $*$ to $x$.</p>
 <p>Therefore, the Cobordism Hypothesis is a corollary (the limiting case) of the Tangle Hypothesis.</p>
 <h2>Ribbon categories</h2>
 <p>A ribbon category is a rigid $\mathbb E_2$-monoidal category with some extra structures.</p>
+<p>The free ribbon category generated by one object may be denoted $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$. It is analogous to $\mathsf{Tang}_1^{\mathbb{R}^2}$ but its morphisms are $1$-dimensional submanifolds in $\mathbb{R}^3$ with a trivialization of their normal bundles.</p>
+<p>Given a ribbon category $\mathcal C$, any object $x$ in $\mathcal C$ determines a unique ribbon functor
+$$
+\mathsf{Tang}_1^{\mathbb R^2,\mathrm{or}} \to \mathcal C
+$$
+sending the point $*\in\mathbb{R}^n$ to $x$.</p>
+<p>This is a consequence of the “oriented” Tangle Hypothesis.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="pro-可表函子"><header><h1><span class="taxon"></span>pro-可表函子 <a class="slug" href="./pro-可表函子.html">[pro-可表函子]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>定义</h2>
 <p>范畴 $\mathcal C$ 到 $\mathsf{Set}$ 的 <strong>pro-可表函子</strong>是 $\mathsf{Fun}(\mathcal C,\mathsf{Set})^{\mathrm{op}}$ 中<span class="link local"><a href="./可表函子.html" title="可表函子 [可表函子]">可表函子</a></span>的余滤极限, 对应 $\mathcal C$ 的 <span class="link local"><a href="./pro-对象.html" title="pro-对象 [pro-对象]">pro-对象</a></span>.</p>
@@ -15689,11 +16001,11 @@ $$</p>
 <p>合集: <span class="link local"><a href="./mfd-cat.html" title="流形与高阶范畴 [mfd-cat]">流形与高阶范畴</a></span></p>
 <p>下一集: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></p>
 <h2>简介</h2>
-<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即 “只允许走向更高分层” 的道路构成的范畴:
+<p>本文说明适当的<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>可通过所谓<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>的构造得到一个范畴, 直观上即只允许走向更高分层的道路构成的范畴:
 $$
-\mathsf{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
+\mathrm{Exit}\colon \mathsf{Strat} \to \mathsf{Cat}.
 $$
-且在本文研究的 “锥光滑分层空间” 的子范畴上, $\mathsf{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
+且当分层空间这一概念指的是一类较规则的空间 (即锥光滑分层空间) 时, $\mathrm{Exit}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
 <p>由于上述构造, $\infty$-范畴可以用锥光滑分层空间来<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 从而视为这种分层空间的范畴上的层. 本文具体给出了一个层构成 $\infty$-范畴须满足的条件, 称之为<strong>条纹层</strong> (striation sheaves),
 $$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat}),
@@ -15823,10 +16135,10 @@ $$
 <p><strong>命题</strong>.
 “出路范畴” 函子
 $$
-\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
+\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
 $$
 是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
-<p><strong>命题</strong>. 函子 $\mathsf{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
+<p><strong>命题</strong>. 函子 $\mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow\mathsf{Cat}$ 保持上节所述的 “拉开” 以及 “迭代锥” 几种推出方块.</p>
 <h2>4 条纹层</h2>
 <p>考虑函子
 $$
@@ -15840,7 +16152,7 @@ $$
     \\
     &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{st}^*\mathrm{y}(X),F)
     \\
-    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathsf{Exit}(X),F),
+    &amp; = \operatorname{Hom}_{\mathsf{Psh}(\Delta)}(\mathrm{Exit}(X),F),
     \end{aligned}
 $$
 且
@@ -20107,9 +20419,10 @@ $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="依值和"><header><h1><span class="taxon"></span>依值和 <a class="slug" href="./依值和.html">[依值和]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>相关概念</h2>
 <p><span class="link local"><a href="./依值积.html" title="依值积 [依值积]">依值积</a></span></p>
-</details></section><section class="block" data-taxon=""><details ><summary id="依值积"><header><h1><span class="taxon"></span>依值积 <a class="slug" href="./依值积.html">[依值积]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+</details></section><section class="block" data-taxon=""><details ><summary id="依值积"><header><h1><span class="taxon"></span>依值积 <a class="slug" href="./依值积.html">[依值积]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span>, <span class="link local"><a href="./类型论.html" title="类型论 [类型论]">类型论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
-<p>依值积的直观是<span class="link local"><a href="./依值类型.html" title="依值类型 [依值类型]">依值类型</a></span>中所有类型的积.</p>
+<p>依值积的直观是<span class="link local"><a href="./依值类型.html" title="依值类型 [依值类型]">依值类型</a></span>中所有类型的积, <span class="link local"><a href="./范畴语义.html" title="范畴语义 [范畴语义]">范畴语义</a></span>是<span class="link local"><a href="./拉回.html" title="拉回 (范畴论) [拉回]">拉回</a></span>的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">右伴随</a></span>.</p>
+<h2>例</h2>
 </details></section><section class="block" data-taxon=""><details ><summary id="依值类型"><header><h1><span class="taxon"></span>依值类型 <a class="slug" href="./依值类型.html">[依值类型]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./类型论.html" title="类型论 [类型论]">类型论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 </details></section><section class="block" data-taxon=""><details ><summary id="依值类型论"><header><h1><span class="taxon"></span>依值类型论 <a class="slug" href="./依值类型论.html">[依值类型论]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 </details></section><section class="block" data-taxon=""><details ><summary id="保守函子"><header><h1><span class="taxon"></span>保守函子 <a class="slug" href="./保守函子.html">[保守函子]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
@@ -26327,7 +26640,8 @@ $$</p>
 <li>给定 $X \in \mathcal P_N$, $Y\in\mathcal P_M$ 以及 $\mathcal O$ 中的态射 $f\colon N\to M$,
 $$
    \operatorname{Hom}^f(X,Y) \simeq \operatorname{lim}_{g\colon E\rightarrowtail N}\operatorname{Hom}^{fg}(g^*X,Y).
-$$</li>
+$$
+这个条件又可表述为: $X$ 是其中所有基本对象 (即所有 $g\colon E \rightarrowtail N$ 给出的水平提升 $g^* X\rightarrowtail X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$p$-余极限</a></span>.</li>
 </ul>
 <p>弱 Segal 纤维化之间的态射是保持惰性映射的水平提升的态射.</p>
 <h3>通过分层树的代数模式</h3>
@@ -30553,6 +30867,29 @@ $$</p>
 $$
 N = \operatorname{colim}_\Delta A^{\otimes\bullet+1}\otimes N.
 $$</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="相对极限"><header><h1><span class="taxon"></span>相对 (余) 极限 <a class="slug" href="./相对极限.html">[相对极限]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<h2>定义</h2>
+<h3>相对始对象, 相对终对象</h3>
+<p>考虑函子 $U\colon \mathcal C\to\mathcal D$ 以及对象 $X\in\mathcal C$.</p>
+<ul>
+<li>若 $\operatorname{Hom}_{\mathcal C}(X,-)\to\operatorname{Hom}_{\mathcal D}(U(X),U(-))$ 为等价, 则称 $X$ 为 $U$-<strong>始对象</strong>;</li>
+<li>若 $\operatorname{Hom}_{\mathcal C}(-,X)\to\operatorname{Hom}_{\mathcal D}(U(-),U(X))$ 为等价, 则称 $X$ 为 $U$-<strong>终对象</strong>.</li>
+</ul>
+<p><strong>注</strong>. 函子 $\mathcal C\to 1$ 的相对始对象 / 相对终对象即是范畴 $\mathcal C$ 的始对象 / 终对象.</p>
+<p><strong>命题</strong>. 记 $\mathcal C_0\subset\mathcal C$ 为 $U$-始对象构成的全子范畴. 则 $U|_{\mathcal C_0}\colon \mathcal C_0\to\mathcal D$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
+<p>直观上相对始对象是纤维的始对象, 从而对每个纤维其若存在则唯一 (换言之, 同纤维中任何两个 $U$-始对象之间存在唯一的同构); 这给出 $\mathcal D$ 上的一个谓词.</p>
+<h3>相对极限, 相对余极限</h3>
+<p>考虑函子 $U\colon \mathcal C\to\mathcal D$ 以及图表 $f\colon I\to\mathcal C$.</p>
+<ul>
+<li>考虑函子 $U_{/f}\colon \mathcal C_{/f}\to\mathcal D_{/Uf}$. 称 $U_{/f}$-终对象为 $U$-<strong>极限</strong>.</li>
+<li>考虑函子 $U_{f/}\colon \mathcal C_{f/}\to\mathcal D_{Uf/}$. 称 $U_{f/}$-始对象为 $U$-<strong>余极限</strong>.</li>
+</ul>
+<p>对于 $I = \varnothing$ 的情形, $U$-极限即为 $U$-终对象, $U$-余极限即为 $U$-始对象.</p>
+<h2>例</h2>
+<ul>
+<li>相对余极限可用于表述<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>的一个条件.</li>
+</ul>
 </details></section><section class="block" data-taxon=""><details ><summary id="相对谱"><header><h1><span class="taxon"></span>相对谱 <a class="slug" href="./相对谱.html">[相对谱]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 </details></section><section class="block" data-taxon=""><details ><summary id="相邻"><header><h1><span class="taxon"></span>“相邻” <a class="slug" href="./相邻.html">[相邻]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>在<span class="link local"><a href="./综合微分几何.html" title="综合微分几何 [综合微分几何]">综合微分几何</a></span>中, 对给定的流形 $M$ 与非负整数 $k$, 其上的点有 $k$-阶相邻的关系. 几何学的许多概念可用相邻关系表述, 而不需要分析学.</p>
@@ -32111,10 +32448,11 @@ $$
 </ul>
 <p><strong>命题</strong>. 范畴 $\mathbf{B}^n \mathsf{Tang}_{k}^{\mathbb{R}^n}$ 是一个基点的<span class="link local"><a href="./完全可对偶对象.html" title="完全可对偶对象 [完全可对偶对象]">完全可伴随</a></span> $n$ 阶自同态所<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由</a></span>生成的 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,n+k)$-范畴</a></span>.</p>
 <h3>一般背景流形的版本</h3>
+<p>设 $V$ 为 $n$ 维 $(n+k)$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架流形</a></span>.</p>
 <p>缠结范畴 $\mathsf{Tang}_k^{\mathbb{R}^n}$ 可视为范畴 $\mathsf{Tang}_k^{V}$ 在 $V = \mathbb{R}^n$ 的特例. 其大致描述如下:</p>
 <ul>
 <li>$\mathsf{Tang}_k^{V}$ 的对象为 $V$ 的 $0$ 维 $k$-标架紧子流形;</li>
-<li>一般地, $\mathsf{Tang}_k^{V}$ 的 $i\leq k$ 阶态射为 $V\times\mathbb{R}^i$ 中的 $k$-标架紧子流形;</li>
+<li>一般地, $\mathsf{Tang}_k^{V}$ 的 $i\leq k$ 阶态射为 $V\times\mathbb{R}^i$ 中的 $i$ 维 $k$-标架紧子流形;</li>
 </ul>
 <p>很明显, $\mathsf{Tang}_k^{V}$ 具有 <span class="link local"><a href="./E_M-算畴.html" title="E_M-算畴 [E_M-算畴]">$\mathbb E_V$</a></span>-结构.</p>
 <h3>与配边假设的关系</h3>
@@ -34383,8 +34721,8 @@ $$</li>
 $$
 \{(M\subset V\times\mathbb{R}^n,\{t^1_{0} &lt; \cdots &lt; t^1_{k_1}\},\cdots,\{t^n_0 &lt; \cdots &lt; t^n_{k_n}\})\},
 $$
-其中 $M\subset V\times\mathbb{R}^n$ 为 $n$ 维标架流形, 投影 $M \to \mathbb{R}^n$ 为紧合映射, 其临界值避开所选的坐标点. 直观上它是随 $n$ 个参数变化的一族 $V$ 中的嵌入紧子流形, 并且每个参数各有一些关键节点, 在这些节点附近这个子流形的变化是平缓的.</p>
-<p>这样一个元素可理解为用网格形对 $n$-范畴 $\mathsf{PreBord}_n^{V,\mathrm{fr}}$ 的一个<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 而我们完全可以想象不限于网格的形状, 因为本质的要求只是某种横截性.</p>
+其中 $M\subset V\times\mathbb{R}^n$ 为 $n$ 维标架流形 (根据其它场合的需要还可能要求具有其它结构), 投影 $M \to \mathbb{R}^n$ 为紧合映射, 其临界值避开所选的坐标点. 直观上它是随 $n$ 个参数变化的一族 $V$ 中的嵌入紧子流形, 并且每个参数各有一些关键节点, 在这些节点附近这个子流形的变化是平缓的.</p>
+<p>这样一个元素可理解为用网格形对 $n$-范畴 $\mathsf{PreBord}_n^{V,\mathrm{fr}}$ 的一个<span class="link local"><a href="./探测.html" title="探测 [探测]">探测</a></span>, 我们完全可以想象不限于网格的形状, 因为本质的要求只是某种横截性.</p>
 <p>令
 $$
 \mathsf{PreBord}_n^{\mathrm{fr}} := \operatorname{colim}_{V\subset\mathbb{R}^{\infty}} \mathsf{PreBord}_n^{V,\mathrm{fr}},
