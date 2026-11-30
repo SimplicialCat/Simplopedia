@@ -879,28 +879,53 @@ $$
 为等价.</p>
 </details></section></p>
 <p><section class="block hide-metadata" data-taxon=""><details open><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h3>算畴 $\mathsf{BTop}(n)$</h3>
-<p>考虑算畴 $\mathsf{BTop}(n)\to\Gamma$,</p>
+<h3>算畴 $\mathcal C^{\sqcup}$</h3>
+<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<ul>
+<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+</ul>
+<h3>算畴 $\mathbb B_n$</h3>
+<p>考虑算畴 $\mathbb B_n\to\Gamma$,</p>
 <ul>
 <li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{BTop}(n)\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\to \mathbb{R}^n$. 注意这个开嵌入<strong>不</strong>要求平直.</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$. 注意这个开嵌入<strong>不要求平直</strong>.</li>
 </ul>
 <h4>与 $\mathbb E_n$ 的关系</h4>
-<p>回忆 $\mathbb E_n$ 中的态射是平直嵌入 $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+<p>回忆 $\mathbb E_n$ 中的态射是<strong>平直嵌入</strong> $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
 $$
-\mathbb E_n \to \mathsf{BTop}(n).
+\mathbb E_n \to \mathbb B_n.
 $$</p>
-<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathsf{BTop}(n)$ 为算畴的近似.</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathbb B_n$ 为算畴的近似.</p>
 <h4>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h4>
-<p>注意算畴 $\mathsf{BTop}(n)$ 的基本对象 (颜色) 的范畴为 $\mathsf{BTop}(n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<p>注意算畴 $\mathbb B_n$ 的基本对象 (颜色) 的范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
+<p>另外, 还有一个算畴的态射
+$$
+\mathbb B_n\to\mathbf{B}\mathrm{Top}(n)^{\sqcup},
+$$
+将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$.</p>
 <h3>算畴 $\mathbb E_B$</h3>
 <p>设 $B$ 为生象, 带有映射
 $$
 \theta \colon B \to \mathbf{B}\mathrm{Top}(n).
 $$
-定义
+定义算畴
 $$
-\mathbb E_B := \mathsf{BTop}(n)\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup.
-$$</p>
+\mathbb E_B := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup \to \Gamma.
+$$
+(实际上 $E_B$ 依赖于映射 $\theta$, 只是在记号中省略.)</p>
+<p>算畴 $\mathbb E_B$ 的</p>
+<h3>算畴 $\mathbb E_M$</h3>
+<p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
+<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$.</p>
+<p><strong>命题</strong>. 设 $M$ 为 $n$ 维流形. 则 $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
+$$
+\mathbf{B}\mathrm{Top}(n)_{/M} \simeq \operatorname{Sing}M, (f\colon \mathbb{R}^n\to M)\mapsto f(0).
+$$
+证明见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5 节. 这个等价给出映射
+$$
+\operatorname{Sing}M \to \mathbf{B}\mathrm{Top}(n),
+$$
+直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$.</p>
 </details></section></p>
 </details></section><footer></footer></article></div></body></html>
