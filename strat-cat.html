@@ -1542,19 +1542,28 @@ $$</p>
 <ul>
 <li>$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的对象的生象 (未经泛等完备化) 是 $\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1})$.</li>
 </ul>
-<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的一个对象 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1$) 的例子, 它是由两个态射复合给出的, 我们只画出了两个 $\Delta^1$ 上的丛而没有画出复合所用的 $\Delta^2$.</p>
+<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$ 的一个对象 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1$) 的例子, 它是由两个态射复合给出的, 我们只画出了两个 $\Delta^1$ 上的丛而没有画出复合所用的 $\Delta^2$.</p>
 <img src="/assets/Bord-1-fr-E1-obj.svg" alt="" width="200" style="display:block; margin:auto;">
 <ul>
 <li>$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的态射的生象是 $\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1}\times \mathbb D [1])$.</li>
 </ul>
-<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的一个态射 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1\times\mathbb D [1]$) 的例子. 它是由两个态射复合给出的.</p>
+<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$ 的一个态射 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1\times\mathbb D [1]$) 的例子. 它是由两个态射复合给出的.</p>
 <img src="/assets/Bord-1-fr-E1-mor.svg" alt="" width="420" style="display:block; margin:auto;">
 <p>这体现了如下的一般现象 $(M = \mathbb{R}^1)$.</p>
 <p><strong>命题</strong> (Lemma 2.22 后的评注). $\mathsf{Mfd}_{[n-1,n]}^{\mathrm{sfr}}$ 的每个态射 $M \to X$ 都具有唯一分解
 $$
 M \to E \to X,
 $$
-其中 $M\to E$ 为紧合可构造丛的反向映射柱, $E\to X$ 为分层开嵌入.</p>
+其中 $M\to E$ 为闭-创生映射 (紧合可构造丛的反向映射柱), $E\to X$ 为分层开嵌入.</p>
+<p>考虑一个特殊情况, $\mathbb{R}^{n-1}$ 到 $n$ 维带边流形 $X$ 的态射具有唯一分解
+$$
+\mathbb{R}^{n-1} \to E \to X,
+$$
+其中由闭-创生映射的定义, 第一个态射来自一个紧合纤维丛 $E\to \mathbb{R}^{n-1}$; 记 $W$ 为其在 $0$ 处的纤维, 那么它是 $1$ 维紧带边流形. 这个 $1$ 维流形 $W$ 就是我们想象中的缠结, 进一步取 $X = \mathbb{R}^{n-1}\times\mathbb D[p]$ (直观: $n$ 维长方体, 其中一个维度被切为 $p$ 段), 就得到
+$$
+\operatorname{Hom}_{\mathcal D_{[n-1,n]}^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1}\times\mathbb D[p])\simeq \operatorname{Tang}_1^{\mathrm{fr}}(\mathbb{R}^{n-1}\times\mathbb D[p]),
+$$
+说明了缠结范畴 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 中的 $1$-态射的直观为 $1$ 维标架缠结.</p>
 <p><strong>定义</strong> (2.25). $\mathbf{B}^{n-1}\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 作为带基点 $n$-范畴由如下函子定义:
 $$
 \Theta_n^{\mathrm{op}} \overset{\langle-\rangle}{\to}\mathsf{Mfd}_n^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^{n-1},-)}\mathsf{Ani}.
@@ -1567,8 +1576,11 @@ $$</p>
 <li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
 </ul>
 <p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
-<h2>回顾</h2>
-<p>回忆 $\mathsf{Strat}$ 为 (锥光滑) 分层空间的 $(\infty,1)$-范畴.</p>
+<p>我们设想对于标架分层流形 $V$ 定义 $\mathsf{Tang}_k^V$ 为如下函子:
+$$
+\mathsf{Disk}(V)\times\Theta_k^{\mathrm{op}}\to\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(V,-)}\mathsf{Ani},
+$$
+希望它构成 $\mathbb E_V$-幺半 $(\infty,k)$-范畴.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="分层"><header><h1><span class="taxon"></span>分层 <a class="slug" href="./分层.html">[分层]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
 <p>空间上的分层 (stratification) 是将其分解为一个偏序集参数化的若干子空间的方法. 更具体地, 拓扑空间 $X$ 上的分层是其到偏序集的映射 $X \to P$, 其中 $P$ 带有 <span class="link local"><a href="./Alexandroff拓扑.html" title="Alexandroff 拓扑 [Alexandroff拓扑]">Alexandroff 拓扑</a></span>; 这意味着对 $X$ 的任何一点 $x$, 在足够小的邻域之内, 点的层次都不小于 $x$ 的层次.</p>

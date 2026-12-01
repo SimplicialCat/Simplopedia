@@ -1209,6 +1209,40 @@ $$
 <p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
 <p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
 </details></section></p>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-prod"><header><h1><span class="taxon"></span>HADR - 积与余积 <a class="slug" href="./HADR-prod.html">[HADR-prod]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>余积幺半范畴</h2>
+<p><strong>注</strong>. 由于方向约定相反, <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 所讨论的<span class="link local"><a href="./积幺半范畴.html" title="积幺半范畴 [积幺半范畴]">积幺半范畴</a></span>在本讲义中为余积幺半范畴.</p>
+<p>考虑如下范畴 $\Gamma^\sqcup$:</p>
+<ul>
+<li>其对象为 $\langle n \rangle$ 配备子集 $I\subset\{1,\cdots,n\}$,</li>
+<li>态射 $(\langle n \rangle,I) \to (\langle m \rangle,J)$ 为对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的 $S_i\subset \{1,\cdots,m\}$, 满足 $i\in I$ 时 $S_i\subset J$.</li>
+</ul>
+<p>函子 $\Gamma^\sqcup\to\Gamma$ 为推前纤维化, 对应函子 $\Gamma \to \mathsf{Poset}$,
+$$
+    \langle n \rangle \mapsto \operatorname{Sub}(\{1,\cdots,n\}) = \{\top,\bot\}^n.
+$$
+该纤维化有截面 $s\colon \Gamma\to\Gamma^\sqcup$, $\langle n \rangle\mapsto (\langle n \rangle, \{1,\cdots,n\})$.</p>
+<p><strong>构造</strong> (2.4.1.4). 给定范畴 $\mathcal C$, 我们构造 $\Gamma$ 上的范畴 $\widetilde {\mathcal C}^\sqcup\to\Gamma$, 满足
+$$
+    \operatorname{Hom}_{\mathsf{Cat}_{/\Gamma}}
+    (\mathcal X,\widetilde {\mathcal C}^\sqcup) 
+    \simeq
+    \operatorname{Hom}_{\mathsf{Cat}}(\mathcal X\times_{\Gamma}\Gamma^\sqcup, \mathcal C).
+$$
+换言之, 记 $p\colon \Gamma^\sqcup\to \Gamma$, $q\colon \Gamma^\sqcup\to 1$, 则上述操作是 $q_!p^*$ 的右伴随
+$p_*q^*$. 直观上, $\widetilde {\mathcal C}^\sqcup = p_* q^* \mathcal C$ 在 $\langle n \rangle$ 上的纤维为函子范畴 $\mathsf{Fun}(\operatorname{Sub}\{1,\cdots,n\},\mathcal C)$.
+记
+$$
+    \mathcal C^\sqcup\subset\widetilde {\mathcal C}^\sqcup
+$$
+为保持<span class="link local"><a href="./和(范畴论).html" title="和 (范畴论) [和(范畴论)]">余积</a></span>的函子 $f\colon \operatorname{Sub}(\{1,\cdots,n\}) \to \mathcal C$ 构成的全子范畴. 因此直观上 $\mathcal C^{\sqcup}$ 的一个对象为 $\mathcal C$ 的 $n$ 个对象, 它们具有余积.</p>
+<p><strong>命题</strong>. $\mathcal C^{\sqcup}\to\Gamma$ 构成<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> (即 Segal 纤维化), 当且仅当 $\mathcal C$ 具有<span class="link local"><a href="./和(范畴论).html" title="和 (范畴论) [和(范畴论)]">余积</a></span>.</p>
+<p>注意到 $p$ 的截面 $s$ 给出自然变换 $\mathcal X\to \mathcal X\times_{\Gamma}\Gamma^{\sqcup}$, 故 (取 $\mathcal X = \mathcal C^{\sqcup}$) 有自然的函子
+$$
+    \mathcal C^{\sqcup}\to \mathcal C.
+$$
+直观上它将 $n$ 个具有余积的对象的余积算了出来.</p>
+</details></section></p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-2-mod"><header><h1><span class="taxon"></span>HADR (2) 代数与模 <a class="slug" href="./HADR-2-mod.html">[HADR-2-mod]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 3 章 Algebras and Modules over $\infty$-Operads.</p>
@@ -1454,8 +1488,8 @@ $$</p>
 $$
 \mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
 $$
-将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
-<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$. 这是一个值得深思的结论, 事实上用<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>可以表现任何<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
+<p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
 \mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
@@ -1580,8 +1614,8 @@ $$</p>
 $$
 \mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
 $$
-将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
-<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$. 这是一个值得深思的结论, 事实上用<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>可以表现任何<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
+<p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
 \mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
