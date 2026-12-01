@@ -4089,7 +4089,7 @@ $$
     \{[1]\to [n]\}
 \big|,
 $$
-其中 $|{-}|$ 表示取范畴的底层生象. 这个指标范畴认真写出来是:</p>
+其中 $|{-}|$ 表示取范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>. 这个指标范畴认真写出来是:</p>
 <ul>
 <li>对象为 $[1]\to [n]$,</li>
 <li>态射为交换图 $\begin{array}{ccc}
@@ -4550,11 +4550,16 @@ $$
 <li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
 <li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
 </ul>
+<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+$$
+\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+$$
+例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
 <p>考虑算畴 $\mathbb B_n\to\Gamma$,</p>
 <ul>
 <li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$. 注意这个开嵌入<strong>不要求平直</strong>.</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$, 高阶态射为同痕. 注意这个开嵌入<strong>不要求平直</strong>.</li>
 </ul>
 <h3>与 $\mathbb E_n$ 的关系</h3>
 <p>回忆 $\mathbb E_n$ 中的态射是<strong>平直嵌入</strong> $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
@@ -4563,12 +4568,16 @@ $$
 $$</p>
 <p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathbb B_n$ 为算畴的近似.</p>
 <h3>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h3>
-<p>注意算畴 $\mathbb B_n$ 的基本对象 (颜色) 的范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
-<p>另外, 还有一个算畴的态射
+<p>记 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群).</p>
+<p><strong>定理</strong> (Kister–Mazur, <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.1.5). $\mathrm{Top}(n) \to \operatorname{Emb}(\mathbb{R}^n,\mathbb{R}^n)$ 为等价.</p>
+<p>由上述定理, 算畴 $\mathbb B_n$ 的颜色范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 并且有算畴的态射
 $$
 \mathbb B_n\to\mathbf{B}\mathrm{Top}(n)^{\sqcup},
-$$
-将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$.</p>
+$$</p>
+<ul>
+<li>将每个对象 $\langle m \rangle$ 对应到 $(\mathbb{R}^n,\cdots,\mathbb{R}^n)$;</li>
+<li>将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$, 即原来的 $\mathbb{R}^n\times S_i$ 整体嵌入 $\mathbb{R}^n$ 遗忘为独立的 $S_i$ 个嵌入.</li>
+</ul>
 <h2>算畴 $\mathbb E_B$</h2>
 <p>设 $B$ 为生象, 带有映射
 $$
@@ -4596,36 +4605,68 @@ $$
 <p><strong>不交并</strong>.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
-<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$.</p>
-<p><strong>命题</strong>. 设 $M$ 为 $n$ 维流形. 则 $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
+<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
+$$
+\begin{array}{ccc}
+\mathbb{R}^n &amp; \rightarrow &amp; \mathbb{R}^n \\
+ &amp; \searrow &amp; \downarrow \\
+ &amp;  &amp; M.
+\end{array}
+$$
+注意这个同痕的选择空间一般不平凡.</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5.2). $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
 $$
 \mathbf{B}\mathrm{Top}(n)_{/M} \simeq \operatorname{Sing}M, (f\colon \mathbb{R}^n\to M)\mapsto f(0).
-$$
-证明见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5 节. 这个等价给出映射
+$$</p>
+<p>这个等价给出映射
 $$
 \operatorname{Sing}M \to \mathbf{B}\mathrm{Top}(n),
 $$
-直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$.</p>
+直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$, 即
+$$
+\mathbb E_M := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^\sqcup} (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup}.
+$$</p>
 <h2>算畴 $\mathsf{Disk}(M)$</h2>
 <p>考虑算畴 $\mathsf{Disk}(M)\to\Gamma$,</p>
 <ul>
-<li>其 $\langle m\rangle$ 上的对象为 $m$ 个开嵌入 $(\mathbb{R}^n\simeq U_i\subset M)$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射为 $(U_i)\to (V_j)$, 满足当 $j\in S_i$ 时 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交. (注意这里态射空间是命题, 也就是要么有一个态射, 要么没有态射.)</li>
+<li>其颜色为 $\mathbb{R}^n$ 到 $M$ 的开嵌入 $\mathbb{R}^n\hookrightarrow M$, 或可等价地表述为 $M$ 中同胚于 $\mathbb{R}^n$ 的开集 $U\subset M$ (这里有一个参数化的问题, 但带不带参数化得到的范畴是等价的, 见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie</a></span> 的 Remark 5.4.5.8);</li>
+<li>其 $\langle m\rangle$ 上的对象为 $m$ 个颜色的序列;</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射空间 $\operatorname{Hom}^\alpha((U_i),(V_j))$ 是一个<span class="link local"><a href="./命题(同伦类型论).html" title="命题 (同伦类型论) [命题(同伦类型论)]">命题</a></span> (也就是要么有一个态射, 要么没有态射): 有一个态射 $(U_i)\to (V_j)$ 当且仅当对任意 $j\in S_i$ 有 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交.</li>
 </ul>
-<p>算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>.</p>
+<p>由定义, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>. 注意这里没有同痕, 没有非平凡 $2$-态射, 并且有些 $1$-态射是不可逆的.</p>
 <p>由定义有自然的算畴态射
 $$
 \mathsf{Disk}(M) \to \mathbb B_n,
 $$
-直观上对每一组嵌入 $(\mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 记住圆盘之间的嵌入.</p>
+直观上对每一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 同时记住圆盘之间的嵌入.</p>
+<p>另外还有算畴态射
+$$
+\mathsf{Disk}(M) \to (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup},
+$$
+两边的对象的直观都是一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$, 但左边为 $(1,1)$-范畴, 右边为 $(\infty,1)$-范畴.</p>
 <p>进一步, 有交换图
 $$
 \begin{array}{ccc}
 \mathsf{Disk}(M) &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup}
+\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup},
 \end{array}
+$$
+从而由 $\mathbb E_M$ 的定义有唯一的算畴态射
+$$
+\mathsf{Disk}(M) \to \mathbb E_M.
 $$</p>
+<p><strong>引理</strong> (5.4.5.10). 上述算畴态射在颜色范畴上的函子
+$$
+\mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
+$$
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
+<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+<p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
+$$
+\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+$$
+其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section></p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-1-ope"><header><h1><span class="taxon"></span>HADR (1) 代数模式与算畴 <a class="slug" href="./HADR-1-ope.html">[HADR-1-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
@@ -4672,7 +4713,7 @@ $$
     \{[1]\to [n]\}
 \big|,
 $$
-其中 $|{-}|$ 表示取范畴的底层生象. 这个指标范畴认真写出来是:</p>
+其中 $|{-}|$ 表示取范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>. 这个指标范畴认真写出来是:</p>
 <ul>
 <li>对象为 $[1]\to [n]$,</li>
 <li>态射为交换图 $\begin{array}{ccc}
@@ -5130,11 +5171,16 @@ $$
 <li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
 <li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
 </ul>
+<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+$$
+\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+$$
+例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
 <p>考虑算畴 $\mathbb B_n\to\Gamma$,</p>
 <ul>
 <li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$. 注意这个开嵌入<strong>不要求平直</strong>.</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$, 高阶态射为同痕. 注意这个开嵌入<strong>不要求平直</strong>.</li>
 </ul>
 <h3>与 $\mathbb E_n$ 的关系</h3>
 <p>回忆 $\mathbb E_n$ 中的态射是<strong>平直嵌入</strong> $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
@@ -5143,12 +5189,16 @@ $$
 $$</p>
 <p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathbb B_n$ 为算畴的近似.</p>
 <h3>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h3>
-<p>注意算畴 $\mathbb B_n$ 的基本对象 (颜色) 的范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
-<p>另外, 还有一个算畴的态射
+<p>记 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群).</p>
+<p><strong>定理</strong> (Kister–Mazur, <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.1.5). $\mathrm{Top}(n) \to \operatorname{Emb}(\mathbb{R}^n,\mathbb{R}^n)$ 为等价.</p>
+<p>由上述定理, 算畴 $\mathbb B_n$ 的颜色范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 并且有算畴的态射
 $$
 \mathbb B_n\to\mathbf{B}\mathrm{Top}(n)^{\sqcup},
-$$
-将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$.</p>
+$$</p>
+<ul>
+<li>将每个对象 $\langle m \rangle$ 对应到 $(\mathbb{R}^n,\cdots,\mathbb{R}^n)$;</li>
+<li>将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$, 即原来的 $\mathbb{R}^n\times S_i$ 整体嵌入 $\mathbb{R}^n$ 遗忘为独立的 $S_i$ 个嵌入.</li>
+</ul>
 <h2>算畴 $\mathbb E_B$</h2>
 <p>设 $B$ 为生象, 带有映射
 $$
@@ -5176,36 +5226,68 @@ $$
 <p><strong>不交并</strong>.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
-<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$.</p>
-<p><strong>命题</strong>. 设 $M$ 为 $n$ 维流形. 则 $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
+<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
+$$
+\begin{array}{ccc}
+\mathbb{R}^n &amp; \rightarrow &amp; \mathbb{R}^n \\
+ &amp; \searrow &amp; \downarrow \\
+ &amp;  &amp; M.
+\end{array}
+$$
+注意这个同痕的选择空间一般不平凡.</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5.2). $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
 $$
 \mathbf{B}\mathrm{Top}(n)_{/M} \simeq \operatorname{Sing}M, (f\colon \mathbb{R}^n\to M)\mapsto f(0).
-$$
-证明见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5 节. 这个等价给出映射
+$$</p>
+<p>这个等价给出映射
 $$
 \operatorname{Sing}M \to \mathbf{B}\mathrm{Top}(n),
 $$
-直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$.</p>
+直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$, 即
+$$
+\mathbb E_M := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^\sqcup} (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup}.
+$$</p>
 <h2>算畴 $\mathsf{Disk}(M)$</h2>
 <p>考虑算畴 $\mathsf{Disk}(M)\to\Gamma$,</p>
 <ul>
-<li>其 $\langle m\rangle$ 上的对象为 $m$ 个开嵌入 $(\mathbb{R}^n\simeq U_i\subset M)$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射为 $(U_i)\to (V_j)$, 满足当 $j\in S_i$ 时 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交. (注意这里态射空间是命题, 也就是要么有一个态射, 要么没有态射.)</li>
+<li>其颜色为 $\mathbb{R}^n$ 到 $M$ 的开嵌入 $\mathbb{R}^n\hookrightarrow M$, 或可等价地表述为 $M$ 中同胚于 $\mathbb{R}^n$ 的开集 $U\subset M$ (这里有一个参数化的问题, 但带不带参数化得到的范畴是等价的, 见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie</a></span> 的 Remark 5.4.5.8);</li>
+<li>其 $\langle m\rangle$ 上的对象为 $m$ 个颜色的序列;</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射空间 $\operatorname{Hom}^\alpha((U_i),(V_j))$ 是一个<span class="link local"><a href="./命题(同伦类型论).html" title="命题 (同伦类型论) [命题(同伦类型论)]">命题</a></span> (也就是要么有一个态射, 要么没有态射): 有一个态射 $(U_i)\to (V_j)$ 当且仅当对任意 $j\in S_i$ 有 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交.</li>
 </ul>
-<p>算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>.</p>
+<p>由定义, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>. 注意这里没有同痕, 没有非平凡 $2$-态射, 并且有些 $1$-态射是不可逆的.</p>
 <p>由定义有自然的算畴态射
 $$
 \mathsf{Disk}(M) \to \mathbb B_n,
 $$
-直观上对每一组嵌入 $(\mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 记住圆盘之间的嵌入.</p>
+直观上对每一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 同时记住圆盘之间的嵌入.</p>
+<p>另外还有算畴态射
+$$
+\mathsf{Disk}(M) \to (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup},
+$$
+两边的对象的直观都是一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$, 但左边为 $(1,1)$-范畴, 右边为 $(\infty,1)$-范畴.</p>
 <p>进一步, 有交换图
 $$
 \begin{array}{ccc}
 \mathsf{Disk}(M) &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup}
+\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup},
 \end{array}
+$$
+从而由 $\mathbb E_M$ 的定义有唯一的算畴态射
+$$
+\mathsf{Disk}(M) \to \mathbb E_M.
 $$</p>
+<p><strong>引理</strong> (5.4.5.10). 上述算畴态射在颜色范畴上的函子
+$$
+\mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
+$$
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
+<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+<p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
+$$
+\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+$$
+其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>算畴 $\mathcal C^{\sqcup}$</h2>
@@ -5214,11 +5296,16 @@ $$</p>
 <li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
 <li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
 </ul>
+<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+$$
+\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+$$
+例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
 <p>考虑算畴 $\mathbb B_n\to\Gamma$,</p>
 <ul>
 <li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$. 注意这个开嵌入<strong>不要求平直</strong>.</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$, 高阶态射为同痕. 注意这个开嵌入<strong>不要求平直</strong>.</li>
 </ul>
 <h3>与 $\mathbb E_n$ 的关系</h3>
 <p>回忆 $\mathbb E_n$ 中的态射是<strong>平直嵌入</strong> $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
@@ -5227,12 +5314,16 @@ $$
 $$</p>
 <p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathbb B_n$ 为算畴的近似.</p>
 <h3>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h3>
-<p>注意算畴 $\mathbb B_n$ 的基本对象 (颜色) 的范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 其中 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群), $\mathbf{B}\colon \mathsf{Grp}\to\mathsf{Ani}_*^{\geq 1}$ 为<span class="link local"><a href="./逆环路空间.html" title="逆环路空间 [逆环路空间]">逆环</a></span>.</p>
-<p>另外, 还有一个算畴的态射
+<p>记 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群).</p>
+<p><strong>定理</strong> (Kister–Mazur, <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.1.5). $\mathrm{Top}(n) \to \operatorname{Emb}(\mathbb{R}^n,\mathbb{R}^n)$ 为等价.</p>
+<p>由上述定理, 算畴 $\mathbb B_n$ 的颜色范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 并且有算畴的态射
 $$
 \mathbb B_n\to\mathbf{B}\mathrm{Top}(n)^{\sqcup},
-$$
-将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$.</p>
+$$</p>
+<ul>
+<li>将每个对象 $\langle m \rangle$ 对应到 $(\mathbb{R}^n,\cdots,\mathbb{R}^n)$;</li>
+<li>将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$, 即原来的 $\mathbb{R}^n\times S_i$ 整体嵌入 $\mathbb{R}^n$ 遗忘为独立的 $S_i$ 个嵌入.</li>
+</ul>
 <h2>算畴 $\mathbb E_B$</h2>
 <p>设 $B$ 为生象, 带有映射
 $$
@@ -5260,36 +5351,68 @@ $$
 <p><strong>不交并</strong>.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
-<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$.</p>
-<p><strong>命题</strong>. 设 $M$ 为 $n$ 维流形. 则 $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
+<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
+$$
+\begin{array}{ccc}
+\mathbb{R}^n &amp; \rightarrow &amp; \mathbb{R}^n \\
+ &amp; \searrow &amp; \downarrow \\
+ &amp;  &amp; M.
+\end{array}
+$$
+注意这个同痕的选择空间一般不平凡.</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5.2). $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
 $$
 \mathbf{B}\mathrm{Top}(n)_{/M} \simeq \operatorname{Sing}M, (f\colon \mathbb{R}^n\to M)\mapsto f(0).
-$$
-证明见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5 节. 这个等价给出映射
+$$</p>
+<p>这个等价给出映射
 $$
 \operatorname{Sing}M \to \mathbf{B}\mathrm{Top}(n),
 $$
-直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$.</p>
+直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$, 即
+$$
+\mathbb E_M := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^\sqcup} (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup}.
+$$</p>
 <h2>算畴 $\mathsf{Disk}(M)$</h2>
 <p>考虑算畴 $\mathsf{Disk}(M)\to\Gamma$,</p>
 <ul>
-<li>其 $\langle m\rangle$ 上的对象为 $m$ 个开嵌入 $(\mathbb{R}^n\simeq U_i\subset M)$,</li>
-<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射为 $(U_i)\to (V_j)$, 满足当 $j\in S_i$ 时 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交. (注意这里态射空间是命题, 也就是要么有一个态射, 要么没有态射.)</li>
+<li>其颜色为 $\mathbb{R}^n$ 到 $M$ 的开嵌入 $\mathbb{R}^n\hookrightarrow M$, 或可等价地表述为 $M$ 中同胚于 $\mathbb{R}^n$ 的开集 $U\subset M$ (这里有一个参数化的问题, 但带不带参数化得到的范畴是等价的, 见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie</a></span> 的 Remark 5.4.5.8);</li>
+<li>其 $\langle m\rangle$ 上的对象为 $m$ 个颜色的序列;</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射空间 $\operatorname{Hom}^\alpha((U_i),(V_j))$ 是一个<span class="link local"><a href="./命题(同伦类型论).html" title="命题 (同伦类型论) [命题(同伦类型论)]">命题</a></span> (也就是要么有一个态射, 要么没有态射): 有一个态射 $(U_i)\to (V_j)$ 当且仅当对任意 $j\in S_i$ 有 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交.</li>
 </ul>
-<p>算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>.</p>
+<p>由定义, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>. 注意这里没有同痕, 没有非平凡 $2$-态射, 并且有些 $1$-态射是不可逆的.</p>
 <p>由定义有自然的算畴态射
 $$
 \mathsf{Disk}(M) \to \mathbb B_n,
 $$
-直观上对每一组嵌入 $(\mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 记住圆盘之间的嵌入.</p>
+直观上对每一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 同时记住圆盘之间的嵌入.</p>
+<p>另外还有算畴态射
+$$
+\mathsf{Disk}(M) \to (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup},
+$$
+两边的对象的直观都是一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$, 但左边为 $(1,1)$-范畴, 右边为 $(\infty,1)$-范畴.</p>
 <p>进一步, 有交换图
 $$
 \begin{array}{ccc}
 \mathsf{Disk}(M) &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup} \\
 \downarrow &amp;  &amp; \downarrow \\
-\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup}
+\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup},
 \end{array}
+$$
+从而由 $\mathbb E_M$ 的定义有唯一的算畴态射
+$$
+\mathsf{Disk}(M) \to \mathbb E_M.
 $$</p>
+<p><strong>引理</strong> (5.4.5.10). 上述算畴态射在颜色范畴上的函子
+$$
+\mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
+$$
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
+<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+<p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
+$$
+\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+$$
+其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-Ek"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h3>算畴 $\mathbb E_k$</h3>
 <p>固定一个自然数 $k$, 记 $\square^k = (-1,1)^k$ 为 $k$ 维开方块. 开方块之间的<strong>平直嵌入</strong> (rectilinear embedding) 是形如 $(x_1,\cdots,x_k)\mapsto (a_1x_1+b_1,\cdots)$ ($a_i &gt; 0$) 的嵌入. 对于有限集 $S$ 与嵌入 $f\colon \square^k\times S\to \square^k$, 若 $f$ 在每个分支上为平直嵌入, 也称 $f$ 为平直嵌入.</p>
@@ -5382,7 +5505,7 @@ $$
     \{[1]\to [n]\}
 \big|,
 $$
-其中 $|{-}|$ 表示取范畴的底层生象. 这个指标范畴认真写出来是:</p>
+其中 $|{-}|$ 表示取范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>. 这个指标范畴认真写出来是:</p>
 <ul>
 <li>对象为 $[1]\to [n]$,</li>
 <li>态射为交换图 $\begin{array}{ccc}
@@ -20733,7 +20856,7 @@ $$
 <p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 余可表 (即 $F = \operatorname{Hom}(c,-)$) 当且仅当其元素范畴有<span class="link local"><a href="./始对象.html" title="始对象 [始对象]">始对象</a></span>, 此时始对象为 $(c,\mathrm{id}_c)$.</p>
 <p>对偶地, 函子 $F\colon \mathcal C^{\mathrm{op}}\to\mathsf{Ani}$ <span class="link local"><a href="./可表函子.html" title="可表函子 [可表函子]">可表</a></span>当且仅当其元素范畴有<span class="link local"><a href="./终对象.html" title="终对象 [终对象]">终对象</a></span>, 此时终对象为 $(c,\mathrm{id}_c)$.</p>
 <h3>与余极限的关系</h3>
-<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 的元素范畴的底层生象 (关于所有态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>) 就是 $F$ 的<span class="link local"><a href="./余极限.html" title="余极限 [余极限]">余极限</a></span>.</p>
+<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 的元素范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span> (关于所有态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>) 就是 $F$ 的<span class="link local"><a href="./余极限.html" title="余极限 [余极限]">余极限</a></span>.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="充实范畴"><header><h1><span class="taxon"></span>充实范畴 <a class="slug" href="./充实范畴.html">[充实范畴]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
 <p><strong>充实范畴</strong>是范畴的推广, 其对象之间的 “态射集” 不是集合, 而是更一般的幺半范畴的对象.</p>
@@ -25650,7 +25773,7 @@ $$
 $$
 |\mathcal C| := \mathcal C [\mathcal C^{-1}],
 $$
-这个操作是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>: 对任意生象 $A$,
+称为 $\mathcal C$ 的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">生象完备化</a></span>或底层生象. 这个操作是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>: 对任意生象 $A$,
 $$
 \mathsf{Fun}(\mathcal C,A)\simeq\operatorname{Hom}_{\mathsf{Ani}}(|\mathcal C|,A).
 $$</p>
@@ -30829,6 +30952,17 @@ $$
 <h2>例</h2>
 <p><span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>的范畴 $\mathsf{Ani}$ 是集合范畴 $\mathsf{Set}$ 的生象化.</p>
 <p><span class="link local"><a href="./生象环.html" title="生象环 [生象环]">生象环</a></span>的范畴 $\mathsf{AniRing}$ 是环范畴 $\mathsf{Ring}$ 的生象化.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="生象完备化"><header><h1><span class="taxon"></span>生象完备化 <a class="slug" href="./生象完备化.html">[生象完备化]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>定义</h2>
+<p>范畴 $\mathcal C$ 的<strong>生象完备化</strong>是其对全体态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>
+$$
+|\mathcal C| := \mathcal C [\mathcal C^{-1}].
+$$
+其万有性质是: 对任意<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span> $A$,
+$$
+\operatorname{Fun}(\mathcal C,A)\simeq\operatorname{Hom}(|\mathcal C|,A).
+$$
+函子 $\mathcal C\mapsto |\mathcal C|$ 是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="生象环"><header><h1><span class="taxon"></span>生象环 <a class="slug" href="./生象环.html">[生象环]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>定义</h2>
 <h3>传统</h3>
@@ -32660,7 +32794,7 @@ $({*}\in\mathbb{R}^n)$ 对应到 $\eta$.</p>
 <p>而函子 $Z$ 将 $\mathbf{B}^n\mathsf{Tang}_k^{\mathbb{R}^n}$ 映射到 $\mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj},*}$ 落在 $\mathcal C\in\mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj}}$ 上的纤维中. 当 $\mathcal C$ Morita 完备时这个纤维等于 $(\infty,n+k)$-范畴 $\mathcal C$ 自身.</p>
 <h2>推论</h2>
 <h3>底层生象</h3>
-<p><strong>命题</strong>. $\mathsf{Tang}_1^{\mathbb{R}^n}$ 的底层生象是一个点自由生成的 $\mathbb E_n$-群 $\Omega^{n} S^n$. 等价地说, 对任意 $\mathbb E_n$-群 $G$,
+<p><strong>命题</strong>. $\mathsf{Tang}_1^{\mathbb{R}^n}$ 的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>是一个点自由生成的 $\mathbb E_n$-群 $\Omega^{n} S^n$. 等价地说, 对任意 $\mathbb E_n$-群 $G$,
 $$
 \operatorname{Hom}_{\mathsf{Grp}_{\mathbb E_n}}(\mathsf{Tang}_1^{\mathbb{R}^n},G) \simeq G.
 $$</p>

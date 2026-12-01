@@ -865,7 +865,7 @@ $$
 $$
 |\mathcal C| := \mathcal C [\mathcal C^{-1}],
 $$
-这个操作是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>: 对任意生象 $A$,
+称为 $\mathcal C$ 的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">生象完备化</a></span>或底层生象. 这个操作是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>: 对任意生象 $A$,
 $$
 \mathsf{Fun}(\mathcal C,A)\simeq\operatorname{Hom}_{\mathsf{Ani}}(|\mathcal C|,A).
 $$</p>
@@ -2588,7 +2588,7 @@ $$</p>
 <p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 余可表 (即 $F = \operatorname{Hom}(c,-)$) 当且仅当其元素范畴有<span class="link local"><a href="./始对象.html" title="始对象 [始对象]">始对象</a></span>, 此时始对象为 $(c,\mathrm{id}_c)$.</p>
 <p>对偶地, 函子 $F\colon \mathcal C^{\mathrm{op}}\to\mathsf{Ani}$ <span class="link local"><a href="./可表函子.html" title="可表函子 [可表函子]">可表</a></span>当且仅当其元素范畴有<span class="link local"><a href="./终对象.html" title="终对象 [终对象]">终对象</a></span>, 此时终对象为 $(c,\mathrm{id}_c)$.</p>
 <h3>与余极限的关系</h3>
-<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 的元素范畴的底层生象 (关于所有态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>) 就是 $F$ 的<span class="link local"><a href="./余极限.html" title="余极限 [余极限]">余极限</a></span>.</p>
+<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 的元素范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span> (关于所有态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>) 就是 $F$ 的<span class="link local"><a href="./余极限.html" title="余极限 [余极限]">余极限</a></span>.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="可表现范畴"><header><h1><span class="taxon"></span>可表现范畴 <a class="slug" href="./可表现范畴.html">[可表现范畴]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
 <p><strong>可表现范畴</strong> $\mathcal C$ 是一个可能很大的范畴, 却能由较小的一族对象 $\mathcal S\hookrightarrow\mathcal C$ 控制.
@@ -2734,6 +2734,17 @@ $$
 <h2>例</h2>
 <h3>链复形</h3>
 <p><span class="link local"><a href="./链复形.html" title="链复形 [链复形]">链复形</a></span>的<span class="link local"><a href="./拟同构.html" title="拟同构 [拟同构]">拟同构</a></span>是一种弱等价. 这表现了<span class="link local"><a href="./链复形无穷范畴.html" title="链复形无穷范畴 [链复形无穷范畴]">链复形 $\infty$-范畴</a></span>.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="生象完备化"><header><h1><span class="taxon"></span>生象完备化 <a class="slug" href="./生象完备化.html">[生象完备化]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>定义</h2>
+<p>范畴 $\mathcal C$ 的<strong>生象完备化</strong>是其对全体态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>
+$$
+|\mathcal C| := \mathcal C [\mathcal C^{-1}].
+$$
+其万有性质是: 对任意<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span> $A$,
+$$
+\operatorname{Fun}(\mathcal C,A)\simeq\operatorname{Hom}(|\mathcal C|,A).
+$$
+函子 $\mathcal C\mapsto |\mathcal C|$ 是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="生象环"><header><h1><span class="taxon"></span>生象环 <a class="slug" href="./生象环.html">[生象环]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>定义</h2>
 <h3>传统</h3>

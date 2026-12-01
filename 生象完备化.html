@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en-US"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width"><title>生象完备化</title><link rel="icon" href="./assets/favicon.ico" /><link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
+
+
+<div id="tcomment"></div>
+<script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const footer = document.querySelector('footer');
+    const commentEl = document.getElementById('tcomment');
+    if (footer && commentEl) {
+      footer.parentNode.insertBefore(commentEl, footer.nextSibling);
+    }
+    twikoo.init({
+      envId: 'https://simplopedia.netlify.app/.netlify/functions/twikoo',
+      el: '#tcomment',
+      path: location.pathname,
+    });
+  });
+</script><style>
+  @font-face {
+    font-family: 'NewCM10';
+    src: url(assets/NewCM10-Book.otf) format('opentype');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: 'NewCM10';
+    src: url(assets/NewCM10-Italic.otf) format('opentype');
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  @font-face {
+    font-family: 'NewCM10';
+    src: url(assets/NewCM10-Bold.otf) format('opentype');
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  body {
+    --text-font-family: "NewCM10", serif !important;
+  }
+</style><template id="inline-section">
+  <section class="inline block" data-taxon="">
+    <details open="">
+      <summary>
+        <header>
+          <h1>
+            <span class="taxon"></span>
+            <div id="title"></div>
+          </h1>
+        </header>
+      </summary>
+      <div id="content"></div>
+    </details>
+  </section>
+</template>
+
+<script>
+  function inlineSection(template, section, taxon, title) {
+    taxon = taxon || section.getAttribute("taxon") || null;
+    title = title || section.getAttribute("title") || "";
+
+    const clone = template.content.cloneNode(true);
+    clone.querySelector("section").dataset.taxon = taxon;
+    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
+    clone.querySelector("#title").replaceWith(title);
+    clone.querySelector("#content").replaceWith(...section.childNodes);
+
+    if (section.hasAttribute("close")) {
+      clone.querySelector("details").removeAttribute("open");
+    }
+    
+    section.replaceWith(clone);
+  }
+
+  const tagTaxonTable = {
+    "exegesis": "Exegesis",
+    "definition": "Definition",
+    "proposition": "Proposition",
+    "remark": "Remark",
+    "conjecture": "Conjecture",
+    "postulate": "Postulate",
+    "claim": "Claim",
+    "observation": "Observation",
+    "fact": "Fact",
+    "hypothesis": "Hypothesis",
+    "axiom": "Axiom",
+    "lemma": "Lemma",
+    "theorem": "Theorem",
+    "corollary": "Corollary",
+    "example": "Example", 
+    "proof": "Proof",
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const template = document.getElementById("inline-section");
+
+    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
+
+    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
+      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
+    });
+  });
+</script><script>
+  function toggleDetailsOpen() {
+    const details = document.querySelector("#toc>div>details");
+    if (!details) return;
+
+    if (window.matchMedia("(max-width: 1000px)").matches) {
+      details.removeAttribute("open");
+    } else {
+      details.setAttribute("open", "");
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
+  window.addEventListener("resize", toggleDetailsOpen);
+</script><style>
+  theme-option {
+    display: inline-block;
+  }
+
+  theme-option>input {
+    display: none;
+  }
+
+  theme-option>label {
+    color: var(--slug-color);
+  }
+
+  theme-option>label:hover {
+    background-color: var(--hover-color-link);
+  }
+
+  theme-option:has(input:checked)>label {
+    color: var(--link-color);
+  }
+
+  theme-option>label::before {
+    content: "[";
+    color: rgba(0, 0, 0, 0);
+  }
+
+  theme-option>label::after {
+    content: "]";
+    color: rgba(0, 0, 0, 0);
+  }
+
+  theme-option:has(input:checked)>label::before {
+    color: var(--link-color);
+  }
+
+  theme-option:has(input:checked)>label::after {
+    color: var(--link-color);
+  }
+</style>
+
+<template id="theme-option-template">
+  <input type="radio" name="theme" />
+  <label></label>
+</template>
+
+<script>
+  const THEME_KEY = `kodama-theme`;
+
+  function storeSelectedTheme(name) {
+    localStorage.setItem(THEME_KEY, name);
+  }
+
+  function getCurrentTheme() {
+    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
+  }
+
+  function selectTheme(themeName) {
+    storeSelectedTheme(themeName);
+    requestAnimationFrame(applyDynamicColorInvert);
+  }
+
+  function applyFavorTheme() {
+    const favoredTheme = getCurrentTheme();
+    if (favoredTheme) {
+      const selector = `input[type='radio'][id='${favoredTheme}']`;
+      const favoredOption = window.themeOptions.querySelector(selector);
+
+      if (favoredOption) {
+        favoredOption.checked = true;
+      } else if (window.primaryOption) {
+        // Fallback to primary theme, if the favored theme is not found
+        // e.g., when the theme options have changed, and the stored theme is no longer available.
+        window.primaryOption.checked = true;
+      }
+    }
+    applyDynamicColorInvert();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    window.themeOptions = document.getElementById("theme-options");
+    const templateContent = document.getElementById("theme-option-template").content;
+
+    customElements.define(
+      "theme-option",
+      class extends HTMLElement {
+        constructor() {
+          super();
+
+          const node = templateContent.cloneNode(true);
+          const themeName = this.getAttribute("name");
+
+          const input = node.querySelector("input");
+          input.setAttribute("id", themeName);
+          input.setAttribute("value", themeName);
+
+          const label = node.querySelector("label");
+          label.setAttribute("for", themeName);
+          label.addEventListener("click", () => selectTheme(themeName));
+
+          while (this.firstChild) {
+            label.appendChild(this.firstChild);
+          }
+          this.appendChild(node);
+        }
+      },
+    );
+
+    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
+    window.primaryTheme = primaryOption?.value;
+
+    applyFavorTheme();
+  });
+</script>
+
+<script>
+  const clamp = (value) => Math.max(0, Math.min(255, value));
+
+  const multiply = ([r, g, b], matrix) => {
+    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
+    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
+    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
+    return [nr, ng, nb];
+  };
+
+  const hueRotate = ([r, g, b], angle = 0) => {
+    const rad = (angle / 180) * Math.PI;
+    const sin = Math.sin(rad);
+    const cos = Math.cos(rad);
+    const matrix = [
+      0.213 + cos * 0.787 - sin * 0.213,
+      0.715 - cos * 0.715 - sin * 0.715,
+      0.072 - cos * 0.072 + sin * 0.928,
+      0.213 - cos * 0.213 + sin * 0.143,
+      0.715 + cos * 0.285 + sin * 0.140,
+      0.072 - cos * 0.072 - sin * 0.283,
+      0.213 - cos * 0.213 - sin * 0.787,
+      0.715 - cos * 0.715 + sin * 0.715,
+      0.072 + cos * 0.928 + sin * 0.072,
+    ];
+    return multiply([r, g, b], matrix);
+  };
+
+  const grayscale = ([r, g, b], value = 1) => {
+    const matrix = [
+      0.2126 + 0.7874 * (1 - value),
+      0.7152 - 0.7152 * (1 - value),
+      0.0722 - 0.0722 * (1 - value),
+      0.2126 - 0.2126 * (1 - value),
+      0.7152 + 0.2848 * (1 - value),
+      0.0722 - 0.0722 * (1 - value),
+      0.2126 - 0.2126 * (1 - value),
+      0.7152 - 0.7152 * (1 - value),
+      0.0722 + 0.9278 * (1 - value),
+    ];
+    return multiply([r, g, b], matrix);
+  };
+
+  const sepia = ([r, g, b], value = 1) => {
+    const matrix = [
+      0.393 + 0.607 * (1 - value),
+      0.769 - 0.769 * (1 - value),
+      0.189 - 0.189 * (1 - value),
+      0.349 - 0.349 * (1 - value),
+      0.686 + 0.314 * (1 - value),
+      0.168 - 0.168 * (1 - value),
+      0.272 - 0.272 * (1 - value),
+      0.534 - 0.534 * (1 - value),
+      0.131 + 0.869 * (1 - value),
+    ];
+    return multiply([r, g, b], matrix);
+  };
+
+  const saturate = ([r, g, b], value = 1) => {
+    const matrix = [
+      0.213 + 0.787 * value,
+      0.715 - 0.715 * value,
+      0.072 - 0.072 * value,
+      0.213 - 0.213 * value,
+      0.715 + 0.285 * value,
+      0.072 - 0.072 * value,
+      0.213 - 0.213 * value,
+      0.715 - 0.715 * value,
+      0.072 + 0.928 * value,
+    ];
+    return multiply([r, g, b], matrix);
+  };
+
+  const linear = ([r, g, b], slope = 1, intercept = 0) => {
+    const scale = 255;
+    return [
+      clamp(r * slope + intercept * scale),
+      clamp(g * slope + intercept * scale),
+      clamp(b * slope + intercept * scale),
+    ];
+  };
+
+  const brightness = (rgb, value = 1) => linear(rgb, value);
+  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
+
+  const invert = ([r, g, b], value = 1) => {
+    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
+    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
+    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
+    return [clamp(nr), clamp(ng), clamp(nb)];
+  };
+
+  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
+  const rgbToHsl = (r, g, b) => {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h, s, l = (max + min) / 2;
+    if (max === min) {
+      h = s = 0;
+    } else {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    return { h: h * 100, s: s * 100, l: l * 100 };
+  };
+
+  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
+    let color = [...rgb];
+    color = invert(color, inv / 100);
+    color = sepia(color, sep / 100);
+    color = saturate(color, sat / 100);
+    color = hueRotate(color, hue * 3.6);
+    color = brightness(color, bri / 100);
+    color = contrast(color, con / 100);
+    return color;
+  };
+
+  const lossFn = (targetRgb, filters) => {
+    const resultRgb = applyFilters([0, 0, 0], filters);
+    const targetHsl = rgbToHsl(...targetRgb);
+    const resultHsl = rgbToHsl(...resultRgb);
+    return (
+      Math.abs(resultRgb[0] - targetRgb[0]) +
+      Math.abs(resultRgb[1] - targetRgb[1]) +
+      Math.abs(resultRgb[2] - targetRgb[2]) +
+      Math.abs(resultHsl.h - targetHsl.h) +
+      Math.abs(resultHsl.s - targetHsl.s) +
+      Math.abs(resultHsl.l - targetHsl.l)
+    );
+  };
+
+  const fix = (value, idx) => {
+    let max = 100;
+    if (idx === 2) max = 7500;                  // saturate
+    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
+    if (idx === 3) { // hue-rotate
+      if (value > max) return value % max;
+      if (value < 0) return max + (value % max);
+      return value;
+    }
+    return Math.max(0, Math.min(max, value));
+  };
+
+  const spsa = (targetRgb, A, a, c, initial, iters) => {
+    const alpha = 1;
+    const gamma = 1 / 6;
+    let values = [...initial];
+    let best = [...values];
+    let bestLoss = Infinity;
+
+    for (let k = 0; k < iters; k++) {
+      const ck = c / Math.pow(k + 1, gamma);
+      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
+      const highArgs = values.map((v, i) => v + ck * deltas[i]);
+      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
+      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
+
+      values = values.map((v, i) => {
+        const g = (lossDiff / (2 * ck)) * deltas[i];
+        const ak = a[i] / Math.pow(A + k + 1, alpha);
+        return fix(v - ak * g, i);
+      });
+
+      const loss = lossFn(targetRgb, values);
+      if (loss < bestLoss) {
+        best = [...values];
+        bestLoss = loss;
+      }
+    }
+    return { values: best, loss: bestLoss };
+  };
+
+  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
+  // A loss below this value is considered visually indistinguishable for most use cases.
+  // The value 25 was determined empirically to balance performance and color accuracy.
+  const ACCEPTABLE_COLOR_LOSS = 25;
+
+  const solveWide = (targetRgb) => {
+    const A = 5;
+    const c = 15;
+    const a = [60, 180, 18000, 600, 1.2, 1.2];
+    let best = { loss: Infinity, values: null };
+    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
+      const initial = [50, 20, 3750, 50, 100, 100];
+      const result = spsa(targetRgb, A, a, c, initial, 1000);
+      if (result.loss < best.loss) best = result;
+    }
+    return best;
+  };
+
+  const solveNarrow = (targetRgb, wideResult) => {
+    const A = wideResult.loss;
+    const c = 2;
+    const A1 = A + 1;
+    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
+    return spsa(targetRgb, A, a, c, wideResult.values, 500);
+  };
+
+  const cssFilterString = (filters) => {
+    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
+    const hueDeg = Math.round(hue * 3.6);
+    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
+  };
+
+  const solveColor = (targetRgb) => {
+    const wide = solveWide(targetRgb);
+    const narrow = solveNarrow(targetRgb, wide);
+    return {
+      values: narrow.values,
+      loss: narrow.loss,
+      filter: cssFilterString(narrow.values),
+    };
+  };
+
+  // Reuse a single canvas / context to avoid memory leaks
+  const colorParseCanvas = document.createElement('canvas');
+  colorParseCanvas.width = 1;
+  colorParseCanvas.height = 1;
+  const colorParseContext = colorParseCanvas.getContext('2d');
+
+  const toRGBArray = (cssColor) => {
+    colorParseContext.fillStyle = cssColor;
+    colorParseContext.fillRect(0, 0, 1, 1);
+
+    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
+    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
+    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
+    return Array.from(rgba.slice(0, 3));
+  };
+
+  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
+  const SOLVED_COLOR_KEY = "solved-";
+
+  function memorizedSolvedFilter(color) {
+    const colorKey = SOLVED_COLOR_KEY + color;
+    const storedFilterOption = localStorage.getItem(colorKey);
+    if (storedFilterOption) {
+      return storedFilterOption;
+    } else {
+      const filter = solveColor(color).filter;
+      localStorage.setItem(colorKey, filter);
+      return filter;
+    }
+  }
+
+  function applyDynamicColorInvert() {
+    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
+    if (textColor && textColor.length > 0) {
+      const rgb = toRGBArray(textColor);
+      const filter = memorizedSolvedFilter(rgb);
+
+      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
+      if (existingStyle) {
+        existingStyle.textContent = `.color-invert {${filter}}`;
+      } else {
+        const style = document.createElement('style');
+        style.id = DYNAMIC_STYLE_ID;
+        style.textContent = `.color-invert {${filter}}`;
+        document.head.appendChild(style);
+      }
+    }
+  }
+</script><script>
+  (() => {
+    const url = "/kodama.json";
+    const interval = 1000; // 1 second
+
+    let lastModified = null;
+
+    async function check() {
+      try {
+        const res = await fetch(url + "?t=" + Date.now(), {
+          method: "HEAD",
+          cache: "no-store",
+        });
+
+        const lm = res.headers.get("last-modified");
+
+        if (lastModified && lm && lm !== lastModified) {
+          location.reload();
+          return;
+        }
+
+        lastModified = lm || lastModified;
+      } catch (e) {
+        // Ignore
+        console.warn("Reload check failed:", e);
+      }
+
+      setTimeout(check, interval);
+    }
+
+    check();
+  })();
+</script><!-- Also see: https://katex.org/docs/autorender -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.css" integrity="sha384-WcoG4HRXMzYzfCgiyfrySxx90XSl2rxY5mnVY5TwtWE6KLrArNKn0T/mOgNL0Mmi" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js" integrity="sha384-J+9dG2KMoiR9hqcFao0IBLwxt6zpcyN68IgwzsCSkbreXUjmNVRhPFTssqdSGjwQ" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<!-- Also see: https://github.com/KaTeX/KaTeX/tree/main/contrib/copy-tex -->
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/copy-tex.min.js" integrity="sha384-HORx6nWi8j5/mYA+y57/9/CZc5z8HnEw4WUZWy5yOn9ToKBv1l58vJaufFAn9Zzi" crossorigin="anonymous"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+        { left: "\\(", right: "\\)", display: false },
+        { left: "\\[", right: "\\]", display: true },
+      ],
+      trust: true,
+      strict: false,
+      throwOnError: false,
+      minRuleThickness: 0.05,
+    });
+  });
+</script>
+<link rel="stylesheet" href="./main.css"><style>
+@media only screen and (min-width: 1000px) {
+  #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
+  nav#toc { max-width: max-content; }
+}
+</style></head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><style>
+  body:has(input[value="furina"]:checked) {
+    --article-max-width: 110ex; /* default: 90ex */
+
+    --color-Furina-deep-navy: #253085;
+    --color-Furina-royal-blue: #465BCF;
+    --color-Furina-aqua-cyan: #6AC6E8;
+    --color-Furina-frost-white: #FAFBFC;
+    --color-Furina-misty-blue: #C4D7ED;
+    --color-Furina-vivid-sapphire: #5670E9;
+    --color-Furina-luminous-hydro: #70DBFF;
+    --color-Furina-bright-periwinkle: #8D84F1;
+    --color-Furina-vintage-gold: #BD9368;
+    --color-Furina-vintage-gold-light: #DDB368;
+    --color-Furina-vintage-gold-ultra-light: #FDF388;
+
+    --background-color: var(--color-Furina-frost-white);
+    --link-color: var(--color-Furina-vivid-sapphire);
+    --slug-color: var(--color-Furina-aqua-cyan);
+    --logo-color: var(--color-Furina-deep-navy);
+
+    --block-background-color: var(--background-color);
+    --shadow-color: rgba(27, 63, 143, 0.06);
+    --radius: 5px;
+    --margin-left: 14px;
+
+    --hover-color-block: var(--block-background-color);
+    --logo-hover-color: #88d;
+    --span-tag-color: #88d;
+    --article-tag-color: #88d;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body:has(input[value="furina"]:checked) {
+      --color-Furina-deep-navy: #B5C0F5;
+      --color-Furina-royal-blue: #D6EBFF;
+      --color-Furina-vivid-sapphire: #96A0FF;
+
+      --background-color: #2f2f2f;
+      --block-background-color: #2f2f2f;
+    }
+  }
+
+  .block {
+    /*2026-3-16 21:10 新增*/
+    padding: 15px;
+    margin-top: 6px;
+    margin-bottom: 6px;
+
+    /*2026-4-17 新增*/
+    /*margin-left: auto;
+    margin-right: auto; -- 好像没有用, 网站设计上不欢迎 block 居中*/
+
+    border-radius: var(--radius);
+    background-color: var(--block-background-color);
+    box-shadow: 0 2px 12px var(--shadow-color);
+  }
+
+  .footnote-definition {
+    margin-left: var(--margin-left);
+  }
+
+  h5,
+  h6,
+  p {
+    margin: 5px;
+  }
+
+  hr {
+    border: none;
+    height: 0;
+    border-bottom: 1px solid var(--color-Furina-luminous-hydro);
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--color-Furina-bright-periwinkle);
+  }
+
+  /* 可选：去除表头下方的重复横线（如果表头需要特殊样式） */
+  thead tr {
+    border-bottom: 2px solid var(--color-Furina-deep-navy);
+  }
+
+  /* 去除最后一行的边框 */
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .footnote-definition>p {
+    display: inline;
+    margin-left: 0;
+    color: var(--color-Furina-bright-periwinkle);
+    font-size: 0.8rem;
+  }
+
+  h1 {
+    font-weight: 600 !important;
+  }
+
+  article > section > details > summary > header > h1 {
+    font-size: 1.75rem !important;
+  }
+
+  h2 {
+    font-weight: 500;
+    font-size: 1.5rem !important;
+    color: var(--color-Furina-deep-navy);
+    margin-bottom: 10px;
+    border-bottom: 1px solid #88d;
+    padding-bottom: 1px;
+    /* 增加底部内边距让横线和文字有间距 */
+  }
+
+  h2::before {
+    content: "\2726";
+    /* ✦ 的Unicode转义码 */
+    display: inline-block;
+    margin-right: 0.3em;
+    /*color: var(--color-Furina-vintage-gold-light);*/
+    /* 替换 color 属性，改为以下背景和裁剪属性 */
+    background: linear-gradient(150deg,
+        var(--color-Furina-vintage-gold-ultra-light) 30%,
+        var(--color-Furina-vintage-gold-light) 60%,
+        var(--color-Furina-vintage-gold) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* 将文字颜色设为透明以显示背景 */
+    /* 组合径向渐变（中心高光）和线性渐变（基础色调） */
+    /*background: radial-gradient(
+      ellipse at center,
+      var(--color-Furina-vintage-gold-ultra-light) 20%,
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-Furina-vintage-gold-light),
+      var(--color-Furina-vintage-gold)
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent; */
+    filter: drop-shadow(0px 1px 1px rgba(184, 150, 131, 0.5));
+    /* 可选：增加与主色呼应的柔和投影 */
+    font-weight: normal;
+  }
+
+
+  h3 {
+    font-weight: 500;
+    color: var(--color-Furina-royal-blue);
+    margin-bottom: 5px;
+  }
+
+  h3::before {
+    content: "\2726";
+    /* ✦ 的Unicode转义码 */
+    display: inline-block;
+    margin-left: 0.06em;
+    margin-right: 0.36em;
+    /*color: var(--color-Furina-vintage-gold-ultra-light);*/
+    background: linear-gradient(150deg,
+        var(--color-Furina-vintage-gold-ultra-light) 20%,
+        var(--color-Furina-vintage-gold-light) 90%,
+        var(--color-Furina-vintage-gold) 95%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: normal;
+  }
+
+  h4 {
+    text-indent: var(--margin-left);
+    font-weight: 700;
+    color: #696cd9;
+    margin-bottom: 0;
+  }
+
+  h5 {
+    text-indent: var(--margin-left);
+    font-weight: 700;
+    color: #8a8ff4;
+    margin-bottom: 0;
+  }
+
+  h6 {
+    text-indent: var(--margin-left);
+    font-weight: 700;
+    color: #aaaff4;
+    margin-bottom: 0;
+  }
+
+  code, pre, .mono {
+    font-family: "Liberation Mono", "Courier New", monospace;
+    font-size: 0.9em; /* 可选微调尺寸 */
+  }
+
+  @media only screen and (max-width: 1000px) {
+    #grid-wrapper>nav {
+      display: none !important;
+    }
+  }
+
+  #toc,
+  #toc .block {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  ul {
+    margin: 5px;
+    margin-left: calc(5px + 2em);
+    padding-left: 0;
+    list-style-type: none;
+  }
+
+  ul li {
+    margin-bottom: 5px;
+    position: relative;
+    padding-left: 0;
+    /*color: var(--text-secondary);*/
+  }
+
+  ul li::before {
+    content: '✦';
+    position: absolute;
+    left : -1em;
+    /*color: var(--color-Furina-vintage-gold-ultra-light);*/
+    font-size: 0.9em;
+  }
+
+  .metadata {
+    color: var(--article-tag-color);
+  }
+
+  .metadata ul {
+    margin : 0;
+  }
+
+  .metadata li::before {
+    content: none;
+  }
+
+  .music-player button {
+    text-decoration: none;
+  }
+
+  .music-player button:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-Furina-vintage-gold-light);
+    /* 金色 */
+    text-underline-offset: 6px;
+    /* 调整下划线与文字距离 */
+    text-decoration-thickness: 1px;
+    /* 线条粗细 */
+  }
+</style>
+
+<theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
+
+<article><section class="block" data-taxon=""><details open><summary id="生象完备化"><header><h1><span class="taxon"></span>生象完备化 <a class="slug" href="./生象完备化.html">[生象完备化]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>定义</h2>
+<p>范畴 $\mathcal C$ 的<strong>生象完备化</strong>是其对全体态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>
+$$
+|\mathcal C| := \mathcal C [\mathcal C^{-1}].
+$$
+其万有性质是: 对任意<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span> $A$,
+$$
+\operatorname{Fun}(\mathcal C,A)\simeq\operatorname{Hom}(|\mathcal C|,A).
+$$
+函子 $\mathcal C\mapsto |\mathcal C|$ 是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
+</details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>算畴 $\mathcal C^{\sqcup}$</h2>
+<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<ul>
+<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+</ul>
+<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+$$
+\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+$$
+例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
+<h2>算畴 $\mathbb B_n$</h2>
+<p>考虑算畴 $\mathbb B_n\to\Gamma$,</p>
+<ul>
+<li>其 $\langle m\rangle$ 上的对象为 $\langle m \rangle$,</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathbb B_n\to\Gamma$ 在 $\alpha$ 上的态射为一系列开嵌入 $\mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n$, 高阶态射为同痕. 注意这个开嵌入<strong>不要求平直</strong>.</li>
+</ul>
+<h3>与 $\mathbb E_n$ 的关系</h3>
+<p>回忆 $\mathbb E_n$ 中的态射是<strong>平直嵌入</strong> $\square^n\times S_i\to \square^n$, 故每给定一个同胚 $\mathbb{R}^n\simeq\square^n$, 就有一个算畴态射
+$$
+\mathbb E_n \to \mathbb B_n.
+$$</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 5.4.2.8). $\mathbb E_n\to \mathbb B_n$ 为算畴的近似.</p>
+<h3>与 $\mathbf{B}\mathrm{Top}(n)$ 的关系</h3>
+<p>记 $\mathrm{Top}(n)\in\mathsf{Grp}$ 为 $\mathbb{R}^n$ 的自同胚群 (作为生象群).</p>
+<p><strong>定理</strong> (Kister–Mazur, <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.1.5). $\mathrm{Top}(n) \to \operatorname{Emb}(\mathbb{R}^n,\mathbb{R}^n)$ 为等价.</p>
+<p>由上述定理, 算畴 $\mathbb B_n$ 的颜色范畴为 $(\mathbb B_n)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)$, 并且有算畴的态射
+$$
+\mathbb B_n\to\mathbf{B}\mathrm{Top}(n)^{\sqcup},
+$$</p>
+<ul>
+<li>将每个对象 $\langle m \rangle$ 对应到 $(\mathbb{R}^n,\cdots,\mathbb{R}^n)$;</li>
+<li>将每个 $\alpha\colon \langle m \rangle \to \langle k \rangle$ 上的态射 $(f_i\colon \mathbb{R}^n\times S_i\hookrightarrow \mathbb{R}^n)_i$ 对应到 $((f_i)|_{j}\colon \mathbb{R}^n\hookrightarrow \mathbb{R}^n)_{i,j}$, 即原来的 $\mathbb{R}^n\times S_i$ 整体嵌入 $\mathbb{R}^n$ 遗忘为独立的 $S_i$ 个嵌入.</li>
+</ul>
+<h2>算畴 $\mathbb E_B$</h2>
+<p>设 $B$ 为生象, 带有映射
+$$
+\theta \colon B \to \mathbf{B}\mathrm{Top}(n).
+$$
+定义算畴
+$$
+\mathbb E_B := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^{\sqcup}} B^\sqcup \to \Gamma.
+$$
+(实际上 $E_B$ 依赖于映射 $\theta$, 只是在记号中省略.)</p>
+<p>算畴 $\mathbb E_B$ 的颜色范畴为
+$$
+(\mathbb E_B)_{\langle 1 \rangle} = \mathbf{B}\mathrm{Top}(n)\times_{\mathbf{B}\mathrm{Top}(n)} B = B.
+$$</p>
+<p><strong>例</strong>. 当 $B = {*}$ 时, $\mathbb E_B = \mathbb E_n$. 进一步, 我们不仅可以考虑 $\mathbf{B}\mathrm{Top}(n)$ 的基点这一个点, 还可以同时考虑一族点, 即有函子
+$$
+  \mathbf{B}\mathrm{Top}(n)\to\mathsf{Operad},
+$$
+$$
+(\theta\colon {*}\to\mathbf{B}\mathrm{Top}(n))\mapsto\mathbb E_{\theta}.
+$$
+换言之, 有生象群 $\mathrm{Top}(n)$ 在算畴 $\mathbb E_n$ 上的一个<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>.</p>
+<p><strong>例</strong>. 当 $B = \mathbf{B}\mathrm{Top}(n)$, $\theta = \mathrm{id}_{\mathbf{B}\mathrm{Top}(n)}$ 时, $\mathbb E_B = \mathbb B_n$.</p>
+<h3>基本性质</h3>
+<p><strong>不交并</strong>.</p>
+<h2>算畴 $\mathbb E_M$</h2>
+<p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
+<p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
+$$
+\begin{array}{ccc}
+\mathbb{R}^n &amp; \rightarrow &amp; \mathbb{R}^n \\
+ &amp; \searrow &amp; \downarrow \\
+ &amp;  &amp; M.
+\end{array}
+$$
+注意这个同痕的选择空间一般不平凡.</p>
+<p><strong>命题</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 5.4.5.2). $\mathbf{B}\mathrm{Top}(n)_{/M}$ 为<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>, 且有等价
+$$
+\mathbf{B}\mathrm{Top}(n)_{/M} \simeq \operatorname{Sing}M, (f\colon \mathbb{R}^n\to M)\mapsto f(0).
+$$</p>
+<p>这个等价给出映射
+$$
+\operatorname{Sing}M \to \mathbf{B}\mathrm{Top}(n),
+$$
+直观上即 $M$ 的<span class="link local"><a href="./切丛.html" title="切丛 [切丛]">切丛</a></span>的分类映射. 记该映射通过前一节所述方式定义的算畴为 $\mathbb E_M$, 即
+$$
+\mathbb E_M := \mathbb B_n\times_{\mathbf{B}\mathrm{Top}(n)^\sqcup} (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup}.
+$$</p>
+<h2>算畴 $\mathsf{Disk}(M)$</h2>
+<p>考虑算畴 $\mathsf{Disk}(M)\to\Gamma$,</p>
+<ul>
+<li>其颜色为 $\mathbb{R}^n$ 到 $M$ 的开嵌入 $\mathbb{R}^n\hookrightarrow M$, 或可等价地表述为 $M$ 中同胚于 $\mathbb{R}^n$ 的开集 $U\subset M$ (这里有一个参数化的问题, 但带不带参数化得到的范畴是等价的, 见 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie</a></span> 的 Remark 5.4.5.8);</li>
+<li>其 $\langle m\rangle$ 上的对象为 $m$ 个颜色的序列;</li>
+<li>对于 $\Gamma$ 中的态射 $\alpha\colon \langle m \rangle \to \langle k \rangle$, 为对每个 $i\in\{1,\cdots,m\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,k\}$, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 在 $\alpha$ 上的态射空间 $\operatorname{Hom}^\alpha((U_i),(V_j))$ 是一个<span class="link local"><a href="./命题(同伦类型论).html" title="命题 (同伦类型论) [命题(同伦类型论)]">命题</a></span> (也就是要么有一个态射, 要么没有态射): 有一个态射 $(U_i)\to (V_j)$ 当且仅当对任意 $j\in S_i$ 有 $V_j\subset U_i$, 且对同一个 $i$, 所有 $V_j$ 互不相交.</li>
+</ul>
+<p>由定义, 算畴 $\mathsf{Disk}(M)\to\Gamma$ 的颜色范畴 $(\mathsf{Disk}(M))_{\langle 1\rangle}$ 为 $M$ 中嵌入圆盘构成的<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span>. 注意这里没有同痕, 没有非平凡 $2$-态射, 并且有些 $1$-态射是不可逆的.</p>
+<p>由定义有自然的算畴态射
+$$
+\mathsf{Disk}(M) \to \mathbb B_n,
+$$
+直观上对每一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$ 仅保留 $\mathbb{R}^n$ 的部分, 同时记住圆盘之间的嵌入.</p>
+<p>另外还有算畴态射
+$$
+\mathsf{Disk}(M) \to (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup},
+$$
+两边的对象的直观都是一组嵌入 $(f_i\colon \mathbb{R}^n\hookrightarrow M)$, 但左边为 $(1,1)$-范畴, 右边为 $(\infty,1)$-范畴.</p>
+<p>进一步, 有交换图
+$$
+\begin{array}{ccc}
+\mathsf{Disk}(M) &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n)_{/M})^{\sqcup} \\
+\downarrow &amp;  &amp; \downarrow \\
+\mathbb B_n &amp; \rightarrow &amp; (\mathbf{B}\mathrm{Top}(n))^{\sqcup},
+\end{array}
+$$
+从而由 $\mathbb E_M$ 的定义有唯一的算畴态射
+$$
+\mathsf{Disk}(M) \to \mathbb E_M.
+$$</p>
+<p><strong>引理</strong> (5.4.5.10). 上述算畴态射在颜色范畴上的函子
+$$
+\mathsf{Disk}(M)_{\langle 1 \rangle}\to(\mathbb E_M)_{\langle 1 \rangle} = \operatorname{Sing}(M)
+$$
+将<span class="link local"><a href="./偏序集.html" title="偏序集 [偏序集]">偏序集</a></span> $\mathsf{Disk}(M)_{\langle 1 \rangle}$ <span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">表现的生象</a></span> (即对全体态射的局部化) 等同于 $\mathbb E_M$ 的颜色范畴即 $\operatorname{Sing}(M)$.</p>
+<p><strong>引理</strong>. (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
+<p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
+$$
+\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+$$
+其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="HADR-alg-patt"><header><h1><span class="taxon"></span>HADR - 代数模式 <a class="slug" href="./HADR-alg-patt.html">[HADR-alg-patt]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<p>详见<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, 这里仅列举要点:</p>
+<p>一个<strong>代数模式</strong>是一个范畴 $\mathcal O$ 配备<span class="link local"><a href="./正交分解系.html" title="正交分解系 [正交分解系]">分解系统</a></span> $(\mathcal O_{\mathrm{act}},\mathcal O_{\mathrm{int}})$, 分别称为<strong>活性映射</strong>与<strong>惰性映射</strong>, 以及<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全子范畴</a></span> $\mathcal O_{\mathrm{el}}\hookrightarrow\mathcal O_{\mathrm{int}}$, 称为<strong>基本对象</strong>的范畴.</p>
+<p>我们的观念是</p>
+<ul>
+<li><strong>底层结构</strong>是基本对象的范畴 $\mathcal O_{\mathrm{el}}$ 上的<span class="link local"><a href="./预层.html" title="预层 [预层]">预层</a></span>;</li>
+<li>代数模式所表达的结构是底层结构上的代数结构, 即<span class="link local"><a href="./单子性函子.html" title="单子性函子 [单子性函子]">单子性函子</a></span> $\mathsf{Seg}_{\mathcal O} \to \widehat {\mathcal O_{\mathrm{el}}}$;</li>
+<li>代数模式只是代数结构的<span class="link local"><a href="./数学对象的表现.html" title="数学对象的表现 [数学对象的表现]">表现</a></span>, 正如<span class="link local"><a href="./景.html" title="景 [景]">景</a></span>是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span>的表现.</li>
+</ul>
+<p>代数模式 $\mathcal O$ 在<span class="link local"><a href="./积幺半范畴.html" title="积幺半范畴 [积幺半范畴]">积幺半范畴</a></span> $\mathcal C$ 中的 <strong>Segal 对象</strong>是一个函子 $F\colon \mathcal O^{\mathrm{op}} \to \mathcal C$, 满足 $F|_{\mathcal O_{\mathrm{int}}}$ 是 $F|_{\mathcal O_{\mathrm{el}}}$ 的<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">右 Kan 扩张</a></span>.</p>
+<p>重要的例子包括</p>
+<ul>
+<li><span class="link local"><a href="./结合代数.html" title="结合代数 [结合代数]">结合代数</a></span>的模式 <span class="link local"><a href="./单纯形范畴.html" title="单纯形范畴 [单纯形范畴]">$\Delta$</a></span>,</li>
+<li><span class="link local"><a href="./交换代数.html" title="交换代数 [交换代数]">交换代数</a></span>的模式 <span class="link local"><a href="./Segal范畴Γ.html" title="Segal 范畴 Γ [Segal范畴Γ]">$\Gamma$</a></span>,</li>
+<li><span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,n)$-范畴</a></span>的模式 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">$\Theta_n$</a></span>,</li>
+<li><span class="link local"><a href="./多重范畴.html" title="多重范畴 [多重范畴]">多重范畴</a></span>的模式 <span class="link local"><a href="./树.html" title="树 (范畴论) [树]">$\Omega$</a></span>.</li>
+</ul>
+<p>Lurie 意义下的<span class="link local"><a href="./算畴.html" title="算畴 [算畴]">算畴</a></span>是一种特殊的代数模式 $\mathcal O \to \Gamma$, 所谓弱 Segal 纤维化.</p>
+<p><strong>关于代数模式方向约定的解释</strong>. 在本页面与<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>页面, 我们使用的方向约定 (即代数模式的底层范畴 $\mathcal O$ 及其子范畴的方向) 与 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 以及 Lurie 都相反. 我认为两种约定都有道理, 并且两者可以视为一对<span class="link local"><a href="./代数-几何对偶.html" title="代数–几何对偶 [代数-几何对偶]">代数–几何对偶</a></span>,</p>
+<ul>
+<li>我们约定中的代数模式 $\mathcal O$ 可视为 “代数侧”, 其对象大致可理解为基本对象生成的自由代数对象, 态射可理解为<strong>变量代换</strong>, 例如 $\mathbb{Z}[t] \to \mathbb{Z}[x,y]$, $t\mapsto x+y$.</li>
+<li>而 Chu–Haugseng 与 Lurie 约定中的范畴 $\mathcal O$ ($\mathcal O^{\otimes}$) 可视为<span class="link local"><a href="./代数-几何对偶.html" title="代数–几何对偶 [代数-几何对偶]">对偶</a></span>的 “几何侧”, 态射可视为<strong>运算</strong>, 例如 $\mathbb A^2 \to \mathbb A^1$, $(x,y)\mapsto x+y$.</li>
+</ul>
+<h2>例子: 游走的自同态</h2>
+<p>记录一个小例子, 可以作为习题检验自己对代数模式的理解.</p>
+<p>考虑仅有一个点 $*$ 和一条边
+$*\to *$
+的有向图, 问这个有向图自由生成的范畴是什么. 注意到它是 $\Delta_{\mathrm{el}}$ 上的预层范畴中的终对象, 通过右 Kan 扩张得到的代数模式 $\Delta_{\mathrm{int}}$ 的 Segal 对象
+$$
+X\colon \Delta_{\mathrm{int}}^{\mathrm{op}}\to\mathsf{Ani}.
+$$
+仍是终对象 (右 Kan 扩张保持终对象):
+$$
+X ([n]) = 1.
+$$
+我们通过左 Kan 扩张求其自由生成的 $\Delta$ 的 Segal 对象:
+$$
+\operatorname{LKE}(X)([1]) = \operatorname{colim}_{[1] \to [n]} X([n]) =
+\big|
+    \{[1]\to [n]\}
+\big|,
+$$
+其中 $|{-}|$ 表示取范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>. 这个指标范畴认真写出来是:</p>
+<ul>
+<li>对象为 $[1]\to [n]$,</li>
+<li>态射为交换图 $\begin{array}{ccc}
+[1] &amp;  &amp;  \\
+\downarrow &amp; \searrow &amp;  \\
+[n] &amp; \rightarrowtail &amp; [m]
+\end{array}$, 其中 $[n]\rightarrowtail [m]$ 是惰性的.</li>
+</ul>
+<p><strong>断言</strong>. 指标范畴 $\{[1]\to [n]\}$ 是 $\mathbb{N}$ 个范畴的无交并, 其中每个部分都是<span class="link local"><a href="./弱可缩范畴.html" title="弱可缩范畴 [弱可缩范畴]">弱可缩范畴</a></span>.</p>
+<p>为了证明上述断言, 考虑每个态射 $[1]\to [n]$ 的活性部分. 对指标范畴中的任意态射 $\begin{array}{ccc}
+[1] &amp;  &amp;  \\
+\downarrow &amp; \searrow &amp;  \\
+[n] &amp; \rightarrowtail &amp; [m]
+\end{array}$, 由于 $[n]\rightarrowtail [m]$ 是惰性的, 其两边 $[1]\to [n]$ 和 $[1]\to [m]$ 的活性部分相同, 这就将指标范畴归为了 $\mathbb{N}$ 个连通分支. 另一方面, 设 $[1] \to [n]$ 的活性部分为 $[1] \to [k]$, 则由正交分解, 存在唯一的惰性映射 $[k]\rightarrowtail [n]$ 连接两者; 故这个连通分支是弱可缩的.</p>
+<p>…</p>
+<p>不难发现左 Kan 扩张给出的自由的 <span class="link local"><a href="./Segal空间.html" title="Segal 对象 [Segal空间]">Segal 生象</a></span> $\operatorname{LKE}(X)$ 为<span class="link local"><a href="./游走.html" title="游走 [游走]">游走</a></span>的自同态 $\mathbf{B}\mathbb{N}$.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="元素范畴"><header><h1><span class="taxon"></span>元素范畴 <a class="slug" href="./元素范畴.html">[元素范畴]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>定义</h2>
+<h3>朴素定义</h3>
+<p>函子 $F\colon \mathcal C\to\mathsf{Set}$ 的<strong>元素范畴</strong> (category of elements) $\mathsf{El}(F)$ 是如下范畴,</p>
+<ul>
+<li>其对象为 $(c,x)$, 其中 $c\in\mathcal C$, $x\in F(c)$;</li>
+<li>态射 $(c,x) \to (d,y)$ 为 $f\colon c\to d$, $F(f)(x) = y$.</li>
+</ul>
+<p>函子 $F\colon \mathcal C^{\mathrm{op}}\to\mathsf{Set}$ 的元素范畴为如下范畴,</p>
+<ul>
+<li>其对象为 $(c,x)$, 其中 $c\in\mathcal C^{\mathrm{op}}$, $x\in F(c)$;</li>
+<li>态射 $(c,x) \to (d,y)$ 为 $f\colon c\to d$, $F(f)(y) = x$.</li>
+</ul>
+<p>在 $\infty$-范畴语境中 $\mathsf{Set}$ 往往换成 <span class="link local"><a href="./Ani.html" title="生象的范畴 [Ani]">$\mathsf{Ani}$</a></span>.</p>
+<h3>作为松拉回</h3>
+<p>函子 $F\colon \mathcal C\to\mathsf{Set}$ 的元素范畴 $\mathsf{El}(F)$ 是如下的<span class="link local"><a href="./松拉回.html" title="松拉回 [松拉回]">松拉回</a></span>.</p>
+<p><figure><img src="./元素范畴-1.svg" class="color-invert"/></figure></p>
+<h2>性质</h2>
+<h3>与可表函子的关系</h3>
+<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 余可表 (即 $F = \operatorname{Hom}(c,-)$) 当且仅当其元素范畴有<span class="link local"><a href="./始对象.html" title="始对象 [始对象]">始对象</a></span>, 此时始对象为 $(c,\mathrm{id}_c)$.</p>
+<p>对偶地, 函子 $F\colon \mathcal C^{\mathrm{op}}\to\mathsf{Ani}$ <span class="link local"><a href="./可表函子.html" title="可表函子 [可表函子]">可表</a></span>当且仅当其元素范畴有<span class="link local"><a href="./终对象.html" title="终对象 [终对象]">终对象</a></span>, 此时终对象为 $(c,\mathrm{id}_c)$.</p>
+<h3>与余极限的关系</h3>
+<p>函子 $F\colon \mathcal C\to\mathsf{Ani}$ 的元素范畴的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span> (关于所有态射的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>) 就是 $F$ 的<span class="link local"><a href="./余极限.html" title="余极限 [余极限]">余极限</a></span>.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="局部化(范畴论)"><header><h1><span class="taxon"></span>局部化 (范畴论) <a class="slug" href="./局部化(范畴论).html">[局部化(范畴论)]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p>在<span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span>中, <strong>局部化</strong>是一种万有的使一些态射变得可逆的方法.</p>
+<p>另见<span class="link local"><a href="./局部化.html" title="局部化 (环, 模) [局部化]">局部化 (环)</a></span>, <span class="link local"><a href="./Bousfield局部化.html" title="Bousfield 局部化 (稳定同伦论) [Bousfield局部化]">Bousfield 局部化 (稳定同伦论)</a></span>, <span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span> (又叫自反局部化).</p>
+<h2>定义</h2>
+<p>设 $\mathcal{C}$ 为范畴, $S$ 为 $\mathcal{C}$ 中的一族态射 ($S$ 往往是一个<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span>). 定义 $\mathcal C$ 关于 $S$ 的<strong>局部化</strong>为满足如下条件的范畴 $\mathcal C[S^{-1}]$ 配备函子 $\mathcal C \to \mathcal C[S^{-1}]$:</p>
+<ul>
+<li>对任意函子 $F\colon \mathcal C\to\mathcal D$, 若 $F$ 将 $S$ 中的每个态射变为同构, 则 $F$ 唯一地穿过 $\mathcal C \to \mathcal C[S^{-1}]$, 即存在唯一的 $\mathcal C[S^{-1}] \to \mathcal D$ 以及交换图
+$$
+\begin{array}{ccc}
+\mathcal C &amp; \rightarrow &amp; \mathcal C[S^{-1}] \\
+ &amp; \searrow &amp; \downarrow \\
+ &amp;  &amp; \mathcal D.
+\end{array}
+$$</li>
+</ul>
+<p>换言之,</p>
+<ul>
+<li>对任意范畴 $\mathcal D$, 记 $\mathsf{Fun}^S(\mathcal C,\mathcal D)$ 为将 $S$ 的态射全变为同构的函子构成的全子范畴, 则
+$$
+\mathsf{Fun}^S(\mathcal C,\mathcal D) \simeq \mathsf{Fun}(\mathcal C [S^{-1}],\mathcal D).
+$$</li>
+</ul>
+<p>等价地, 可定义 $\mathcal C[S^{-1}]$ 为<span class="link local"><a href="./Cat.html" title="范畴的范畴 [Cat]">范畴的范畴 $\mathsf{Cat}$</a></span> 中的如下<span class="link local"><a href="./推出.html" title="推出 (一种余极限) [推出]">推出</a></span>,
+$$
+\begin{array}{ccc}
+\bigsqcup_S \{\cdot\to\cdot\} &amp; \rightarrow &amp; \bigsqcup_S \{\cdot\leftrightarrow\cdot\} \\
+\downarrow &amp;  &amp; \downarrow \\
+\mathcal C &amp; \rightarrow &amp; \mathcal C[S^{-1}]
+\end{array}
+$$
+其中 $\{\cdot\to\cdot\}$ 是<span class="link local"><a href="./游走.html" title="游走 [游走]">游走</a></span>的箭头.</p>
+<h2>例</h2>
+<h3>自反子范畴</h3>
+<p><span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span> $\mathcal D\hookrightarrow\mathcal C$ 是一个局部化: 记其左伴随为 $L\colon \mathcal C\to\mathcal D$, 取 $S$ 为所有被 $L$ 变为同构的态射构成的类.</p>
+<h3>对全体态射局部化</h3>
+<p>范畴 $\mathcal C$ 对全体态射作局部化, 会得到一个<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>
+$$
+|\mathcal C| := \mathcal C [\mathcal C^{-1}],
+$$
+称为 $\mathcal C$ 的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">生象完备化</a></span>或底层生象. 这个操作是嵌入 $\mathsf{Ani} \to \mathsf{Cat}$ 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>: 对任意生象 $A$,
+$$
+\mathsf{Fun}(\mathcal C,A)\simeq\operatorname{Hom}_{\mathsf{Ani}}(|\mathcal C|,A).
+$$</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="缠结假设"><header><h1><span class="taxon"></span>缠结假设 <a class="slug" href="./缠结假设.html">[缠结假设]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p><strong>缠结假设</strong> (tangle hypothesis) 是一系列关于各维数的<span class="link local"><a href="./缠结.html" title="缠结 [缠结]">缠结</a></span>构成的<span class="link local"><a href="./高阶范畴.html" title="高阶范畴 [高阶范畴]">高阶范畴</a></span>的万有性质的命题.</p>
+<p>缠结假设可由<span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边假设</a></span>推出, 直观上因为缠结可视为以球面为奇点数据的 “假奇点”.</p>
+<p><strong>注</strong>. 由于文献 (<span class="link local"><a href="./LurieCob.html" title="On the Classification of Topological Field Theories [LurieCob]">Lurie</a></span>, <span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">Ayala–Francis</a></span> 等) 记号不一 (尤其是指标含义不一), 此处使用的是一个和他们都不相同, 但看上去比较合理的记号.</p>
+<p>我们的指标 $k,n$ 有如下固定的含义:</p>
+<ul>
+<li>缠结范畴 $\mathsf{Tang}_k^{\mathbb{R}^n}$ 是 $\mathbb E_n$-幺半 $(\infty,k)$-范畴. 它是 $\mathsf{Tang}_k^V$ 在 $V = \mathbb{R}^n$ 的特殊情形, 一般地 $V$ 是个标架 $n$ 维流形.</li>
+</ul>
+<p>相关讲义: <span class="link local"><a href="./pre-tangle.html" title="Tangle Hypothesis [pre-tangle]">Tangle Hypothesis</a></span></p>
+<h2>陈述</h2>
+<h3>标架子流形</h3>
+<p>对于 $m\leq n$, 一个 $m$ 维流形 $M$ 带有 $n$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架</a></span> (即 $TM\oplus \mathbb{R}^{n-m}$ 的平凡化) 时, 我们可以将其 “微小加厚”, 当作标架 $n$ 维流形 $M\times D^{n-m}$. 这样思考的好处是: 当我们谈论标架带边流形的边界 (甚至边界的边界…) 时, 可将边界 “微小加厚”, 于是边界 (边界的边界) 与原流形是同维数的流形, 这样边界标架的相容性就变得完全直观了. 下面的定义都可以采用这一直观来理解.</p>
+<p><strong>定义</strong> (标架子流形, <span class="link local"><a href="./LurieCob.html" title="On the Classification of Topological Field Theories [LurieCob]">Lurie</a></span> 的定义 4.4.1). 设 $k,n$ 为自然数, $M$ 是 $m$ 维流形带有 $(n+k)$-标架 ($m \leq n+k$, 但 $M$ 通过 “微小加厚” 当作标架 $n$ 维流形). 定义 $M$ 的 $k$-<strong></strong><span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架子流形</a></span> (又称<span class="link local"><a href="./缠结.html" title="缠结 [缠结]">标架缠结</a></span>) 为如下资料:</p>
+<ul>
+<li>余 $n$ 维子流形 $M_n \subset M$ (直观: $M_n$ 通过继承 $M$ 的 “微小加厚” 当作 $k$ 维流形, 余维数在加厚前后不变); 特别地, 当 $m&lt; n$ 时 $M_n = \varnothing$;</li>
+<li>$M_n$ 的 Gauss 映射 $M_n\to\mathrm{Gr}_{n,n+k} = \mathrm{O}(n+k)/(\mathrm{O}(n)\times\mathrm{O}(k))$ 的一个零伦.</li>
+</ul>
+<p><strong>注</strong>. 标架子流形的 “标架” <strong>不是</strong>切丛或法丛的平凡化, 也不是任何一个单独的向量丛的平凡化; 它是子丛作为一个丛映射的平凡化. 当余维数 $n$ 趋于 $\infty$ 时, $\mathrm{Gr}_{n,n+k}$ 的余极限为 $\mathbf{B}\mathrm{O}(k)$, 它退化到标架流形的 “标架”.</p>
+<p><strong>例</strong>. 如下是 $\mathbb{R}^{1+1}$ 的一个 $1$-标架子流形 ($n=k=1$):</p>
+<img src="/assets/tangle-hypothesis-framed-submanifold-example-1.svg" alt="" width="200" style="display:block; margin:auto;">
+<p>注意, 下图的圆圈<strong>不是</strong> $\mathbb{R}^{1+1}$ 的 $1$-标架子流形! 尽管圆圈的切丛和法丛都平凡, 但 Gauss 映射 $S^1\to\mathrm{Gr}_{1,2} = \mathbb{R}P^1$ 不平凡
+(它是 $\mathrm{Gr}_{1,2}$ 的二重覆叠).</p>
+<img src="/assets/tangle-hypothesis-framed-submanifold-example-2.svg" alt="" width="200" style="display:block; margin:auto;">
+<p><strong>例</strong>. 仍设 $n=k=1$, $n+k=2$. 考虑 $\mathbb{R}$ 作为 $2$-标架流形 (微小加厚), 那么 $\mathbb{R}$ 的一个 $1$-标架子流形是一个离散点集, 每个点带有 $*\to\mathrm{Gr}_{1,2} = \mathbb{R}P^1$ 的一个零伦, 这等同于一个 $\pi_1\mathrm{Gr}_{1,2} \simeq\mathbb{Z}$ 的元素. 作为对比, $1$-标架的 $0$ 维流形等同于离散点集每个点带一个正负号.</p>
+<p><strong>例</strong>. 设 $n=2$, $k=1$, $n+k=3$. 三维空间中的圆圈 (<span class="link local"><a href="./纽结.html" title="纽结 [纽结]">纽结</a></span>) <strong>是</strong> $\mathbb{R}^{2+1}$ 的 $1$-标架子流形. 因为它的 Gauss 映射 $S^1\to\mathrm{Gr}_{1,3} = \mathbb{R}P^2$ 零伦 (它是 $\pi_1\mathbb{R}P^2 \simeq\mathbb{Z}/2$ 的生成元的两倍). 进一步, 我们知道它上面有 $\pi_2\mathbb{R}P^2\simeq\mathbb{Z}$ 那么多种标架.
+这个整数可理解为丝带的缠绕数. 详见<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架流形</a></span>页面中的讨论.</p>
+<p><strong>注</strong>. 虽然叫做 $k$-标架子流形, 但在我看来它的余维数 $n$ 是一个更本质的量. 这个余维数 $n$ 正是定义 $\mathsf{Tang}_k^V$ 所用的 “背景流形” $V$ 的维数. 我认为另一件事情也和这个 $n$ 有关: 在<span class="link local"><a href="./notes-manifold-diagrams.html" title="高阶范畴的流形图示 [notes-manifold-diagrams]">流形图</a></span>中, 最高维区域表示对象, 而余 $n$ 维区域表示 $n$-态射.</p>
+<h3>缠结范畴</h3>
+<p>我们用 $\mathsf{Tang}_{k}^{\mathbb{R}^n}$ 表示如下的 <span class="link local"><a href="./En-代数.html" title="En-代数 [En-代数]">$\mathbb E_n$</a></span>-幺半 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,k)$-范畴</a></span>:</p>
+<ul>
+<li>其对象为 $\mathbb{R}^n$ (带 $(n+k)$-标架) 中的 $k$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架</a></span> $0$ 维紧子流形, 其上 $\mathbb E_n$-结构是直观的;</li>
+<li>其 $i\leq k$ 阶态射为 $\mathbb{R}^{i+n}$ (注意仍带 $(n+k)$-标架) 中的 $i$ 维 $k$-标架紧子流形;</li>
+<li>其高于 $k$ 阶态射为<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>.</li>
+</ul>
+<p>如下是 $\mathsf{Tang}_1^{\mathbb{R}^2}$ 中的一个 $1$-态射的示意 (未画出标架).</p>
+<img src="/assets/tangle-Tang-1-E2.svg" alt="" width="250" style="display:block; margin:auto;">
+<h3>缠结假设的陈述</h3>
+<p><strong>命题</strong>. 范畴 $\mathsf{Tang}_{k}^{\mathbb{R}^n}$ 是一个<span class="link local"><a href="./完全可对偶对象.html" title="完全可对偶对象 [完全可对偶对象]">完全可对偶对象</a></span>所<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由</a></span>生成的 <span class="link local"><a href="./En-代数.html" title="En-代数 [En-代数]">$\mathbb E_n$</a></span>-幺半 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,k)$-范畴</a></span>.</p>
+<p>等价的陈述是: 范畴 $\mathsf{Tang}_{k}^{\mathbb{R}^n}$ 是一个对象自由生成的<span class="link local"><a href="./刚性幺半范畴.html" title="刚性幺半范畴 [刚性幺半范畴]">刚性</a></span> <span class="link local"><a href="./En-代数.html" title="En-代数 [En-代数]">$\mathbb E_n$</a></span>-幺半 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,k)$-范畴</a></span>.
+这就是说, 对任意含对偶的 $\mathbb E_n$-幺半 $(\infty,k)$-范畴 $\mathcal C$, 有等价
+$$
+\mathsf{Fun}_{\mathbb E_n}(\mathsf{Tang}_k^{\mathbb{R}^n},\mathcal C) \simeq \mathcal C^{\simeq}.
+$$</p>
+<p><strong>例</strong>. $k=0$ 的情形: $\mathsf{Tang}_0^{\mathbb{R}^n}$ 是一个元素自由生成的 $\mathbb E_n$-幺半群. 它就是 $\mathbb{R}^n$ 上有限个互异点的<span class="link local"><a href="./构形空间.html" title="构形空间 [构形空间]">构形空间</a></span>.</p>
+<p><strong>例</strong>. 设 $n=k=1$; $\mathsf{Tang}_1^{\mathbb{R}^1}$ 是一个<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span>自由生成的幺半 $(\infty,1)$-范畴. 由前面关于 $\mathbb{R}$ 与 $\mathbb{R}^{2}$ 的 $1$-标架子流形的讨论, 我们知道</p>
+<ul>
+<li>其对象为 $\mathbb{R}$ 中的 $1$-标架 $0$ 维紧子流形, 即 $\mathbb{R}$ 的有限子集每个元素带一个整数标记 (也就是整数的有限序列).</li>
+<li>带标记 $0$ 的点, 其左右对偶分别为带 $-1$ 和 $1$ 标记的点. $-1$ 和 $1$ 在这里并不同构. 一般地, $(a,b,c)$ 的右对偶是 $(c+1,b+1,a+1)$.</li>
+</ul>
+<img src="/assets/tangle-hypothesis-example-1.svg" alt="" width="450" style="display:block; margin:auto;">
+<p><strong>例</strong>. 设 $n=2$, $k=1$; $\mathsf{Tang}_1^{\mathbb{R}^2}$ 是一个可对偶对象自由生成的<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半 $(\infty,1)$-范畴</a></span>. 特别地, 给定辫幺半范畴 $\mathcal C$ 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> $V$, 就能给出一个<span class="link local"><a href="./纽结.html" title="纽结 [纽结]">纽结不变量</a></span>, 称为 <span class="link local"><a href="./RTinv.html" title="Reshetikhin–Turaev 不变量 [RTinv]">Reshetikhin–Turaev 不变量</a></span>.</p>
+<h3>逆环版本</h3>
+<p>由于<span class="link local"><a href="./逆环假设.html" title="逆环假设 [逆环假设]">逆环假设</a></span>, 上述命题还有一个用 $(\infty,n+k)$-范畴
+$$
+\mathbf{B}^n \mathsf{Tang}_{k}^{\mathbb{R}^n}
+$$
+陈述的版本. 这个 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,n+k)$-范畴</a></span>可以描述如下:</p>
+<ul>
+<li>其 $i$ 阶态射为 $\mathbb{R}^{i}$ (带 $(n+k)$-标架) 中的余 $n$ 维 $k$-标架<span class="link local"><a href="./缠结.html" title="缠结 [缠结]">缠结</a></span> (特别地, $i &lt; n$ 阶态射唯一);</li>
+<li>其高于 $n+k$ 阶态射为<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>.</li>
+</ul>
+<p><strong>命题</strong>. 范畴 $\mathbf{B}^n \mathsf{Tang}_{k}^{\mathbb{R}^n}$ 是一个基点的<span class="link local"><a href="./完全可对偶对象.html" title="完全可对偶对象 [完全可对偶对象]">完全可伴随</a></span> $n$ 阶自同态所<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由</a></span>生成的 <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,n+k)$-范畴</a></span>.</p>
+<h3>一般背景流形的版本</h3>
+<p>设 $V$ 为 $n$ 维 $(n+k)$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架流形</a></span>.</p>
+<p>缠结范畴 $\mathsf{Tang}_k^{\mathbb{R}^n}$ 可视为范畴 $\mathsf{Tang}_k^{V}$ 在 $V = \mathbb{R}^n$ 的特例. 其大致描述如下:</p>
+<ul>
+<li>$\mathsf{Tang}_k^{V}$ 的对象为 $V$ 的 $0$ 维 $k$-标架紧子流形;</li>
+<li>一般地, $\mathsf{Tang}_k^{V}$ 的 $i\leq k$ 阶态射为 $V\times\mathbb{R}^i$ 中的 $i$ 维 $k$-标架紧子流形;</li>
+</ul>
+<p>很明显, $\mathsf{Tang}_k^{V}$ 具有 <span class="link local"><a href="./E_M-算畴.html" title="E_M-算畴 [E_M-算畴]">$\mathbb E_V$</a></span>-结构.</p>
+<h3>与配边假设的关系</h3>
+<p><span class="link local"><a href="./配边范畴.html" title="配边范畴 [配边范畴]">配边范畴</a></span> $\mathsf{Bord}_k$ 是
+$\mathsf{Tang}_{k}^{\mathbb{R}^n}$
+“在 $n \geq \infty$ 的极限”; 人们也称其为<strong>稳定</strong>情形. 此时 (至少直观上) 缠结假设趋向于<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>: $\mathsf{Bord}_k$ 是一个<span class="link local"><a href="./完全可对偶对象.html" title="完全可对偶对象 [完全可对偶对象]">完全可对偶对象</a></span>所<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由</a></span>生成的<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半</a></span> <span class="link local"><a href="./∞-n-范畴.html" title="(∞,n)-范畴 [∞-n-范畴]">$(\infty,k)$-范畴</a></span>.</p>
+<h3>与带奇点配边假设的关系</h3>
+<p>简要介绍 <span class="link local"><a href="./LurieCob.html" title="On the Classification of Topological Field Theories [LurieCob]">Lurie</a></span> 的思路.</p>
+<p>考虑 $(n+k)$ 维奇点数据 $\vec{X} = (X_0 = *,X_n = *)$, $E_n = S^{n-1}$. 那么 $\vec{X}$-流形相当于 $(n+k)$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架流形</a></span> $M$ 与余 $n$ 维的 $k$-<span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">标架子流形</a></span> $M_n\subset M$.</p>
+<p>考虑<span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边范畴</a></span> $\mathsf{Bord}_{n+k}^{\vec{X}}$, 其 $(i\leq n+k)$-态射为 $i$ 维 $\vec{X}$-流形, 即 $i$ 维 $(n+k)$-标架流形带余 $n$ 维 $k$-标架子流形.
+通过遗忘那些余 $n$ 维子流形有到 $\mathsf{Bord}_{n+k}^{\mathrm{fr}}$ 的函子
+$$
+r\colon \mathsf{Bord}_{n+k}^{\vec{X}}\to \mathsf{Bord}_{n+k}^{\mathrm{fr}}.
+$$
+它是 “包含” 函子 $i\colon \mathsf{Bord}_{n+k}^{\mathrm{fr}} \to \mathsf{Bord}_{n+k}^{\vec{X}}$ 的收缩.</p>
+<p>同时, 将 $\mathbf{B}^n\mathsf{Tang}_k^{\mathbb{R}^n}$ 的 $(i\leq n+k)$-态射 (即 $\mathbb{R}^i$ 的余 $n$ 维 $k$-标架子流形) 视为 $i$ 维 $\vec{X}$-流形, 有函子
+$$
+\mathbf{B}^n\mathsf{Tang}_k^{\mathbb{R}^n}\to \mathsf{Bord}_{n+k}^{\vec{X}}.
+$$</p>
+<p>对任意 Morita 完备的含对偶 $(\infty,n+k)$-范畴 $\mathcal C$ 以及基点 $1\in\mathcal C$, 有函子 $Z_0\colon \mathsf{Bord}_{n+k}^{\mathrm{fr}} \to \mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj},*}$ 使得 $Z_0(*) = (\mathcal C,1)$. 若又给定 $\eta\in\Omega^n\mathcal C$, 则<span class="link local"><a href="./cob-sing.html" title="带奇点配边假设 [cob-sing]">带奇点配边假设</a></span>给出函子 $Z\colon \mathsf{Bord}_{n+k}^{\vec{X}}\to \mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj},*}$
+将 $n$-态射
+$({*}\in\mathbb{R}^n)$ 对应到 $\eta$.</p>
+<p>而函子 $Z$ 将 $\mathbf{B}^n\mathsf{Tang}_k^{\mathbb{R}^n}$ 映射到 $\mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj},*}$ 落在 $\mathcal C\in\mathsf{Cat}_{(\infty,n+k)}^{\mathrm{Adj}}$ 上的纤维中. 当 $\mathcal C$ Morita 完备时这个纤维等于 $(\infty,n+k)$-范畴 $\mathcal C$ 自身.</p>
+<h2>推论</h2>
+<h3>底层生象</h3>
+<p><strong>命题</strong>. $\mathsf{Tang}_1^{\mathbb{R}^n}$ 的<span class="link local"><a href="./生象完备化.html" title="生象完备化 [生象完备化]">底层生象</a></span>是一个点自由生成的 $\mathbb E_n$-群 $\Omega^{n} S^n$. 等价地说, 对任意 $\mathbb E_n$-群 $G$,
+$$
+\operatorname{Hom}_{\mathsf{Grp}_{\mathbb E_n}}(\mathsf{Tang}_1^{\mathbb{R}^n},G) \simeq G.
+$$</p>
+</details></section></details></section></footer></article></div></body></html>
