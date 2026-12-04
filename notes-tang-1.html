@@ -946,6 +946,11 @@ $$</p>
 </ul>
 </li>
 </ul>
+<h3>分层空间的分解同调</h3>
+<ul>
+<li>相关笔记: <span class="link local"><a href="./strat-fact.html" title="分层空间的分解同调 [strat-fact]">分层空间的分解同调</a></span></li>
+<li>参考文献: <span class="link local"><a href="./AyalaFrancisTanakaFact.html" title="Factorization homology of stratified spaces [AyalaFrancisTanakaFact]">Ayala–Francis–Tanaka, Factorization homology of stratified spaces</a></span></li>
+</ul>
 <h3>$(\infty,n)$-范畴的分解同调</h3>
 <ul>
 <li>相关笔记: <span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
@@ -1253,12 +1258,23 @@ $$</p>
 </ul>
 <p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
 <h2>观念</h2>
-<p><strong>注意</strong>. 本节记载的观念可能是错误的.</p>
-<p>我们设想对于标架分层流形 $V$ 定义 $\mathsf{Tang}_k^V$ 为如下函子:
+<p><strong>注意</strong>. 本节记载的观念可能不准确.</p>
+<p>我们设想对于某种标架分层 $n$-流形 $V$ 以及自然数 $k$ 定义一个 $\mathbb E_V$-$(\infty,k)$-范畴 $\mathsf{Tang}_k^V$.</p>
+<p>直观上,</p>
+<ul>
+<li>$\mathbb E_V$ 是以 $V$ 中的基本圆盘 (可能含奇点) 为颜色的算畴, 一个 $\mathbb E_V$-范畴包含每种颜色的对象.</li>
+<li>对于每个基本圆盘 $U$, 相应颜色的对象为 $U$ 中的有限点集合, 对于 $i\leq k$, 其 $i$-态射为 $U\times [0,1]^i$ 中的 $i$ 维缠结.</li>
+</ul>
+<p>稍具体一些, 我希望定义 $\mathsf{Tang}_k^V$ 为如下函子:
 $$
-\mathsf{Disk}(V)\times\Theta_k^{\mathrm{op}}\to\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^n,-)}\mathsf{Ani},
+\mathsf{Disk}(V)\times\Theta_k^{\mathrm{op}}\xrightarrow{(-)\times\langle-\rangle}\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^n,-)}\mathsf{Ani},
 $$
-希望它构成 $\mathbb E_V$-幺半 $(\infty,k)$-范畴.</p>
+其中</p>
+<ul>
+<li>$\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}$ 指的是分类某种标架 $(n+k)$-流形丛的范畴;</li>
+<li>$(-)\times\langle-\rangle$ 指的是将基本圆盘与 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴 $\Theta_n$</a></span> 的对象的胞腔实现作乘积得到标架 $(n+k)$-流形;</li>
+<li>整个函子满足关于 $\mathsf{Disk}(V)$ 和 $\Theta_k$ 的 Segal 条件以及<span class="link local"><a href="./泛等性.html" title="泛等性 [泛等性]">泛等性</a></span>, 使得它构成 $\mathbb E_V$-$(\infty,k)$-范畴.</li>
+</ul>
 <p>假如一个类似 <span class="link local"><a href="./AyalaFrancisFact.html" title="Factorization homology of topological manifolds [AyalaFrancisFact]">Ayala–Francis</a></span> 的分解同调
 $$
 \int_{(-)}\colon \mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}\to\mathsf{Fun}(\mathsf{Mfd}_{n+k}^{\mathrm{sfr}} ?,\mathsf{Ani})
@@ -1269,11 +1285,13 @@ $$
 \begin{aligned}
     &amp;\operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}}(\mathsf{Tang}_k^V,\mathcal C)\\
     &amp;\simeq
-    \operatorname{Hom}_{\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}} ?,\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
+    \operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}} ?,\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
     &amp;\simeq
     \operatorname{Hom}
     \left(\mathbf{y}_V,\int\mathcal C\right)\\
     &amp;\simeq \int_V\mathcal C .
     \end{aligned}
 $$</p>
+<p>todo: 重新整理整个故事,分解同调写成代数模式之间的拉-推.</p>
+<p><strong>例</strong>. 设 $V$ 为光滑流形, 代数模式 $\mathsf{Disk}(V)$</p>
 </details></section></details></section></footer></article></div></body></html>

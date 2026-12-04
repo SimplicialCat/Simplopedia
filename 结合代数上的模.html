@@ -2020,6 +2020,41 @@ $$
 </ul>
 <h2>例</h2>
 <p>$U_h \mathfrak {sl}_2$ 为拟三角代数.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="拟凝聚层"><header><h1><span class="taxon"></span>拟凝聚层 <a class="slug" href="./拟凝聚层.html">[拟凝聚层]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p><span class="link local"><a href="./概形.html" title="概形 [概形]">概形</a></span> (或<span class="link local"><a href="./环化空间.html" title="环化空间 [环化空间]">环化空间</a></span>, <span class="link local"><a href="./环化意象.html" title="环化意象 [环化意象]">环化意象</a></span>) $(X,\mathcal O)$ 上的拟凝聚层是环上的<span class="link local"><a href="./结合代数上的模.html" title="结合代数上的模 [结合代数上的模]">模</a></span>的推广, 有两种看似不同的理解:</p>
+<ol>
+<li>作为一族环 $\mathcal O (U)$ 上的相容的模, 即 $\mathsf{QCoh}(X,\mathcal O) = \operatorname{lim}_{U}\mathsf{Mod}(\mathcal O(U))$;</li>
+<li>作为环对象 $\mathcal O$ 的模, 局部上可表示为自由模之间态射的余核.</li>
+</ol>
+<p>在局部仿射的空间上, 上述两种理解是等价的. 若没有某种局部仿射条件, 两种概念一般不等价, 但此时拟凝聚层这个概念似乎不太有意义.</p>
+<p>概形 $X$ 的拟凝聚层的范畴 $\mathsf{QCoh}(X)$ 是代数几何中的一种代数对象 (见<span class="link local"><a href="./代数-几何对偶.html" title="代数–几何对偶 [代数-几何对偶]">代数–几何对偶</a></span>). 取拟凝聚层 $X \mapsto \mathsf{QCoh}(X)$ 构成一个由 (qcqs) 概形到<span class="link local"><a href="./可表现范畴.html" title="可表现范畴 [可表现范畴]">可表现</a></span><span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span>的嵌入.</p>
+<p>拟凝聚层还有在<span class="link local"><a href="./高阶范畴.html" title="高阶范畴 [高阶范畴]">高阶范畴</a></span>语境中的推广 (<span class="link local"><a href="./范畴化.html" title="范畴化 [范畴化]">范畴化</a></span>), 见<span class="link local"><a href="./高阶拟凝聚层.html" title="高阶拟凝聚层 [高阶拟凝聚层]">高阶拟凝聚层</a></span>.</p>
+<h2>定义</h2>
+<h3>传统</h3>
+<p><span class="link local"><a href="./概形.html" title="概形 [概形]">概形</a></span> $X$ 上的拟凝聚层是 $\mathcal O_X$-模 $M$, 满足在每个仿射<span class="link local"><a href="./开嵌入.html" title="开嵌入 [开嵌入]">开子概形</a></span> $\operatorname{Spec} A\hookrightarrow X$ 上等同于某个 $A$-模 $M$ 对应的模层 $\widetilde M$.</p>
+<p>更一般地, <span class="link local"><a href="./环化空间.html" title="环化空间 [环化空间]">环化空间</a></span> $(X,\mathcal O)$ 的拟凝聚模的范畴 $\mathsf{QCoh}(X,\mathcal O)$ 是由 “局部上为自由模之间态射的余核” 的 $\mathcal O$-模构成的范畴.</p>
+<h3>函子式</h3>
+<p>设 $X$ 为<span class="link local"><a href="./概形.html" title="概形 [概形]">概形</a></span>, 或更一般的 (定义在<span class="link local"><a href="./仿射概形.html" title="仿射概形 [仿射概形]">仿射概形范畴</a></span> $\mathsf{Aff}$ 或类似范畴上的) <span class="link local"><a href="./叠.html" title="叠 [叠]">叠</a></span>. 定义 $X$ 上的拟凝聚层范畴为
+$$
+\mathsf{QCoh}(X) := \operatorname{lim}_{\operatorname{Spec}A \to X}\mathsf{Mod}(A).
+$$</p>
+<p>换言之, <span class="link local"><a href="./仿射概形.html" title="仿射概形 [仿射概形]">仿射概形</a></span> $\operatorname{Spec}A$ 上的拟凝聚层就定义为 $A$-模; 而一般概形 $X$ 上的拟凝聚层范畴 $\mathsf{QCoh}(X)$ 是由如下<span class="link local"><a href="./Kan扩张.html" title="Kan 扩张 [Kan扩张]">左 Kan 扩张</a></span>给出:
+$$
+\begin{array}{ccc}
+\mathsf{Aff} &amp; \overset{\mathsf{Mod}}{\to} &amp; \mathsf{Cat} \\
+\downarrow &amp; \nearrow &amp;\\
+\mathsf{Sch}&amp;&amp;
+\end{array}
+$$
+其中 $\mathsf{Aff} \to \mathsf{Sch}$ 是<span class="link local"><a href="./米田嵌入.html" title="米田嵌入 [米田嵌入]">米田嵌入</a></span>.</p>
+<h2>性质</h2>
+<h3>截面的可控奇异性</h3>
+<p>设 $X$ 为<span class="link local"><a href="./拟紧概形.html" title="拟紧概形 [拟紧概形]">拟紧</a></span><span class="link local"><a href="./拟分离概形.html" title="拟分离概形 [拟分离概形]">拟分离</a></span>概形, $f\in\Gamma(X,\mathcal O_X)$ 为整体函数, 考虑 $f$ 不消失的开子空间 $X_f$, 则对任意拟凝聚层 $F$,
+$$
+F(X)_f \to F(X_f)
+$$
+为同构. 这个事实的一种直观是, 拟凝聚层截面的<strong>奇异性</strong>总是可控的, 类似于一个亚纯函数.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="杠–余杠对偶"><header><h1><span class="taxon"></span>杠–余杠对偶 <a class="slug" href="./杠–余杠对偶.html">[杠–余杠对偶]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>定义</h2>
 <p>设<span class="link local"><a href="./幺半范畴.html" title="幺半范畴 [幺半范畴]">幺半范畴</a></span> $\mathcal C$ 具有<span class="link local"><a href="./几何实现(单纯图表的余极限).html" title="几何实现 (作为单纯图表的余极限) [几何实现(单纯图表的余极限)]">几何实现</a></span>且单位 $1$ 是<span class="link local"><a href="./终对象.html" title="终对象 [终对象]">终对象</a></span>. 对于<span class="link local"><a href="./结合代数.html" title="结合代数 [结合代数]">结合代数</a></span> $A$, 通过唯一的<span class="link local"><a href="./增广结合代数.html" title="增广结合代数 [增广结合代数]">增广</a></span> $A\to 1$, 单位 $1$ 具有 $A$ 上的<span class="link local"><a href="./结合代数上的模.html" title="结合代数上的模 [结合代数上的模]">左模</a></span>与右模结构. 考虑<span class="link local"><a href="./双边杠构造.html" title="双边杠构造 [双边杠构造]">双边杠构造</a></span>
