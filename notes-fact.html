@@ -1303,48 +1303,77 @@ $$</p>
 <p>前置:</p>
 <ul>
 <li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./strat-fact.html" title="分层空间的分解同调 [strat-fact]">分层空间的分解同调</a></span></li>
 <li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
 </ul>
 <p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
+<p>本页记载我关于推广缠结假设的不成熟的想法.</p>
 <h2>观念</h2>
 <p><strong>注意</strong>. 本节记载的观念可能不准确.</p>
-<h3>缠结范畴</h3>
-<p>我们设想对于某种标架分层 $n$-流形 $V$ (甚至更一般的一个奇点类型的范畴?) 以及自然数 $k$ 定义一个 $\mathbb E_V$-$(\infty,k)$-范畴 $\mathsf{Tang}_k^V$.</p>
-<p>直观上,</p>
-<ul>
-<li>$\mathbb E_V$ 是以 $V$ 中的基本圆盘或基本奇点类型为颜色的算畴或代数模式, 一个 $\mathbb E_V$-范畴包含每种颜色的对象.</li>
-<li>对于每个基本圆盘 $U$, 相应颜色的对象为 $U$ 中的有限点集合, 对于 $i\leq k$, 其 $i$-态射为 $U\times [0,1]^i$ 中的 $i$ 维缠结.</li>
-</ul>
-<p>稍具体一些, 我希望定义 $\mathsf{Tang}_k^V$ 为如下函子:
+<h3>起始数据: 圆盘与胞腔上的系数函子</h3>
+<p>给定奇点数据 (category of basics)
 $$
-\mathsf{Disk}(V)\times\Theta_k^{\mathrm{op}}\xrightarrow{(-)\times\langle-\rangle}\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^n,-)}\mathsf{Ani},
+\mathcal B\to\mathsf{Bsc},
+$$
+固定自然数 $k$, 以及函子
+$$
+F\colon \mathsf{Disk}(\mathcal B) \times \Theta_k^{\mathrm{op}} \to \mathsf{Ani}.
+$$
+目前我设想的是某种可表函子
+$$
+F = \operatorname{Hom}_{\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}}(\mathbb{R}^n, (-)\times\langle - \rangle ).
 $$
 其中</p>
 <ul>
-<li>$\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}$ 指的是分类某种标架 $(n+k)$-流形丛的范畴;</li>
-<li>$(-)\times\langle-\rangle$ 指的是将基本圆盘与 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴 $\Theta_n$</a></span> 的对象的胞腔实现作乘积得到标架 $(n+k)$-流形;</li>
-<li>整个函子满足关于 $\mathsf{Disk}(V)$ 和 $\Theta_k$ 的 Segal 条件以及<span class="link local"><a href="./泛等性.html" title="泛等性 [泛等性]">泛等性</a></span>, 使得它构成 $\mathbb E_V$-$(\infty,k)$-范畴.</li>
+<li>$\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}$ 指的是分类稳固标架 (solid framed) $(n+k)$-流形丛的范畴, 其对象是标架流形, 态射是 $[0,1]$ ($0$ 处有一分层) 上的可构造丛, 等等;</li>
+<li>$(-)\times\langle-\rangle$ 指的是将基本圆盘与 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴 $\Theta_k$</a></span> 的对象的胞腔实现作乘积得到标架 $(n+k)$-流形;</li>
+<li>整个函子满足关于 $\mathsf{Disk}(\mathcal B)$ 和 $\Theta_k$ 的 Segal 条件, 从而给出 $\mathsf{Disk}(\mathcal B)$-结构的 $(\infty,k)$-范畴.</li>
 </ul>
-<h3>分解同调</h3>
-<p>假如一个类似 <span class="link local"><a href="./AyalaFrancisFact.html" title="Factorization homology of topological manifolds [AyalaFrancisFact]">Ayala–Francis</a></span> 的分解同调
+<h3>缠结范畴的定义</h3>
+<p>特别地, 对于 $\mathcal B$-结构分层流形 $V$, 函子 $F$ 在其切片上的限制
 $$
-\int_{(-)}\colon \mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}\to\mathsf{Fun}(\mathsf{Mfd}_{n+k}^{\mathrm{sfr}} ?,\mathsf{Ani})
+F_V\colon \mathsf{Disk}(\mathcal B)_{/V} \times \Theta_k^{\mathrm{op}}\to\mathsf{Ani}
 $$
-全忠实 (事实上 AF 的勘误表明当 $V=\mathbb{R}^n,n\geq 4$ 时该假设不成立, 但我们暂且忽略…).</p>
+定义了一个 $\mathbb E_V$-$(\infty,k)$-范畴
+$$
+\mathsf{Tang}_k (V) \in\mathsf{Alg}_{\mathbb E_V}(\mathsf{Cat}_{(\infty,k)}).
+$$
+这里 $\mathbb E_V$ 是以 $V$ 中的基本圆盘或基本奇点为颜色的算畴或代数模式.</p>
+<p>对于每个基本圆盘 (基本奇点) $U\in\mathbb E_V$, 有一个 $(\infty,k)$-范畴 $\mathsf{Tang}_k^U$,</p>
+<ul>
+<li>其对象为 $U$ 中的有限点集合 (点只能落在维数最大的 $n$ 维分层中),</li>
+<li>对于 $i\leq k$, 其 $i$-态射为 $U\times [0,1]^i$ 中的 $i$ 维缠结, 横截于 $U$.</li>
+</ul>
+<h3>分层空间的分解同调</h3>
+<p>分解同调一般而言是一种从 “圆盘的范畴” 到 “流形的范畴” 的左 Kan 扩张. 其中圆盘和流形的概念有多种不同的理解方式, 有的带有分层 (奇点), 有的带有标架等切结构.</p>
+<p>我们首先要考虑的分解同调是沿如下算畴态射的左 Kan 扩张:
+$$
+\mathsf{Disk}(\mathcal B) \to \mathsf{Mfd}(\mathcal B).
+$$</p>
+<p>将函子 $F$ 扩张为
+$$
+\widetilde F \colon \mathsf{Mfd}(\mathcal B)\times\Theta_k^{\mathrm{op}} \to \mathsf{Ani},
+$$
+$$
+\widetilde F (V,T) = 
+$$</p>
+<p>也即对任意 $V\in\mathsf{Mfd}(\mathcal B)$,
+$$
+\mathsf{Tang}_k^V = \operatorname{colim}_{U\in\mathsf{Disk}(\mathcal B)_{/V}}\mathsf{Tang}^U.
+$$</p>
+<h3>缠结范畴的万有性质</h3>
 <p>我希望有如下推理: 对任意 $\mathbb E_V$-幺半 $(\infty,k)$-范畴 $\mathcal C$,
 $$
 \begin{aligned}
     &amp;\operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}}(\mathsf{Tang}_k^V,\mathcal C)\\
     &amp;\simeq
-    \operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}} ?,\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
+    \operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}},\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
     &amp;\simeq
     \operatorname{Hom}
     \left(\mathbf{y}_V,\int\mathcal C\right)\\
     &amp;\simeq \int_V\mathcal C .
     \end{aligned}
 $$</p>
-<p>todo: 重新整理整个故事,分解同调写成代数模式之间的拉-推.</p>
-<p><strong>例</strong>. 设 $V$ 为光滑流形, 代数模式 $\mathsf{Disk}(V)$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="strat-cat"><header><h1><span class="taxon"></span>分层空间与范畴 <a class="slug" href="./strat-cat.html">[strat-cat]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>参考文献:</p>
 <ul>

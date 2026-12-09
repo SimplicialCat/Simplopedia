@@ -1002,15 +1002,15 @@ $$</p>
 <li>其作为生象映射的自同构群 $\operatorname{Aut}_{\operatorname{Hom}_{\mathsf{Ani}}(\mathbf{B}H,\mathbf{B}G)}(\mathbf{B}f)$ 即为 $f\colon H\to G$ 的<span class="link local"><a href="./中心化子.html" title="中心化子 [中心化子]">中心化子</a></span>;</li>
 </ul>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h2>算畴 $\mathcal C^{\sqcup}$</h2>
-<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<h2>算畴 $B^{\sqcup}$</h2>
+<p>回忆, 对任意生象 $B$ 可构造对称算畴 $B^{\sqcup}\to\Gamma$,</p>
 <ul>
-<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
-<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+<li>$B^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $B$ 的元素列表 $(X_1,\cdots,X_n)$, 即 $B^{\sqcup}_{\langle n \rangle} = B^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $B^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定一个等式 (道路) $X_i = Y_j$.</li>
 </ul>
-<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+<p>算畴 $B^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
 $$
-\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+\mathsf{Alg}_{B^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(B,\mathsf{CAlg}(\mathcal D)).
 $$
 例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
@@ -1060,7 +1060,15 @@ $$
 换言之, 有生象群 $\mathrm{Top}(n)$ 在算畴 $\mathbb E_n$ 上的一个<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>.</p>
 <p><strong>例</strong>. 当 $B = \mathbf{B}\mathrm{Top}(n)$, $\theta = \mathrm{id}_{\mathbf{B}\mathrm{Top}(n)}$ 时, $\mathbb E_B = \mathbb B_n$.</p>
 <h3>基本性质</h3>
-<p><strong>不交并</strong>.</p>
+<p>两个生象 $B_1,B_2\in\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}$ 的不交并对应的算畴为 $\mathbb E_{B_1 \sqcup B_2} = \mathbb E_{B_1} + \mathbb E_{B_2}$, 即两个算畴的余积 (见 <span class="link local"><a href="./HADR-ope.html" title="HADR - 算畴 [HADR-ope]">HADR - 算畴</a></span>). 其万有性质为
+$$
+\mathsf{Alg}_{\mathbb E_{B_1\sqcup B_2}}(\mathcal C) \simeq \mathsf{Alg}_{\mathbb E_{B_1}}(\mathcal C) \times \mathsf{Alg}_{\mathbb E_{B_2}}(\mathcal C).
+$$</p>
+<p>更一般地, 函子
+$$
+\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}\to\mathsf{Operad},\, B\mapsto\mathbb E_B
+$$
+保持余极限.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
 <p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
@@ -1122,7 +1130,7 @@ $$
 <p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
-\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+\mathsf{Alg}_{\mathbb E_M}(B) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(B),
 $$
 其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-ope"><header><h1><span class="taxon"></span>HADR - 算畴 <a class="slug" href="./HADR-ope.html">[HADR-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
@@ -1243,6 +1251,14 @@ $$
 \mathcal C \times\mathcal D \to \Gamma\times\Gamma\overset{\times}{\to}\Gamma.
 $$
 其中 $\times\colon \Gamma\times\Gamma\to\Gamma$ 是 $\Gamma$ 中的范畴论积 $\langle n \rangle \times \langle m \rangle = \langle n + m \rangle$.</p>
+<p>我们记之为 $\mathcal C + \mathcal D$. 注意其颜色范畴为
+$$
+(\mathcal C + \mathcal D)_{\langle 1 \rangle} = \mathcal C_{\langle 1\rangle} + \mathcal D_{\langle 1 \rangle}.
+$$
+更一般地,
+$$
+(\mathcal C + \mathcal D)_{\langle n \rangle} = \sum_{n = i+j} \mathcal C_{\langle i\rangle} \times \mathcal D_{\langle j \rangle}.
+$$</p>
 <h3>对称幺半包络</h3>
 <p>代数模式 $\mathcal O$ 上的 Segal 纤维化在弱 Segal 纤维化中构成<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span>, 其含入函子的左伴随称为 $\mathcal O$-<strong>幺半包络</strong> (monoidal envelope):
 $$

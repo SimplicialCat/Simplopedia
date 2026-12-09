@@ -4225,6 +4225,14 @@ $$
 \mathcal C \times\mathcal D \to \Gamma\times\Gamma\overset{\times}{\to}\Gamma.
 $$
 其中 $\times\colon \Gamma\times\Gamma\to\Gamma$ 是 $\Gamma$ 中的范畴论积 $\langle n \rangle \times \langle m \rangle = \langle n + m \rangle$.</p>
+<p>我们记之为 $\mathcal C + \mathcal D$. 注意其颜色范畴为
+$$
+(\mathcal C + \mathcal D)_{\langle 1 \rangle} = \mathcal C_{\langle 1\rangle} + \mathcal D_{\langle 1 \rangle}.
+$$
+更一般地,
+$$
+(\mathcal C + \mathcal D)_{\langle n \rangle} = \sum_{n = i+j} \mathcal C_{\langle i\rangle} \times \mathcal D_{\langle j \rangle}.
+$$</p>
 <h3>对称幺半包络</h3>
 <p>代数模式 $\mathcal O$ 上的 Segal 纤维化在弱 Segal 纤维化中构成<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span>, 其含入函子的左伴随称为 $\mathcal O$-<strong>幺半包络</strong> (monoidal envelope):
 $$
@@ -4401,6 +4409,12 @@ $$
 <li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $X$ 沿 $\alpha$ 的 $p$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\bar\alpha\colon Y\to X$.</li>
 <li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
 </ul>
+<h2>汇编</h2>
+<p>广义算畴的<strong>汇编</strong> (assembly) 是其自由变成的算畴, 即子范畴含入
+$$
+\mathsf{WSegFib}_{\Gamma}\to\mathsf{WSegFib}_{\Gamma^\natural}
+$$
+的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 <h2>近似</h2>
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
@@ -4582,15 +4596,15 @@ $$
 为等价.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h2>算畴 $\mathcal C^{\sqcup}$</h2>
-<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<h2>算畴 $B^{\sqcup}$</h2>
+<p>回忆, 对任意生象 $B$ 可构造对称算畴 $B^{\sqcup}\to\Gamma$,</p>
 <ul>
-<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
-<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+<li>$B^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $B$ 的元素列表 $(X_1,\cdots,X_n)$, 即 $B^{\sqcup}_{\langle n \rangle} = B^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $B^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定一个等式 (道路) $X_i = Y_j$.</li>
 </ul>
-<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+<p>算畴 $B^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
 $$
-\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+\mathsf{Alg}_{B^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(B,\mathsf{CAlg}(\mathcal D)).
 $$
 例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
@@ -4640,7 +4654,15 @@ $$
 换言之, 有生象群 $\mathrm{Top}(n)$ 在算畴 $\mathbb E_n$ 上的一个<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>.</p>
 <p><strong>例</strong>. 当 $B = \mathbf{B}\mathrm{Top}(n)$, $\theta = \mathrm{id}_{\mathbf{B}\mathrm{Top}(n)}$ 时, $\mathbb E_B = \mathbb B_n$.</p>
 <h3>基本性质</h3>
-<p><strong>不交并</strong>.</p>
+<p>两个生象 $B_1,B_2\in\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}$ 的不交并对应的算畴为 $\mathbb E_{B_1 \sqcup B_2} = \mathbb E_{B_1} + \mathbb E_{B_2}$, 即两个算畴的余积 (见 <span class="link local"><a href="./HADR-ope.html" title="HADR - 算畴 [HADR-ope]">HADR - 算畴</a></span>). 其万有性质为
+$$
+\mathsf{Alg}_{\mathbb E_{B_1\sqcup B_2}}(\mathcal C) \simeq \mathsf{Alg}_{\mathbb E_{B_1}}(\mathcal C) \times \mathsf{Alg}_{\mathbb E_{B_2}}(\mathcal C).
+$$</p>
+<p>更一般地, 函子
+$$
+\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}\to\mathsf{Operad},\, B\mapsto\mathbb E_B
+$$
+保持余极限.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
 <p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
@@ -4702,7 +4724,7 @@ $$
 <p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
-\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+\mathsf{Alg}_{\mathbb E_M}(B) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(B),
 $$
 其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section></p>
@@ -4887,6 +4909,14 @@ $$
 \mathcal C \times\mathcal D \to \Gamma\times\Gamma\overset{\times}{\to}\Gamma.
 $$
 其中 $\times\colon \Gamma\times\Gamma\to\Gamma$ 是 $\Gamma$ 中的范畴论积 $\langle n \rangle \times \langle m \rangle = \langle n + m \rangle$.</p>
+<p>我们记之为 $\mathcal C + \mathcal D$. 注意其颜色范畴为
+$$
+(\mathcal C + \mathcal D)_{\langle 1 \rangle} = \mathcal C_{\langle 1\rangle} + \mathcal D_{\langle 1 \rangle}.
+$$
+更一般地,
+$$
+(\mathcal C + \mathcal D)_{\langle n \rangle} = \sum_{n = i+j} \mathcal C_{\langle i\rangle} \times \mathcal D_{\langle j \rangle}.
+$$</p>
 <h3>对称幺半包络</h3>
 <p>代数模式 $\mathcal O$ 上的 Segal 纤维化在弱 Segal 纤维化中构成<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span>, 其含入函子的左伴随称为 $\mathcal O$-<strong>幺半包络</strong> (monoidal envelope):
 $$
@@ -5063,6 +5093,12 @@ $$
 <li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $X$ 沿 $\alpha$ 的 $p$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\bar\alpha\colon Y\to X$.</li>
 <li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
 </ul>
+<h2>汇编</h2>
+<p>广义算畴的<strong>汇编</strong> (assembly) 是其自由变成的算畴, 即子范畴含入
+$$
+\mathsf{WSegFib}_{\Gamma}\to\mathsf{WSegFib}_{\Gamma^\natural}
+$$
+的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 <h2>近似</h2>
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
@@ -5241,15 +5277,15 @@ $$
 为等价.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h2>算畴 $\mathcal C^{\sqcup}$</h2>
-<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<h2>算畴 $B^{\sqcup}$</h2>
+<p>回忆, 对任意生象 $B$ 可构造对称算畴 $B^{\sqcup}\to\Gamma$,</p>
 <ul>
-<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
-<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+<li>$B^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $B$ 的元素列表 $(X_1,\cdots,X_n)$, 即 $B^{\sqcup}_{\langle n \rangle} = B^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $B^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定一个等式 (道路) $X_i = Y_j$.</li>
 </ul>
-<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+<p>算畴 $B^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
 $$
-\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+\mathsf{Alg}_{B^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(B,\mathsf{CAlg}(\mathcal D)).
 $$
 例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
@@ -5299,7 +5335,15 @@ $$
 换言之, 有生象群 $\mathrm{Top}(n)$ 在算畴 $\mathbb E_n$ 上的一个<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>.</p>
 <p><strong>例</strong>. 当 $B = \mathbf{B}\mathrm{Top}(n)$, $\theta = \mathrm{id}_{\mathbf{B}\mathrm{Top}(n)}$ 时, $\mathbb E_B = \mathbb B_n$.</p>
 <h3>基本性质</h3>
-<p><strong>不交并</strong>.</p>
+<p>两个生象 $B_1,B_2\in\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}$ 的不交并对应的算畴为 $\mathbb E_{B_1 \sqcup B_2} = \mathbb E_{B_1} + \mathbb E_{B_2}$, 即两个算畴的余积 (见 <span class="link local"><a href="./HADR-ope.html" title="HADR - 算畴 [HADR-ope]">HADR - 算畴</a></span>). 其万有性质为
+$$
+\mathsf{Alg}_{\mathbb E_{B_1\sqcup B_2}}(\mathcal C) \simeq \mathsf{Alg}_{\mathbb E_{B_1}}(\mathcal C) \times \mathsf{Alg}_{\mathbb E_{B_2}}(\mathcal C).
+$$</p>
+<p>更一般地, 函子
+$$
+\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}\to\mathsf{Operad},\, B\mapsto\mathbb E_B
+$$
+保持余极限.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
 <p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
@@ -5361,20 +5405,20 @@ $$
 <p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
-\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+\mathsf{Alg}_{\mathbb E_M}(B) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(B),
 $$
 其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<h2>算畴 $\mathcal C^{\sqcup}$</h2>
-<p>回忆, 对任意范畴 $\mathcal C$ 可构造对称算畴 $\mathcal C^{\sqcup}\to\Gamma$,</p>
+<h2>算畴 $B^{\sqcup}$</h2>
+<p>回忆, 对任意生象 $B$ 可构造对称算畴 $B^{\sqcup}\to\Gamma$,</p>
 <ul>
-<li>$\mathcal C^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $\mathcal C$ 的对象列表 $(X_1,\cdots,X_n)$, 即 $\mathcal C^{\sqcup}_{\langle n \rangle} = \mathcal C^n$;</li>
-<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $\mathcal C^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定 $X_i\to Y_j$.</li>
+<li>$B^{\sqcup}\to\Gamma$ 在 $\langle n \rangle$ 上的对象为 $B$ 的元素列表 $(X_1,\cdots,X_n)$, 即 $B^{\sqcup}_{\langle n \rangle} = B^n$;</li>
+<li>给定 $\Gamma$ 中的态射 $\alpha\colon \langle n \rangle \to \langle m \rangle$, 即对每个 $i\in\{1,\cdots,n\}$ 指定互不相交的子集 $S_i\subset\{1,\cdots,m\}$, 算畴 $B^{\sqcup}\to\Gamma$ 在 $\alpha$ 上的态射 $(X_1,\cdots,X_n)\to (Y_1,\cdots,Y_m)$ 为对每个 $j\in S_i$ 指定一个等式 (道路) $X_i = Y_j$.</li>
 </ul>
-<p>算畴 $\mathcal C^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
+<p>算畴 $B^{\sqcup}$ 的万有性质为: 对任意<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半范畴</a></span> $\mathcal D$,
 $$
-\mathsf{Alg}_{\mathcal C^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(\mathcal C,\mathsf{CAlg}(\mathcal D)).
+\mathsf{Alg}_{B^{\sqcup}}(\mathcal D) \simeq \mathsf{Fun}(B,\mathsf{CAlg}(\mathcal D)).
 $$
 例如 $1^\sqcup = \Gamma$, $\mathsf{Alg}_{1^\sqcup}(\mathcal D) = \mathsf{CAlg}(\mathcal D)$.</p>
 <h2>算畴 $\mathbb B_n$</h2>
@@ -5424,7 +5468,15 @@ $$
 换言之, 有生象群 $\mathrm{Top}(n)$ 在算畴 $\mathbb E_n$ 上的一个<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>.</p>
 <p><strong>例</strong>. 当 $B = \mathbf{B}\mathrm{Top}(n)$, $\theta = \mathrm{id}_{\mathbf{B}\mathrm{Top}(n)}$ 时, $\mathbb E_B = \mathbb B_n$.</p>
 <h3>基本性质</h3>
-<p><strong>不交并</strong>.</p>
+<p>两个生象 $B_1,B_2\in\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}$ 的不交并对应的算畴为 $\mathbb E_{B_1 \sqcup B_2} = \mathbb E_{B_1} + \mathbb E_{B_2}$, 即两个算畴的余积 (见 <span class="link local"><a href="./HADR-ope.html" title="HADR - 算畴 [HADR-ope]">HADR - 算畴</a></span>). 其万有性质为
+$$
+\mathsf{Alg}_{\mathbb E_{B_1\sqcup B_2}}(\mathcal C) \simeq \mathsf{Alg}_{\mathbb E_{B_1}}(\mathcal C) \times \mathsf{Alg}_{\mathbb E_{B_2}}(\mathcal C).
+$$</p>
+<p>更一般地, 函子
+$$
+\mathsf{Ani}_{/\mathbf{B}\mathrm{Top}}\to\mathsf{Operad},\, B\mapsto\mathbb E_B
+$$
+保持余极限.</p>
 <h2>算畴 $\mathbb E_M$</h2>
 <p>设 $M$ 为 $n$ 维流形, 记 $\operatorname{Sing}M$ 为 $M$ 表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>.</p>
 <p>考虑范畴 $\mathbf{B}\mathrm{Top}(n)_{/M}$, 对象为开嵌入 $\mathbb{R}^n\to M$, 态射为开嵌入 $\mathbb{R}^n\to\mathbb{R}^n$ 以及<span class="link local"><a href="./同痕.html" title="同痕 [同痕]">同痕</a></span>
@@ -5486,7 +5538,7 @@ $$
 <p><strong>引理</strong> (5.4.5.11). 算畴态射 $\mathsf{Disk}(M) \to \mathbb E_M$ 是算畴的弱近似.</p>
 <p><strong>定理</strong> (5.4.5.9). 上述算畴态射给出代数范畴之间的全忠实函子
 $$
-\mathsf{Alg}_{\mathbb E_n}(\mathcal C) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(\mathcal C),
+\mathsf{Alg}_{\mathbb E_M}(B) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(B),
 $$
 其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-Ek"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
@@ -5747,6 +5799,12 @@ $$
 <li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $X$ 沿 $\alpha$ 的 $p$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\bar\alpha\colon Y\to X$.</li>
 <li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
 </ul>
+<h2>汇编</h2>
+<p>广义算畴的<strong>汇编</strong> (assembly) 是其自由变成的算畴, 即子范畴含入
+$$
+\mathsf{WSegFib}_{\Gamma}\to\mathsf{WSegFib}_{\Gamma^\natural}
+$$
+的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 <h2>近似</h2>
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
@@ -5882,6 +5940,14 @@ $$
 \mathcal C \times\mathcal D \to \Gamma\times\Gamma\overset{\times}{\to}\Gamma.
 $$
 其中 $\times\colon \Gamma\times\Gamma\to\Gamma$ 是 $\Gamma$ 中的范畴论积 $\langle n \rangle \times \langle m \rangle = \langle n + m \rangle$.</p>
+<p>我们记之为 $\mathcal C + \mathcal D$. 注意其颜色范畴为
+$$
+(\mathcal C + \mathcal D)_{\langle 1 \rangle} = \mathcal C_{\langle 1\rangle} + \mathcal D_{\langle 1 \rangle}.
+$$
+更一般地,
+$$
+(\mathcal C + \mathcal D)_{\langle n \rangle} = \sum_{n = i+j} \mathcal C_{\langle i\rangle} \times \mathcal D_{\langle j \rangle}.
+$$</p>
 <h3>对称幺半包络</h3>
 <p>代数模式 $\mathcal O$ 上的 Segal 纤维化在弱 Segal 纤维化中构成<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span>, 其含入函子的左伴随称为 $\mathcal O$-<strong>幺半包络</strong> (monoidal envelope):
 $$
@@ -15363,48 +15429,77 @@ $$</p>
 <p>前置:</p>
 <ul>
 <li><span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></li>
+<li><span class="link local"><a href="./strat-fact.html" title="分层空间的分解同调 [strat-fact]">分层空间的分解同调</a></span></li>
 <li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
 </ul>
 <p>上一集: <span class="link local"><a href="./notes-tang-1.html" title="缠结假设 (1 维) [notes-tang-1]">缠结假设 (1 维)</a></span></p>
+<p>本页记载我关于推广缠结假设的不成熟的想法.</p>
 <h2>观念</h2>
 <p><strong>注意</strong>. 本节记载的观念可能不准确.</p>
-<h3>缠结范畴</h3>
-<p>我们设想对于某种标架分层 $n$-流形 $V$ (甚至更一般的一个奇点类型的范畴?) 以及自然数 $k$ 定义一个 $\mathbb E_V$-$(\infty,k)$-范畴 $\mathsf{Tang}_k^V$.</p>
-<p>直观上,</p>
-<ul>
-<li>$\mathbb E_V$ 是以 $V$ 中的基本圆盘或基本奇点类型为颜色的算畴或代数模式, 一个 $\mathbb E_V$-范畴包含每种颜色的对象.</li>
-<li>对于每个基本圆盘 $U$, 相应颜色的对象为 $U$ 中的有限点集合, 对于 $i\leq k$, 其 $i$-态射为 $U\times [0,1]^i$ 中的 $i$ 维缠结.</li>
-</ul>
-<p>稍具体一些, 我希望定义 $\mathsf{Tang}_k^V$ 为如下函子:
+<h3>起始数据: 圆盘与胞腔上的系数函子</h3>
+<p>给定奇点数据 (category of basics)
 $$
-\mathsf{Disk}(V)\times\Theta_k^{\mathrm{op}}\xrightarrow{(-)\times\langle-\rangle}\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^n,-)}\mathsf{Ani},
+\mathcal B\to\mathsf{Bsc},
+$$
+固定自然数 $k$, 以及函子
+$$
+F\colon \mathsf{Disk}(\mathcal B) \times \Theta_k^{\mathrm{op}} \to \mathsf{Ani}.
+$$
+目前我设想的是某种可表函子
+$$
+F = \operatorname{Hom}_{\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}}(\mathbb{R}^n, (-)\times\langle - \rangle ).
 $$
 其中</p>
 <ul>
-<li>$\mathsf{Mfd}_{n+k}^{\mathrm{?fr}}$ 指的是分类某种标架 $(n+k)$-流形丛的范畴;</li>
-<li>$(-)\times\langle-\rangle$ 指的是将基本圆盘与 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴 $\Theta_n$</a></span> 的对象的胞腔实现作乘积得到标架 $(n+k)$-流形;</li>
-<li>整个函子满足关于 $\mathsf{Disk}(V)$ 和 $\Theta_k$ 的 Segal 条件以及<span class="link local"><a href="./泛等性.html" title="泛等性 [泛等性]">泛等性</a></span>, 使得它构成 $\mathbb E_V$-$(\infty,k)$-范畴.</li>
+<li>$\mathsf{Mfd}_{n+k}^{\mathrm{sfr}}$ 指的是分类稳固标架 (solid framed) $(n+k)$-流形丛的范畴, 其对象是标架流形, 态射是 $[0,1]$ ($0$ 处有一分层) 上的可构造丛, 等等;</li>
+<li>$(-)\times\langle-\rangle$ 指的是将基本圆盘与 <span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴 $\Theta_k$</a></span> 的对象的胞腔实现作乘积得到标架 $(n+k)$-流形;</li>
+<li>整个函子满足关于 $\mathsf{Disk}(\mathcal B)$ 和 $\Theta_k$ 的 Segal 条件, 从而给出 $\mathsf{Disk}(\mathcal B)$-结构的 $(\infty,k)$-范畴.</li>
 </ul>
-<h3>分解同调</h3>
-<p>假如一个类似 <span class="link local"><a href="./AyalaFrancisFact.html" title="Factorization homology of topological manifolds [AyalaFrancisFact]">Ayala–Francis</a></span> 的分解同调
+<h3>缠结范畴的定义</h3>
+<p>特别地, 对于 $\mathcal B$-结构分层流形 $V$, 函子 $F$ 在其切片上的限制
 $$
-\int_{(-)}\colon \mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}\to\mathsf{Fun}(\mathsf{Mfd}_{n+k}^{\mathrm{sfr}} ?,\mathsf{Ani})
+F_V\colon \mathsf{Disk}(\mathcal B)_{/V} \times \Theta_k^{\mathrm{op}}\to\mathsf{Ani}
 $$
-全忠实 (事实上 AF 的勘误表明当 $V=\mathbb{R}^n,n\geq 4$ 时该假设不成立, 但我们暂且忽略…).</p>
+定义了一个 $\mathbb E_V$-$(\infty,k)$-范畴
+$$
+\mathsf{Tang}_k (V) \in\mathsf{Alg}_{\mathbb E_V}(\mathsf{Cat}_{(\infty,k)}).
+$$
+这里 $\mathbb E_V$ 是以 $V$ 中的基本圆盘或基本奇点为颜色的算畴或代数模式.</p>
+<p>对于每个基本圆盘 (基本奇点) $U\in\mathbb E_V$, 有一个 $(\infty,k)$-范畴 $\mathsf{Tang}_k^U$,</p>
+<ul>
+<li>其对象为 $U$ 中的有限点集合 (点只能落在维数最大的 $n$ 维分层中),</li>
+<li>对于 $i\leq k$, 其 $i$-态射为 $U\times [0,1]^i$ 中的 $i$ 维缠结, 横截于 $U$.</li>
+</ul>
+<h3>分层空间的分解同调</h3>
+<p>分解同调一般而言是一种从 “圆盘的范畴” 到 “流形的范畴” 的左 Kan 扩张. 其中圆盘和流形的概念有多种不同的理解方式, 有的带有分层 (奇点), 有的带有标架等切结构.</p>
+<p>我们首先要考虑的分解同调是沿如下算畴态射的左 Kan 扩张:
+$$
+\mathsf{Disk}(\mathcal B) \to \mathsf{Mfd}(\mathcal B).
+$$</p>
+<p>将函子 $F$ 扩张为
+$$
+\widetilde F \colon \mathsf{Mfd}(\mathcal B)\times\Theta_k^{\mathrm{op}} \to \mathsf{Ani},
+$$
+$$
+\widetilde F (V,T) = 
+$$</p>
+<p>也即对任意 $V\in\mathsf{Mfd}(\mathcal B)$,
+$$
+\mathsf{Tang}_k^V = \operatorname{colim}_{U\in\mathsf{Disk}(\mathcal B)_{/V}}\mathsf{Tang}^U.
+$$</p>
+<h3>缠结范畴的万有性质</h3>
 <p>我希望有如下推理: 对任意 $\mathbb E_V$-幺半 $(\infty,k)$-范畴 $\mathcal C$,
 $$
 \begin{aligned}
     &amp;\operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Cat}_{(\infty,k)}}(\mathsf{Tang}_k^V,\mathcal C)\\
     &amp;\simeq
-    \operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}} ?,\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
+    \operatorname{Hom}_{\mathsf{Alg}_{\mathbb E_V}\mathsf{Fun}(\mathsf{Mfd}_n^{\mathrm{sfr}},\mathsf{Ani})} \left(\int_{(-)}\mathsf{Tang}^V,\int_{(-)}\mathcal C\right)\\
     &amp;\simeq
     \operatorname{Hom}
     \left(\mathbf{y}_V,\int\mathcal C\right)\\
     &amp;\simeq \int_V\mathcal C .
     \end{aligned}
 $$</p>
-<p>todo: 重新整理整个故事,分解同调写成代数模式之间的拉-推.</p>
-<p><strong>例</strong>. 设 $V$ 为光滑流形, 代数模式 $\mathsf{Disk}(V)$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="notes-topology"><header><h1><span class="taxon"></span>拓扑学 2026 秋助教讲稿 <a class="slug" href="./notes-topology.html">[notes-topology]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p><span class="link local"><a href="./notes-topology-1.html" title="拓扑学 2026 秋助教讲稿 (1) [notes-topology-1]">拓扑学 2026 秋助教讲稿 (1)</a></span></p>
 <p><span class="link local"><a href="./notes-topology-midterm.html" title="拓扑学 2026 秋助教讲稿 - 期中 [notes-topology-midterm]">拓扑学 2026 秋助教讲稿 - 期中</a></span></p>
@@ -16181,24 +16276,40 @@ $$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="pre-tangle"><header><h1><span class="taxon"></span>Tangle Hypothesis <a class="slug" href="./pre-tangle.html">[pre-tangle]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>In this page I collect material for my final presentation of professor Reshetikhin’s course “Knots and 3-manifolds” in 2026 fall. I try to list all essential ideas to the story. Due to the time limit, some content may not appear in the actual presentation.</p>
 <p>This page contains no AI-generated content.</p>
+<h2>Introduction</h2>
+<p>Important tangle invariants can be defined by constructing functors from a category of tangles. By the universal property of the category of tangles, such a functor can be uniquely determined by an object in a suitably monoidal category.</p>
+<p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a braided monoidal category, and is the most relevant special case to this course.</p>
+<img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="360" style="display:block; margin:auto;">
+<p>A tangle is a $1$-morphism of the category $\mathsf{Tang}_1^{\mathbb{R}^2}$. For any braided monoidal category $\mathcal C$ and any object $X\in\mathcal C$, we can assign to the shown tangle a $1$-morphism $X\otimes X\otimes X\otimes X^\vee \to X\otimes X\otimes X\otimes X^\vee$ in $\mathcal C$. This shows a general phenomenon which we will describe in this talk.</p>
 <h2>Conventions</h2>
-<p>This talk uses the concept of $(\infty,n)$-categories. To make notation more friendly, we will just call them $n$-categories.</p>
+<p>Let $\mathcal S$ denote the category of topological spaces up to homotopy.</p>
+<p>This talk uses the concept of $(\infty,n)$-categories. It is a structure containg objects, $1$-morphisms, all the way up to $n$-morphisms. To make notation more friendly, we will just call them $n$-categories.</p>
 <ul>
 <li>A $0$-category can be thought of as a space.</li>
 <li>A $1$-category is what we usually call a category.</li>
 <li>An $n$-category can have noninvertible $i$-morphisms for $i\leq n$.</li>
 </ul>
 <p><strong>How to think of an $n$-category?</strong></p>
-<p>To me, the best way to think of an $n$-category $\mathcal C$ is as a rule that assigns every mesh the space of diagrams in $\mathcal C$ of that shape. Technically, it is a presheaf on the category of meshes.</p>
+<p>To me, the best way to think of an $n$-category $\mathcal C$ is as a rule that assigns every “test shape” the space of diagrams in $\mathcal C$ of that shape.</p>
+<p>Let $\Delta = \{[0],[1],[2],\cdots\}$ denote the simplex category and let $\Delta^n$ denote its $n$-th power. An object $([k_1],\cdots,[k_n])$ of $\Delta^n$ is a test shape, a grid with $k_i$ intervals in the $i$-th dimension. We can use it to test an $n$-category.</p>
+<p>The following is a picture of the object $([3],[2],[1])\in\Delta^3$.</p>
+<img src="/assets/grid-1-2-3.svg" alt="" width="250" style="display:block; margin:auto;">
+<p>An $n$-category is a presheaf on the category $\Delta^n$, i.e. a functor $(\Delta^n)^{\mathrm{op}}\to\mathcal{S}$, satisfying certain conditions, the most important one being the Segal condition
+$$
+\mathcal C (X) = \operatorname{lim}_{E\hookrightarrow X\text{ elementary}} \mathcal C(E).
+$$
+Here “elementary” means that $E\hookrightarrow X$ is just a single cell of some dimension in $X$.</p>
+<p>Note that for $i &lt; n$ we have an inclusion $\Delta^i\subset\Delta^n$, regarding a dimension-$i$ grid $([k_1],\cdots, [k_i])$ as a dimension-$n$ grid $([k_1],\cdots,[k_i],[0],\cdots,[0])$.</p>
+<p>For an $n$-category $\mathcal C$, seen as a presheaf, we have the following intuitions.</p>
 <ul>
-<li>$\mathcal C (*)$ is the space of objects in $\mathcal C$;</li>
-<li>$\mathcal C (*\to *)$ is the space of morphisms in $\mathcal C$;</li>
-<li>$\mathcal C (\begin{array}{ccc}* &amp; \rightarrow &amp; * \\ \downarrow &amp; \Rightarrow &amp; \downarrow \\ * &amp; \rightarrow &amp; *\end{array})$ is the space of $2$-morphisms in $\mathcal C$;</li>
-<li>$\mathcal C (* \to * \to *)$ is the space of composable pairs of morphisms in $\mathcal C$;</li>
-<li>composition is given by the map $\mathcal C (*\to *\to *) \to \mathcal C (*\to *)$;</li>
-<li>etc.</li>
+<li>$\mathcal C ([0])$ is the space of objects in $\mathcal C$.</li>
+<li>$\mathcal C ([1])$ is the space of morphisms in $\mathcal C$.</li>
+<li>$\mathcal C ([1]^2)$ is the space of $2$-morphisms in $\mathcal C$.</li>
+<li>$\mathcal C ([2])$ is the space of composable pairs of morphisms $*\overset{f}{\to} * \overset{g}{\to} *$ in $\mathcal C$.</li>
+<li>Composition is given by the map $\mathcal C ([2]) \to \mathcal C ([1])$ coming from the map $[1]\to [2]$ sending endpoints to endpoints.</li>
+<li>Composition maps of higher morphisms are similarly given by maps of the form $\mathcal C(X)\to \mathcal C(Y)$ where $X$ is a subdivision of $Y$.</li>
 </ul>
-<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms. But from the description, the composition is almost evident.</p>
+<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms, i.e. its values on $[1]^i$. But from the description, its value on any object $X\in\Delta^n$ will be evident, and so will be the composition maps.</p>
 <h2>Framed submanifolds</h2>
 <p>To fully understand the statement of Tangle Hypothesis, we have to introduce the correct notion of <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framed manifolds and submanifolds</a></span>.</p>
 <p><strong>Definition</strong>. Let $n,k$ be natural numbers and let $0\leq i\leq k$. An $(n+k)$-framing on an $(n+i)$-dimensional manifold $X$ is a trivialization of $T_X\oplus\mathbb{R}^{k-i}$.</p>
@@ -16227,10 +16338,10 @@ Given an $(n+k)$-framed $n$-manifold $V$, we may define a $k$-category $\mathsf{
 <li>A $1$-morphism $X\to Y$ is a $k$-framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$.</li>
 <li>For $i \leq k$, an $i$-morphism between $(i-1)$-morphisms is an $i$-dimensional $k$-framed submanifold of $V\times [0,1]^i$ that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
 </ul>
-<p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$.</p>
+<p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a $1$-framed $1$-dimensional submanifold of $\mathbb{R}^2\times [0,1]$. Its intersections with $\mathbb{R}^2\times\{0\}$ and $\mathbb{R}^2\times\{1\}$ are two objects, which are $1$-framed $0$-dimensional submanifolds of $\mathbb{R}^2$.</p>
 <img src="/assets/tangle-Tang-1-E2.svg" alt="" width="270" style="display:block; margin:auto;">
-<p>In the case of $\mathsf{Tang}_1^{\mathbb{R}^2}$, the framing on an object can be regarded as the choice of a $+ / -$ sign for each point.</p>
-<p>The case $V = \mathbb{R}^n$ is particularly important because of the following fact.</p>
+<p>In the case of $\mathsf{Tang}_1^{\mathbb{R}^2}$, the framing on an object can be regarded as the choice of a $+ / -$ sign for each point, because of the computation $\pi_1\mathrm{Gr}_2(\mathbb{R}^3)\simeq\mathbb{Z}/2$ explained earlier.</p>
+<p>The case $V = \mathbb{R}^n$ of the tangle caregory is particularly important because of the following fact.</p>
 <p><strong>Fact</strong>. $\mathsf{Tang}_k^{\mathbb{R}^n}$ is a rigid $\mathbb E_n$-monoidal $k$-category.</p>
 <h2>$\mathbb E_n$-structure</h2>
 <p>We now explain the concept of an $\mathbb E_n$-structure. It is an algebraic structure where elements can be “tensored together along $\mathbb{R}^n$”.</p>
@@ -16247,9 +16358,14 @@ $$
 gives an important example of an $\mathbb E_n$-monoid (in fact, the free $\mathbb E_n$-monoid generated by one element).</p>
 <p>The following picture shows one particular multiplication of two elements in the free $\mathbb E_2$-monoid.</p>
 <img src="/assets/E2-monoid.svg" alt="" width="450" style="display:block; margin:auto;">
+<p>In an $\mathbb E_2$-monoid, two elements can be multiplied together in not only one way, but $S^1$ many ways.</p>
 <h2>Duals and adjoints</h2>
+<h3>Duals</h3>
 <p>The category $\mathsf{Tang}_k^{\mathbb{R}^n}$ has duals for all objects and adjoints for all $i$-morphisms $(i &lt; k)$. (A $k$-morphism in a $k$-category cannot have adjoints unless it is invertible.)</p>
-<p>The dual of an object just inverts its $+ / -$ signs.</p>
+<p>In the case $n+k\geq 3$ where a $k$-framing on an object can be identified with a $+ / -$ sign for each point, the dual of an object just inverts its $+ / -$ signs.</p>
+<p>The case $n=k=1$ deserves some special explanation. By definition, an object of $\mathsf{Tang}_1^{\mathbb{R}^1}$ is a finite set of points on $\mathbb{R}^1$, each labeled with an integer. The point with label $0$ has a left dual $(-1)$ and a right dual $(+1)$, and the left and right duals are not the same. The following picture shows the zig-zag identity (triangle identity) for the right dual of the object labelled $0$.</p>
+<img src="/assets/tangle-hypothesis-example-1.svg" alt="" width="450" style="display:block; margin:auto;">
+<h3>Adjoints</h3>
 <p>The folloing picture shows a $1$-morphism $f\colon {\ast\ast}\to\varnothing$ in $\mathsf{Tang}_2^{\mathbb{R}^1}$ and its adjoint $f^\vee\colon \varnothing\to{\ast\ast}$.</p>
 <img src="/assets/tangle-adjoint-example.svg" alt="" width="450" style="display:block; margin:auto;">
 <p>The next picture shows the counit $f^{\vee}f\to\mathrm{id}_{\ast\ast}$.</p>
@@ -16262,8 +16378,6 @@ $$
 $$
 sending the point $*\in\mathbb{R}^n$ to $x$. In other words, $\mathsf{Tang}_k^{\mathbb{R}^n}$ is the free rigid $\mathbb E_n$-monoidal category generated by one object.</p>
 <p>Note an interesting special case $k=0$. The space $\mathsf{Tang}_0^{\mathbb E_n}$ is just the free $\mathbb E_n$-monoid generated by one element.</p>
-<p>The case $k=1$ deserves some special explanation. By definition, an object of $\mathsf{Tang}_1^{\mathbb{R}^1}$ is a finite set of points on $\mathbb{R}^1$, each labeled with an integer. The point with label $0$ has a left dual $(-1)$ and a right dual $(+1)$ (see the picture below), and the left and right duals are not the same.</p>
-<img src="/assets/tangle-hypothesis-example-1.svg" alt="" width="450" style="display:block; margin:auto;">
 <h2>The category of (co)bordisms</h2>
 <p>The category of (co)bordisms $\mathsf{Bord}_k$ is a symmetric monoidal $k$-category.</p>
 <ul>
