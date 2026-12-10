@@ -16296,42 +16296,73 @@ $$</p>
 <p>This page contains no AI-generated content.</p>
 <h2>Introduction</h2>
 <p>Important tangle invariants can be defined by constructing functors from a category of tangles. By the universal property of the category of tangles, such a functor can be uniquely determined by an object in a suitably monoidal category.</p>
-<p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a braided monoidal category, and is the most relevant special case to this course.</p>
-<img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="360" style="display:block; margin:auto;">
-<p>A tangle is a $1$-morphism of the category $\mathsf{Tang}_1^{\mathbb{R}^2}$. For any braided monoidal category $\mathcal C$ and any object $X\in\mathcal C$, we can assign to the shown tangle a $1$-morphism $X\otimes X\otimes X\otimes X^\vee \to X\otimes X\otimes X\otimes X^\vee$ in $\mathcal C$. This shows a general phenomenon which we will describe in this talk.</p>
+<p>The following picture of a tangle shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a braided monoidal category.</p>
+<img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="400" style="display:block; margin:auto;">
+<p>For any braided monoidal category $\mathcal C$ and any object $X\in\mathcal C$, we can assign to the shown tangle a $1$-morphism $X\otimes X\otimes X\otimes X^\vee \to X\otimes X\otimes X\otimes X^\vee$ in $\mathcal C$. This demonstrates a general phenomenon which we will describe in this talk.</p>
 <h2>Conventions</h2>
-<p>Let $\mathcal S$ denote the category of topological spaces up to homotopy.</p>
-<p>This talk uses the concept of $(\infty,n)$-categories. It is a structure containg objects, $1$-morphisms, all the way up to $n$-morphisms. To make notation more friendly, we will just call them $n$-categories.</p>
+<h3>Spaces</h3>
+<p>Let $\mathcal S$ denote the category of spaces.</p>
+<p>The correct way to think of $\mathcal S$ is that:</p>
 <ul>
-<li>A $0$-category can be thought of as a space.</li>
-<li>A $1$-category is what we usually call a category.</li>
-<li>An $n$-category can have noninvertible $i$-morphisms for $i\leq n$.</li>
+<li>an object of $\mathcal S$ is <strong>a collection of things</strong>, but <strong>may not be a set</strong>, for the following important reason;</li>
+<li>whenever we talk about two things, we should not ask <strong>if</strong> they are equal; we should ask <strong>how</strong> they are equal.</li>
 </ul>
-<p><strong>How to think of an $n$-category?</strong></p>
-<p>To me, the best way to think of an $n$-category $\mathcal C$ is as a rule that assigns every “test shape” the space of diagrams in $\mathcal C$ of that shape.</p>
-<p>Let $\Delta = \{[0],[1],[2],\cdots\}$ denote the simplex category and let $\Delta^n$ denote its $n$-th power. An object $([k_1],\cdots,[k_n])$ of $\Delta^n$ is a test shape, a grid with $k_i$ intervals in the $i$-th dimension. We can use it to test an $n$-category.</p>
+<p>For example, consider the space of configurations of two points on the plane.</p>
+<img src="/assets/conf-path-example.svg" alt="" width="360" style="display:block; margin:auto;">
+<p>We see that the left and right configurations are equal, but it is not enough to say so; we have to remember <strong>how</strong> they are equal. In fact, they can be equal <strong>in two different ways</strong>. Thus the space is not a set.</p>
+<p>If you are not familiar with these ideas, just think of an object of $\mathcal S$ as a topological space up to homotopy. (But that is not the most correct way to think of it.)</p>
+<h3>$k$-categories</h3>
+<p>This talk uses the concept of <strong>$k$-categories</strong>. It is a structure containg objects, $1$-morphisms, and all the way up to $k$-morphisms.</p>
+<ul>
+<li>A $0$-category is a space, i.e. an object of $\mathcal S$.</li>
+<li>A $1$-category is what we usually call a category.</li>
+<li>A $k$-category can have noninvertible $i$-morphisms for $i\leq k$.</li>
+</ul>
+<h3>How to think of a $k$-category</h3>
+<p>The audience can safely skip this part without losing the main idea of the talk.</p>
+<p>To me, the best way to think of an $k$-category $\mathcal C$ is as a rule that assigns every “test shape” the space of diagrams in $\mathcal C$ of that shape. This is also how the tangle categories are technically defined.</p>
+<p>Let $\Delta = \{[0],[1],[2],\cdots\}$ denote the simplex category and let $\Delta^k$ denote its $k$-th power. An object $([n_1],\cdots,[n_k])$ of $\Delta^k$ is a test shape, a grid with $n_i$ intervals in the $i$-th dimension. We can use it to test a $k$-category.</p>
 <p>The following is a picture of the object $([3],[2],[1])\in\Delta^3$.</p>
 <img src="/assets/grid-1-2-3.svg" alt="" width="250" style="display:block; margin:auto;">
-<p>An $n$-category is a presheaf on the category $\Delta^n$, i.e. a functor $(\Delta^n)^{\mathrm{op}}\to\mathcal{S}$, satisfying certain conditions, the most important one being the Segal condition
+<p>A $k$-category is a presheaf on the category $\Delta^k$, i.e. a functor $(\Delta^k)^{\mathrm{op}}\to\mathcal{S}$, satisfying certain conditions, the most important one being the Segal condition
 $$
 \mathcal C (X) = \operatorname{lim}_{E\hookrightarrow X\text{ elementary}} \mathcal C(E).
 $$
 Here “elementary” means that $E\hookrightarrow X$ is just a single cell of some dimension in $X$.</p>
-<p>Note that for $i &lt; n$ we have an inclusion $\Delta^i\subset\Delta^n$, regarding a dimension-$i$ grid $([k_1],\cdots, [k_i])$ as a dimension-$n$ grid $([k_1],\cdots,[k_i],[0],\cdots,[0])$.</p>
-<p>For an $n$-category $\mathcal C$, seen as a presheaf, we have the following intuitions.</p>
+<p>Note that for $i &lt; k$ we have an inclusion $\Delta^i\subset\Delta^k$, regarding a dimension-$i$ grid $([n_1],\cdots, [n_i])$ as a dimension-$k$ grid $([n_1],\cdots,[n_i],[0],\cdots,[0])$.</p>
+<p>For a $k$-category $\mathcal C$, seen as a presheaf, we have the following intuitions.</p>
 <ul>
 <li>$\mathcal C ([0])$ is the space of objects in $\mathcal C$.</li>
 <li>$\mathcal C ([1])$ is the space of morphisms in $\mathcal C$.</li>
-<li>$\mathcal C ([1]^2)$ is the space of $2$-morphisms in $\mathcal C$.</li>
+<li>$\mathcal C ([1],[1])$ is the space of $2$-morphisms in $\mathcal C$.</li>
 <li>$\mathcal C ([2])$ is the space of composable pairs of morphisms $*\overset{f}{\to} * \overset{g}{\to} *$ in $\mathcal C$.</li>
 <li>Composition is given by the map $\mathcal C ([2]) \to \mathcal C ([1])$ coming from the map $[1]\to [2]$ sending endpoints to endpoints.</li>
 <li>Composition maps of higher morphisms are similarly given by maps of the form $\mathcal C(X)\to \mathcal C(Y)$ where $X$ is a subdivision of $Y$.</li>
 </ul>
-<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms, i.e. its values on $[1]^i$. But from the description, its value on any object $X\in\Delta^n$ will be evident, and so will be the composition maps.</p>
+<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms, i.e. its values on $[1]^i$. But from the description, its value on any object $X\in\Delta^k$ will be evident, and so will be the composition maps.</p>
+<p>This ends our discussion of $k$-categories.</p>
 <h2>Framed submanifolds</h2>
-<p>To fully understand the statement of Tangle Hypothesis, we have to introduce the correct notion of <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framed manifolds and submanifolds</a></span>.</p>
+<p>To fully understand the statement of Tangle Hypothesis, we have to introduce the correct notion of <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framed manifolds and submanifolds</a></span>. This part cannot be safely skipped because it concerns the specific objects and morphisms in the tangle categories.</p>
+<h3>How to keep track of the indices</h3>
+<p>Before we introduce the definitions of framings and the tangle category, it might be helpful to keep in mind the following ideas to keep track of the indices $n,k,i$ etc.</p>
+<ul>
+<li>The number $n$ is the <strong>space</strong> dimension. All braiding happens in space dimension $n=2$. It is also the <strong>codimension of tangles</strong>.</li>
+<li>The number $k$ is the <strong>time</strong> dimension or the <strong>cobordism</strong> dimension. It is also the <strong>maximal degree of noninvertible morphisms</strong> in the tangle category. For this course we take $k=1$. For usual TQFTs seen in mathematical physics, we have $k=1$.</li>
+<li>The number $i$ is the categorical degree of some morphism, the <strong>dimension of a tangle</strong>. An $i$-morphism in the tangle category appears to be an $i$-dimensional submanifold.</li>
+</ul>
+<img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="250" style="display:block; margin:auto;">
+<p>In this example we have</p>
+<ul>
+<li>$n = 2$ (the two objects on both ends are points on a plane),</li>
+<li>$k = 1$ (time goes from left to right),</li>
+<li>$i = 1$ (the picture is showing a $1$-dimensional tangle).</li>
+</ul>
+<p>We will stick to the conventions throughout this talk.</p>
+<h3>Framings on manifolds</h3>
 <p><strong>Definition</strong>. Let $n,k$ be natural numbers and let $0\leq i\leq k$. An $(n+k)$-framing on an $(n+i)$-dimensional manifold $X$ is a trivialization of $T_X\oplus\mathbb{R}^{k-i}$.</p>
-<p><strong>Definition</strong>. Let $X$ be an $(n+k)$-framed $(n+i)$-manifold and $M\subset X$ be an $i$-dimensional submanifold. A $k$-framing of $M$ is a null homotopy of the Gauss map
+<p>For example, the $2$-dimensional sphere $S^2$ admits a $3$-framing but no $2$-framings.</p>
+<h3>Framings on submanifolds</h3>
+<p><strong>Definition</strong>. Let $X$ be an $(n+k)$-framed $(n+i)$-manifold and $M\subset X$ be an $i$-dimensional submanifold. A <strong>$k$-framing</strong> of $M$ is a null homotopy of the Gauss map
 $$
 M\to\mathrm{Gr}_n (\mathbb{R}^{n+k}) = *\times_{\mathbf{B}\mathrm{O}(n+k)}(\mathbf{B}\mathrm{O}(n)\times\mathbf{B}\mathrm{O}(k)).
 $$
@@ -16348,7 +16379,7 @@ $$
 .
 $$
 This means that in almost all cases, a framing of a point can be identified as a $+ / -$ sign, while for $n=k = 1$ a framing is labeled by an integer.</p>
-<p>If the codimension $n$ tends to infinity, then the concept of a $k$-framed submanifold converges to that of a $k$-framed manifold. This is manifest in e.g. the fact that
+<p>If the codimension $n$ tends to infinity, then the concept of a $k$-framed submanifold “converges” to that of a $k$-framed manifold. This is manifest in e.g. the fact that
 $$
 \operatorname{colim}_{n\to\infty}\mathrm{Gr}_n(\mathbb{R}^{n+k}) = \mathbf{B}\mathrm{O}(k).
 $$</p>
@@ -16357,14 +16388,24 @@ $$</p>
 Given an $(n+k)$-framed $n$-manifold $V$, we may define a $k$-category $\mathsf{Tang}_k^V$. It can be roughly described as follows.</p>
 <ul>
 <li>An object $X$ of $\mathsf{Tang}_k^V$ is a $k$-framed compact $0$-dimensional submanifold of $V$.</li>
-<li>A $1$-morphism $X\to Y$ is a $k$-framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$.</li>
+<li>A $1$-morphism $X\to Y$ is a $k$-framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$, and that <strong>induces the framings</strong> on $X$ and $Y$.</li>
 <li>For $i \leq k$, an $i$-morphism between $(i-1)$-morphisms is an $i$-dimensional $k$-framed submanifold of $V\times [0,1]^i$ that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
 </ul>
+<p>By our definitions of a $k$-category, it is not enough to just describe the $i$-morphisms. We should describe for any grid $([n_1],\cdots,[n_k])\in\Delta^k$ the space of diagrams of that shape. But intuitively, this should be clear. Such a diagram should be a codimension-$n$ $k$-framed submanifold of
+$$
+V\times [0,n_1]\times\cdots\times [0,n_k]
+$$
+satisfying some differential topological conditions.</p>
+<p>The following picture shows an element of $\mathsf{Tang}_2^{\mathbb{R}^1}([2],[1])$. It contains two $2$-morphisms which can be composed into one $2$-morphism. You can imagine what condition we should put on this submanifold to make it what we want.</p>
+<img src="/assets/Tang_2_R1_2_1.svg" alt="" width="450" style="display:block; margin:auto;">
+<h3>Examples</h3>
 <p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a $1$-framed $1$-dimensional submanifold of $\mathbb{R}^2\times [0,1]$. Its intersections with $\mathbb{R}^2\times\{0\}$ and $\mathbb{R}^2\times\{1\}$ are two objects, which are $1$-framed $0$-dimensional submanifolds of $\mathbb{R}^2$.</p>
 <img src="/assets/tangle-Tang-1-E2.svg" alt="" width="270" style="display:block; margin:auto;">
 <p>In the case of $\mathsf{Tang}_1^{\mathbb{R}^2}$, the framing on an object can be regarded as the choice of a $+ / -$ sign for each point, because of the computation $\pi_1\mathrm{Gr}_2(\mathbb{R}^3)\simeq\mathbb{Z}/2$ explained earlier.</p>
+<p>Note an interesting special case $k=0$. The space $\mathsf{Tang}_0^{V}$ is just the space of all finite subsets of $V$. In other words, it is the union of all configuration spaces $\operatorname{Conf}_m (V)$ of unordered $m$-tuple of points in $V$.</p>
 <p>The case $V = \mathbb{R}^n$ of the tangle caregory is particularly important because of the following fact.</p>
 <p><strong>Fact</strong>. $\mathsf{Tang}_k^{\mathbb{R}^n}$ is a rigid $\mathbb E_n$-monoidal $k$-category.</p>
+<p>We will spend the next two sections explaining the statement.</p>
 <h2>$\mathbb E_n$-structure</h2>
 <p>We now explain the concept of an $\mathbb E_n$-structure. It is an algebraic structure where elements can be “tensored together along $\mathbb{R}^n$”.</p>
 <ul>
@@ -16399,7 +16440,7 @@ $$
 \mathsf{Tang}_k^{\mathbb R^n} \to \mathcal C
 $$
 sending the point $*\in\mathbb{R}^n$ to $x$. In other words, $\mathsf{Tang}_k^{\mathbb{R}^n}$ is the free rigid $\mathbb E_n$-monoidal category generated by one object.</p>
-<p>Note an interesting special case $k=0$. The space $\mathsf{Tang}_0^{\mathbb E_n}$ is just the free $\mathbb E_n$-monoid generated by one element.</p>
+<p>The special case $k=0$ tells us that $\mathsf{Tang}_0^{\mathbb E_n}$ is the free $\mathbb E_n$-monoid generated by one element.</p>
 <h2>The category of (co)bordisms</h2>
 <p>The category of (co)bordisms $\mathsf{Bord}_k$ is a symmetric monoidal $k$-category.</p>
 <ul>
@@ -16423,28 +16464,50 @@ $$
 sending the point $*$ to $x$.</p>
 <p>Therefore, the Cobordism Hypothesis is a corollary (the limiting case) of the Tangle Hypothesis.</p>
 <h2>Ribbon categories</h2>
-<p>A ribbon category is a rigid $\mathbb E_2$-monoidal category with some extra structures.</p>
+<p>A ribbon category is a rigid $\mathbb E_2$-monoidal category with some extra structures. There are results similar to the Tangle Hypothesis that tell us about free such strctures generated by one object.</p>
 <h3>Balancing and orientation</h3>
-<p>The first structure is called a <strong>balancing</strong>, which is a natural transformation $\theta_X\colon X\to X$ satisfying the following properties.</p>
+<p>The first structure is called a <strong>balancing</strong>, which in ordinary categorical context is a natural transformation $\theta_X\colon X\to X$ satisfying the following properties.</p>
 <ul>
 <li>$\theta_{X\otimes Y} = c_{Y,X}c_{X,Y}(\theta_X\otimes\theta_Y)$;</li>
 <li>$\theta_1 = \mathrm{id}$.</li>
 </ul>
-<p><strong>Fact</strong>. A balancing is precisely an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure.</p>
-<p>Roughly, and $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure is the following. Place $m$ <strong>oriented disks</strong> inside a large disk with matching orientations; then $m$ elements can be multiplied together according to this configuration.</p>
+<p>There is a precise way to define such a structure, which we will describe briefly.</p>
+<p>Consider any map of spaces $B\to\mathbf{B}\mathrm{O}(n)$, prescribing a kind of structure we could put on an $n$-disk.</p>
+<ul>
+<li>$\mathbf{B}\mathrm{SO}(n)\to \mathbf{B}\mathrm{O}(n)$ corresponds to orientations.</li>
+<li>$\mathbf{B}\mathrm{Spin}(n) \to \mathbf{B}\mathrm{O}(n)$ corresponds to spin structures.</li>
+<li>The basepoint $*\to\mathbf{B}\mathrm{O}(n)$ corresponds to framings.</li>
+</ul>
+<p>For each such map, there is a kind of structure called $\mathbb E_B$. The structure $\mathbb E_2$ is the special case of framing.</p>
+<p>A <strong>balancing</strong> on an $\mathbb E_2$-monoidal category is precisely an extension of an $\mathbb E_{2}$-structure to an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure. Roughly, an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure is the following. Place $m$ disjoint <strong>oriented disks</strong> inside a large disk with matching orientations; then $m$ elements can be multiplied together according to this configuration.</p>
 <img src="/assets/oriented-disk-operad.svg" alt="" width="300" style="display:block; margin:auto;">
+<p>Notice that in the special case $m=1$, every embedding of a disk into another gives a unary operation. The identity embedding of an oriented disk admits a nontrivial automorphism by rotating a full turn; this gives the natural automorphism $\theta_X$. To see the condition on $\theta$, consider a large disk with two embedded oriented disks. There are two equivalent processes:</p>
+<ol>
+<li>rotate the two embedded disks as a whole;</li>
+<li>rotate the relative position of the two disks while keeping their directions fixed, and then rotate them separately.</li>
+</ol>
+<img src="/assets/balancing.svg" alt="" width="360" style="display:block; margin:auto;">
+<h3>Tangles with structures</h3>
+<p>Consider any map of spaces $B\to\mathbf{B}\mathrm{O}(3)$. Define a $1$-category $\mathsf{Tang}_1^{\mathbb{R}^2,B\to\mathbf{B}\mathrm{O}(3)}$ analogous to $\mathsf{Tang}_1^{\mathbb{R}^2}$, but with the framing on $\mathbb{R}^2$ replaced by a $B$-structure. A $1$-morphism is a $1$-dimensional submanifold $L$ in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
+$$
+L \to B\times_{\mathbf{B}O(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1))
+$$</p>
+<p>Consider the subgroup $\mathrm{SO}(2)\to\mathrm{O}(3)$ of rotations fixing the positive time direction.</p>
+<p>The free <strong>balanced</strong> rigid $\mathbb E_2$-monoidal category generated by one object is $\mathsf{Tang}_1^{\mathbb{R}^2,\mathbf{B}\mathrm{SO}(2)\to\mathbf{B}\mathrm{O}(3)}$. A morphism is a $1$-dimensional submanifold in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
+$$
+L\to\mathbf{B}\mathrm{SO}(2)\times_{\mathbf{B}\mathrm{O}(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1)) = \mathrm{SO}(2) \backslash \mathbb{R}P^2.
+$$</p>
 <h3>Ribbon structure</h3>
-<p>A balanced rigid $\mathbb E_2$-monoidal category is called <strong>ribbon</strong> if moreover the twist is compatible with duality:
+<p>A balanced <strong>rigid</strong> $\mathbb E_2$-monoidal category is called <strong>ribbon</strong> if moreover the twist is compatible with duality:
 $$
 \theta_{X^\vee} = (\theta_X)^\vee.
 $$</p>
 <h3>Normal-framed tangles and ribbon</h3>
-<p>The free ribbon category generated by one object may be denoted $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$, where $\mathrm{or}$ actually means the classifying map $\mathbf{B}\mathrm{SO}(3)\to\mathbf{B}\mathrm{O}(3)$ for orientations. It is analogous to $\mathsf{Tang}_1^{\mathbb{R}^2}$; a morphism is a $1$-dimensional submanifold $L$ in $\mathbb{R}^3$ with a null homotopy of the map
+<p>The free <strong>ribbon</strong> category generated by one object may be denoted $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$, where the superscript “$\mathrm{or}$” actually means the classifying map $\mathbf{B}\mathrm{SO}(3)\to\mathbf{B}\mathrm{O}(3)$ for orientations. A $1$-morphism is a $1$-dimensional submanifold $L$ in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
 $$
 L \to \mathbf{B}\mathrm{SO}(3)\times_{\mathbf{B}\mathrm{O}(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1)) = \mathbf{B}\mathrm{O}(2).
 $$
-which amounts to a trivialization of its normal bundle.</p>
-<p>The identification means intuitively the following. Given any pair of vector spaces $N,T$, $\dim N = 2$, $\dim T = 1$, if we equip $N$ with a framing $\phi\in\mathbf{B}\mathrm{O}(2)$, then an orientation $o\in\mathbf{B}\mathrm{SO}(3)$ of $N\oplus T$ automatically and uniquely frames the complement $L$.</p>
+This amounts to <strong>a trivialization of its normal bundle</strong>. Such a trivialization, in the presence of the orientation on $\mathbb{R}^2\times [0,1]$, automatically and uniquely determines a forward direction.</p>
 <p>The universal property of $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$ is the following. Given a ribbon category $\mathcal C$, any object $x$ in $\mathcal C$ determines a unique ribbon functor
 $$
 \mathsf{Tang}_1^{\mathbb R^2,\mathrm{or}} \to \mathcal C
@@ -35515,7 +35578,7 @@ $$
 $$
 \mathsf{PreBord}_n^{\mathrm{fr}} := \operatorname{colim}_{V\subset\mathbb{R}^{\infty}} \mathsf{PreBord}_n^{V,\mathrm{fr}},
 $$
-虽然它不是 Segal 生象, 但我们可以作一些调整, 例如要求上面的 $M$ 不与一些面相交. 再经过泛等完备化就得到真正的 $(\infty,n)$-范畴 $\mathsf{Bord}_n^{\mathrm{fr}}$.</p>
+再加一些条件, 可使它构成 $n$-重 Segal 生象. 再经过泛等完备化就得到真正的 $(\infty,n)$-范畴 $\mathsf{Bord}_n^{\mathrm{fr}}$.</p>
 <h3>变体</h3>
 <p>配边范畴还有一些变体, 不从 $0$ 维开始, 而是从某个正维数开始.
 例如 $\mathsf{Bord}_{1,2}$ 的对象为闭 $1$ 维流形 (即若干个 $S^1$). 它是 $\mathsf{Bord}_2$ 的一个态射范畴:
