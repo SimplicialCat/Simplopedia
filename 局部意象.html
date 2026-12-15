@@ -1058,6 +1058,46 @@ $$
 (R\Psi F)_{(x,t)} \simeq R\Gamma(X_{(x)}\times_{S_{f(x)}}S_{(t)},F).
 $$
 Moreover, $R\Psi F$ is equipped with a Galois action.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="临近圈"><header><h1><span class="taxon"></span>临近圈, 消失圈 <a class="slug" href="./临近圈.html">[临近圈]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p>相关笔记: <span class="link local"><a href="./nearby.html" title="Nearby Cycles [nearby]">Nearby Cycles</a></span></p>
+<h2>定义</h2>
+<h3>一维复解析及平展情形</h3>
+<p><figure><img src="./临近圈-1.svg" class="color-invert"/></figure></p>
+<table><thead><tr><th>对象</th><th>复解析版本</th><th><span class="link local"><a href="./平展景.html" title="平展景 [平展景]">平展</a></span>版本</th></tr></thead><tbody>
+<tr><td>$X$</td><td>复解析流形</td><td>概形</td></tr>
+<tr><td>$S$</td><td>圆盘或复解析 $\mathbb A^1$</td><td>严格局部 <span class="link local"><a href="./Hensel环.html" title="Hensel 环 [Hensel环]">Hensel</a></span> <span class="link local"><a href="./离散赋值环.html" title="离散赋值环 [离散赋值环]">DVR</a></span> 的<span class="link local"><a href="./谱(代数).html" title="谱 (代数–几何对偶) [谱(代数)]">谱</a></span></td></tr>
+<tr><td>$0$</td><td>原点</td><td>闭点</td></tr>
+<tr><td>$S^*$</td><td>去心圆盘</td><td>一般点</td></tr>
+<tr><td>$\pi\colon \widetilde{S^*}\to S^*$</td><td><span class="link local"><a href="./万有覆叠.html" title="万有覆叠 [万有覆叠]">万有覆叠</a></span></td><td><span class="link local"><a href="./可分闭包.html" title="可分闭包 [可分闭包]">可分闭包</a></span></td></tr>
+<tr><td></td><td>基本群 / 覆叠变换群 $\pi_1$</td><td>Galois 群</td></tr>
+</tbody></table>
+<p>定义 $X$ 上的层 $F$ 的<strong>临近圈</strong> (nearby cycles) 为
+$$
+R\Psi_f F = i^* R\tilde j_* \tilde j^* F,
+$$
+<strong>消失圈</strong> (vanishing cycles) 为
+$$
+R\Phi_f F = \operatorname{cofib}(i^*F \to R\Psi_f F),
+$$
+其中的映射来自伴随 $\tilde j^* \dashv R\tilde j_*$ 的单位.</p>
+<h3>一般基底上的情形</h3>
+<p>定义<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $f\colon \mathcal X \to \mathcal S$ 的消失意象为<span class="link local"><a href="./松拉回.html" title="松拉回 [松拉回]">有向积</a></span>
+$$
+\mathcal V = \mathcal X\operatorname{\overset{\leftarrow}{\times}}_{\mathcal S}\mathcal S.
+$$
+直观上, $\mathcal V$ 的一个点为 $\mathcal X$ 的一个点配上其在 $\mathcal S$ 中走出的一条<span class="link local"><a href="./道路意象.html" title="道路意象 [道路意象]">道路</a></span>. 投影 $p\colon \mathcal V \to \mathcal X$ 有截面 $\delta\colon \mathcal X\to\mathcal V$, 直观上取 $\mathcal X$ 每个点的常值道路; 这使 $\mathcal V$ 构成 $\mathcal X$ 上的<span class="link local"><a href="./局部意象.html" title="局部意象 [局部意象]">局部意象</a></span>, 即
+$$
+p_* \simeq \delta^*.
+$$
+定义<strong>临近圈</strong>即为
+$$
+\Psi_f := \delta_*,
+$$
+<strong>消失圈</strong>即为
+$$
+\Phi_f := \operatorname{cofib}(p^*\to\delta_*).
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="合聚意象"><header><h1><span class="taxon"></span>合聚意象 <a class="slug" href="./合聚意象.html">[合聚意象]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>动机</h2>
 <p>一类空间 $H$ 中的所谓<strong>合聚</strong> (cohesion) 的概念是描述空间 $X\in H$ 的点如何<strong>聚集</strong>在一起的方法, 如同液体聚成小滴.</p>
@@ -1126,6 +1166,7 @@ $$</p>
 <ul>
 <li>$\Gamma\operatorname{Disc}\to\mathrm{id}_{\mathcal S}$ 是等价, 意味着对任意 $X\in\mathcal S$, 意象 $\mathcal E$ 上局部常值 $X$-值函数必为常值, 也即 $\mathcal E$ 连通;</li>
 <li>$\Pi(1) = *$, 意味着终对象的形状是一个点;</li>
+<li>$\Gamma$ 有右伴随, 意味着终对象是<span class="link local"><a href="./紧对象.html" title="紧对象 [紧对象]">绝对紧</a></span>的, 或者说 “取底层点集” 这一操作保持余极限;</li>
 </ul>
 <p>上述种种范畴论性质表明, 意象 $\mathcal E$ 本身作为<span class="link local"><a href="./小意象.html" title="小意象 [小意象]">小意象</a></span>是没有广延的一个 “胖点”, 从而它理应作为一个<span class="link local"><a href="./大意象.html" title="大意象 [大意象]">大意象</a></span>来看待, 在心理上我们可将其想象为以胖点为局部模型的几何对象的范畴.</p>
 <h3>三个模态</h3>

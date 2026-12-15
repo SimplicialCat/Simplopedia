@@ -1191,6 +1191,30 @@ $$
 <li>范畴之间的 Morita 等价是它们的<span class="link local"><a href="./预层意象.html" title="预层意象 [预层意象]">预层范畴</a></span>之间的等价.</li>
 <li><span class="link local"><a href="./景.html" title="景 [景]">景</a></span>之间的 Morita 等价是它们<span class="link local"><a href="./数学对象的表现.html" title="数学对象的表现 [数学对象的表现]">表现</a></span>的<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span>之间的等价.</li>
 </ul>
+</details></section><section class="block" data-taxon=""><details ><summary id="Sierpiński空间"><header><h1><span class="taxon"></span>Sierpiński 空间 <a class="slug" href="./Sierpiński空间.html">[Sierpiński空间]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>定义</h2>
+<h3>作为拓扑空间</h3>
+<p>Sierpiński 空间作为拓扑空间是两个点的<span class="link local"><a href="./拓扑学.html" title="拓扑学 [拓扑学]">拓扑空间</a></span> $\{0,\eta\}$, 其中开集为 $\varnothing,\{\eta\},\{0,\eta\}$; $0$ 为闭点, $\eta$ 为<span class="link local"><a href="./一般点.html" title="一般点 [一般点]">一般点</a></span>.</p>
+<h3>作为位象</h3>
+<p>Sierpiński 空间作为<span class="link local"><a href="./位象.html" title="位象 [位象]">位象</a></span>由如下三个元素的偏序集给出:
+$$
+\mathcal O(S) = \{\bot &lt; \star &lt; \top\}.
+$$
+注意到上式也可理解为
+$$
+\mathcal O(S) = \mathsf{Fun}(\{*\to *\},\mathsf{Ani}_{\leq -1}).
+$$</p>
+<h3>作为意象</h3>
+<p>Sierpiński 空间对应的<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span>为
+$$
+\mathsf{Fun}(\{*\to *\},\mathsf{Ani}).
+$$</p>
+<h2>性质</h2>
+<h3>Sierpiński 意象的性质</h3>
+<ul>
+<li>Sierpiński 意象是<span class="link local"><a href="./开嵌入.html" title="开嵌入 [开嵌入]">开子意象</a></span>的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>.</li>
+<li>另一方面, Sierpiński 意象在意象的范畴中起到<span class="link local"><a href="./游走.html" title="游走 [游走]">游走</a></span>的<span class="link local"><a href="./道路意象.html" title="道路意象 [道路意象]">道路</a></span>的作用.</li>
+</ul>
 </details></section><section class="block" data-taxon=""><details ><summary id="geometry-DAGV"><header><h1><span class="taxon"></span>几何 (带结构的意象) <a class="slug" href="./geometry-DAGV.html">[geometry-DAGV]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本页介绍 Lurie 的 <span class="link local"><a href="./LurieDAGV.html" title="Derived Algebraic Geometry V: Structured Spaces [LurieDAGV]">DAG V</a></span> 描绘的 “几何” 图景. 加入了一些个人的见解.</p>
 <p>几何学的各个分支研究的<span class="link local"><a href="./概形.html" title="概形 [概形]">经典概形</a></span>, <span class="link local"><a href="./叠.html" title="叠 [叠]">Deligne–Mumford 叠</a></span>, 流形, 复解析流形, <span class="link local"><a href="./导出概形.html" title="导出概形 [导出概形]">导出概形</a></span>等等不同几何对象, 都可以描述为某种带结构的<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $(\mathcal X,\mathcal O_{\mathcal X})$, 类比于<span class="link local"><a href="./局部环化空间.html" title="局部环化空间 [局部环化空间]">局部环化空间</a></span>. 从<span class="link local"><a href="./范畴逻辑.html" title="范畴逻辑 [范畴逻辑]">范畴逻辑</a></span>的角度, 这里的结构 $\mathcal O_{\mathcal X}$ 可以理解为一种<span class="link local"><a href="./本质代数理论.html" title="本质代数理论 [本质代数理论]">本质代数结构</a></span>加上一些 “局部性” (见后文). 同时, 这些结构可用<span class="link local"><a href="./分类意象.html" title="分类意象 [分类意象]">分类意象</a></span>描述: 一个结构就是一个意象态射 $\mathcal X \to \mathcal K$. 每种结构就是一种<strong>几何</strong>.</p>
@@ -1752,6 +1776,46 @@ $$</li>
 </ul>
 <h3>共轭作用的不动点</h3>
 <p>群 $G$ 在自身上的<span class="link local"><a href="./共轭作用.html" title="共轭作用 [共轭作用]">共轭作用</a></span>的不动点是 $G$ 的<span class="link local"><a href="./中心.html" title="中心 [中心]">中心</a></span>.</p>
+</details></section><section class="block" data-taxon=""><details ><summary id="临近圈"><header><h1><span class="taxon"></span>临近圈, 消失圈 <a class="slug" href="./临近圈.html">[临近圈]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>观念</h2>
+<p>相关笔记: <span class="link local"><a href="./nearby.html" title="Nearby Cycles [nearby]">Nearby Cycles</a></span></p>
+<h2>定义</h2>
+<h3>一维复解析及平展情形</h3>
+<p><figure><img src="./临近圈-1.svg" class="color-invert"/></figure></p>
+<table><thead><tr><th>对象</th><th>复解析版本</th><th><span class="link local"><a href="./平展景.html" title="平展景 [平展景]">平展</a></span>版本</th></tr></thead><tbody>
+<tr><td>$X$</td><td>复解析流形</td><td>概形</td></tr>
+<tr><td>$S$</td><td>圆盘或复解析 $\mathbb A^1$</td><td>严格局部 <span class="link local"><a href="./Hensel环.html" title="Hensel 环 [Hensel环]">Hensel</a></span> <span class="link local"><a href="./离散赋值环.html" title="离散赋值环 [离散赋值环]">DVR</a></span> 的<span class="link local"><a href="./谱(代数).html" title="谱 (代数–几何对偶) [谱(代数)]">谱</a></span></td></tr>
+<tr><td>$0$</td><td>原点</td><td>闭点</td></tr>
+<tr><td>$S^*$</td><td>去心圆盘</td><td>一般点</td></tr>
+<tr><td>$\pi\colon \widetilde{S^*}\to S^*$</td><td><span class="link local"><a href="./万有覆叠.html" title="万有覆叠 [万有覆叠]">万有覆叠</a></span></td><td><span class="link local"><a href="./可分闭包.html" title="可分闭包 [可分闭包]">可分闭包</a></span></td></tr>
+<tr><td></td><td>基本群 / 覆叠变换群 $\pi_1$</td><td>Galois 群</td></tr>
+</tbody></table>
+<p>定义 $X$ 上的层 $F$ 的<strong>临近圈</strong> (nearby cycles) 为
+$$
+R\Psi_f F = i^* R\tilde j_* \tilde j^* F,
+$$
+<strong>消失圈</strong> (vanishing cycles) 为
+$$
+R\Phi_f F = \operatorname{cofib}(i^*F \to R\Psi_f F),
+$$
+其中的映射来自伴随 $\tilde j^* \dashv R\tilde j_*$ 的单位.</p>
+<h3>一般基底上的情形</h3>
+<p>定义<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $f\colon \mathcal X \to \mathcal S$ 的消失意象为<span class="link local"><a href="./松拉回.html" title="松拉回 [松拉回]">有向积</a></span>
+$$
+\mathcal V = \mathcal X\operatorname{\overset{\leftarrow}{\times}}_{\mathcal S}\mathcal S.
+$$
+直观上, $\mathcal V$ 的一个点为 $\mathcal X$ 的一个点配上其在 $\mathcal S$ 中走出的一条<span class="link local"><a href="./道路意象.html" title="道路意象 [道路意象]">道路</a></span>. 投影 $p\colon \mathcal V \to \mathcal X$ 有截面 $\delta\colon \mathcal X\to\mathcal V$, 直观上取 $\mathcal X$ 每个点的常值道路; 这使 $\mathcal V$ 构成 $\mathcal X$ 上的<span class="link local"><a href="./局部意象.html" title="局部意象 [局部意象]">局部意象</a></span>, 即
+$$
+p_* \simeq \delta^*.
+$$
+定义<strong>临近圈</strong>即为
+$$
+\Psi_f := \delta_*,
+$$
+<strong>消失圈</strong>即为
+$$
+\Phi_f := \operatorname{cofib}(p^*\to\delta_*).
+$$</p>
 </details></section><section class="block" data-taxon=""><details ><summary id="主丛"><header><h1><span class="taxon"></span>主齐性空间, 主丛 <a class="slug" href="./主丛.html">[主丛]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
 <p><strong>主齐性空间</strong> (principal homogeneous space), 又称<strong>旋子</strong> (torsor), 是一个 “忘掉了单位元在哪里的群”. 对于群 $G$, 一个 $G$-主齐性空间是一个带有 $G$-<span class="link local"><a href="./群作用.html" title="群作用 [群作用]">作用</a></span>的对象 $P$, 且满足其商 $P / G$ 是一个点 (在 $1$-范畴语境中这等同于说作用是自由且<span class="link local"><a href="./传递作用.html" title="传递作用 [传递作用]">传递</a></span>的).</p>
