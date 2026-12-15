@@ -1054,14 +1054,14 @@ $$
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
 <li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $X$ 沿 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $X\to \widetilde Y$.</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升 $X\to \widetilde Y$.</li>
 <li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
 </ul>
 <p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
 <p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
 <ul>
-<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升.</li>
 </ul>
 <p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
 <p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
@@ -2493,6 +2493,14 @@ $$
 \operatorname{Flat}(X,A):=\operatorname{Hom}(ʃ X,A) = \operatorname{Hom}(X,\flat A).
 $$</p>
 <h2>例</h2>
+<h3>光滑流形</h3>
+<p>考虑合聚意象
+$$
+\mathsf{Sm} := \mathsf{Sh}(\mathsf{CartSp},\mathsf{Ani}),
+$$
+其中 $\mathsf{CartSp}$ 是光滑流形 $\mathbb{R}^n\,(n\geq 0)$ 和好开覆盖 (任意非空有限交微分同胚于 $\mathbb{R}^n$) 构成的<span class="link local"><a href="./景.html" title="景 [景]">景</a></span>.</p>
+<p>光滑流形范畴 $\mathsf{Mfd}\hookrightarrow\mathsf{Sm}$ 是该意象的全子范畴.</p>
+<p>意象 $\mathsf{Sm}$ 的基本 $\infty$-群胚函子 $\Pi\colon \mathsf{Sm}\to\mathsf{Ani}$ 正是我们通常说的基本 $\infty$-群胚. 例如它对每个光滑流形给出其表现的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>. 这恰好也是对 $\mathbb{R}^1$ 作<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>的结果.</p>
 <h2>性质</h2>
 <h3>切意象</h3>
 <p>合聚意象 $\mathcal X \to \mathcal S$ 的<span class="link local"><a href="./切意象.html" title="切意象 [切意象]">切意象</a></span> $T\mathcal X$ 是 $T\mathcal S$ 上的合聚意象.</p>

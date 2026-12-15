@@ -897,7 +897,7 @@
 <h2>1. 回顾</h2>
 <p>本文建立在前文 <span class="link local"><a href="./AyalaFrancisTanaka.html" title="Local structures on stratified spaces [AyalaFrancisTanaka]">AFT</a></span> 的基础上. 相关笔记: <span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">分层空间与范畴</a></span></p>
 <h3>1.1 分层空间</h3>
-<p>锥光滑分层空间, 以及这种空间之间的开嵌入, 构成子范畴
+<p>锥光滑分层空间, 以及这种空间之间的<strong>开嵌入</strong>, 构成子范畴
 $$
 \mathsf{Snglr}\to\mathsf{Strat}.
 $$
@@ -921,7 +921,7 @@ $$
 \mathsf{Entr}(X) &amp; \underset{\tau_X}{\rightarrow} &amp; \mathsf{Bsc}.
 \end{array}
 $$</p>
-<p>我们记 $\mathsf{Mfd}(\mathcal B)$ 为带有 $\mathcal B$-结构的带奇点流形的范畴, 也即纤维积 $\mathsf{Snglr}\times_{\mathsf{Psh}(\mathsf{Bsc})}\mathsf{Psh}(\mathsf{Bsc})_{/\mathcal B}$.</p>
+<p>我们记 $\mathsf{Mfd}(\mathcal B)$ 为带有 $\mathcal B$-结构的带奇点流形的范畴, 也即纤维积 $\mathsf{Snglr}\times_{\mathsf{Psh}(\mathsf{Bsc})}\mathsf{Psh}(\mathsf{Bsc})_{/\mathcal B}$. 这个范畴中的态射可理解为保持 $\mathcal B$-结构的<strong>开嵌入</strong>.</p>
 <p>范畴 $\mathsf{Mfd}(\mathcal B)$ 可视为由 $\mathcal B$ 生成的几何对象的范畴. 事实上, 这个生成过程可以明确表述如下:</p>
 <ul>
 <li>粘领口, 也即 $[-1,1]$ 上的一个弱可构造丛 $X = X_-\times_{\mathbb{R}\times X_0} X_+$; (这包括了无交并)</li>
@@ -933,8 +933,12 @@ $$</p>
 <p>设 $\mathcal D\to \mathcal M$ 为对称幺半函子, $X\in\mathcal M$. 切片 $\mathcal D_{/X}$ 虽然不是对称幺半范畴, 但具有<span class="link local"><a href="./算畴.html" title="算畴 [算畴]">算畴</a></span>结构. 这是一个更一般的构造 (由含幺算畴的颜色范畴上的右纤维化构造新的算畴) 的特例.</p>
 <h2>2. 分解</h2>
 <h3>2.1 圆盘代数</h3>
-<p>由定义, $\mathsf{Snglr}$, $\mathsf{Mfd}(\mathcal B)$ 均为对称幺半范畴. 记 $\mathsf{Disk}(\mathcal B)\hookrightarrow\mathsf{Mfd}(\mathcal B)$ 为最小的包含 $\mathcal B$ 的<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半</a></span>全子范畴, 其对象为 $\mathcal B$ 中有限个对象的无交并. 注意这些范畴都是包含高阶同伦信息的 $(\infty,1)$-范畴, 它们是相应 $(1,1)$-范畴的局部化, 我们始终默认讨论 $(\infty,1)$-范畴版本.</p>
-<p>对 $\mathcal B$-结构带奇点流形 $X$, 切片 $\mathsf{Disk}(\mathcal B)_{/X}$ 和 $\mathsf{Mfd}(\mathcal B)_{/X}$ 构成<span class="link local"><a href="./算畴.html" title="算畴 [算畴]">算畴</a></span>, 也即 <span class="link local"><a href="./Segal范畴Γ.html" title="Segal 范畴 Γ [Segal范畴Γ]">$\Gamma$</a></span> 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>. 这是一般的对称幺半范畴中的道理. 我们仍用同一个记号表示算畴, 不过有一点要注意: 按作者的约定, 算畴 $\mathsf{Disk}(\mathcal B)_{/X}$ 的颜色范畴 (即 $\langle 1\rangle$ 上的纤维) 已经包含有限个对象的无交并.</p>
+<p>由定义, $\mathsf{Snglr}$, $\mathsf{Mfd}(\mathcal B)$ 均为对称幺半范畴. 记 $\mathsf{Disk}(\mathcal B)\hookrightarrow\mathsf{Mfd}(\mathcal B)$ 为最小的包含 $\mathcal B$ 的<span class="link local"><a href="./对称幺半范畴.html" title="对称幺半范畴 [对称幺半范畴]">对称幺半</a></span>全子范畴, 其对象为 $\mathcal B$ 中有限个对象的无交并. 注意</p>
+<ul>
+<li>这些范畴中的态射应理解为保持 $\mathcal B$-结构的<strong>开嵌入</strong>.</li>
+<li>这些范畴都是包含高阶同伦信息的 $(\infty,1)$-范畴, 它们是相应 $(1,1)$-范畴的局部化, 同痕的嵌入是相等的 (在正确的意义下). 我们始终默认讨论 $(\infty,1)$-范畴版本.</li>
+</ul>
+<p>对 $\mathcal B$-结构带奇点流形 $X$, 切片 $\mathsf{Disk}(\mathcal B)_{/X}$ 和 $\mathsf{Mfd}(\mathcal B)_{/X}$ 构成<span class="link local"><a href="./算畴.html" title="算畴 [算畴]">算畴</a></span>, 也即 <span class="link local"><a href="./Segal范畴Γ.html" title="Segal 范畴 Γ [Segal范畴Γ]">$\Gamma$</a></span> 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>. 这是一般的对称幺半范畴中的道理. 我们仍用同一个记号表示算畴, 不过有一点要注意: 按作者的约定, $\mathsf{Disk}(\mathcal B)$ 已经是对称幺半范畴, 故算畴 $\mathsf{Disk}(\mathcal B)_{/X}$ 的颜色范畴 (即 $\langle 1\rangle$ 上的纤维) 已经包含有限个对象的无交并.</p>
 <p><strong>例</strong> (光滑流形). 记 $\mathcal D_n\to\mathsf{Bsc}$ 为 $\mathbb{R}^n$ 一个对象构成的全子范畴, 即 $\mathbf{B}\mathrm{O}(n)\to\mathsf{Bsc}$. 那么 $\mathcal D_n$-结构就是 $n$ 维光滑流形结构. 简记
 $$
 \mathsf{Disk}_n := \mathsf{Disk}(\mathcal D_n).

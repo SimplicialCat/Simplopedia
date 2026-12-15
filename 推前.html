@@ -900,14 +900,14 @@ $$
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
 <li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $X$ 沿 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $X\to \widetilde Y$.</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升 $X\to \widetilde Y$.</li>
 <li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
 </ul>
 <p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
 <p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
 <ul>
-<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升.</li>
 </ul>
 <p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
 <p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
@@ -1925,7 +1925,12 @@ $$
 \operatorname{Hom}_{\mathcal C^{\sqcup}}(X_1,\cdots,X_n;Y) := \prod_{i=1}^{n}\operatorname{Hom}_{\mathcal C}(X_i,Y).
 $$
 当 $\mathcal C$ 具有余积时, 这就是 $\mathcal C$ 上的余积给出的对称幺半范畴; 但它作为多重范畴的存在不需要 $\mathcal C$ 具有余积.</p>
+<h3>流形拓扑与算畴</h3>
+<ul>
+<li><span class="link local"><a href="./千层面算畴.html" title="千层面算畴 [千层面算畴]">千层面算畴</a></span></li>
+</ul>
 <h2>算畴作用 (算畴对)</h2>
+<p>todo: 用代数模式重写</p>
 <p>设所考虑的对称幺半范畴是不带基点的空间范畴.</p>
 <p>设有一对算畴 $(\mathcal C,\mathcal G)$, 记 $\mathcal C(0)=\{0\}$, $\mathcal G(0)=\{1\}$. 算畴 $\mathcal G$ 在算畴 $\mathcal C$ 上的作用是指映射
 $$

@@ -1121,6 +1121,7 @@ $$</p>
 </ul>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-cart-patt"><header><h1><span class="taxon"></span>HADR - 积性模式 <a class="slug" href="./HADR-cart-patt.html">[HADR-cart-patt]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<h2>积性模式</h2>
 <p><strong>定义</strong>. <strong>积性模式</strong> (Cartesian pattern) 是指一个代数模式 $\mathcal O$ 带有态射 $|\{-\}|\colon \mathcal O \to \Gamma^\flat$, 满足对任意 $X\in\mathcal O_{\mathrm{int}}$, 典范的函子
 $$
 (\mathcal O_{\mathrm{el}})_{/X} \to (\Gamma^\flat_{\mathrm{el}})_{/|X|}
@@ -1156,8 +1157,10 @@ $$
 <li><span class="link local"><a href="./Joyal范畴.html" title="Joyal 范畴 Θn [Joyal范畴]">Joyal 范畴</a></span> $\Theta_n\to\Gamma$ 是积性模式, 若 $|X_i| = \langle m_i\rangle$, 则 $|[k] (X_1,\cdots,X_k)| = \langle m_1+\cdots + m_k \rangle$).</li>
 <li><span class="link local"><a href="./树.html" title="树 (范畴论) [树]">树的范畴</a></span> $\Omega\to\Gamma$ 是积性模式, 其中基本对象为花冠; 对于一棵树 $X\in\Omega$, $|X|$ 就是 $X$ 中节点的数目.</li>
 </ul>
-<h2>$\mathcal O$-幺半范畴和 $\mathcal O$-代数</h2>
-<p>对于积性模式 $\mathcal O$, 定义 $\mathcal O$-<strong>幺半范畴</strong>为 $\mathsf{Cat}$ 中的 $\mathcal O$-幺半群. 其<span class="link local"><a href="./直化.html" title="直化 [直化]">直化</a></span>为 $\mathcal O$ 上的<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">拉回纤维化</a></span> $\mathcal V\to \mathcal O$.</p>
+<h2>代数胚</h2>
+<p><strong>定义</strong>. <strong>可充实模式</strong> (enrichable pattern) 是代数模式的态射 $\mathcal O \to \Gamma^{\natural}$, 满足 $\mathcal O^{\flat}$ 为积性模式.</p>
+<p>记 $\mathcal O_0$ 为 $\mathcal O\to\Gamma$ 在 $\langle 0 \rangle$ 上的纤维, $i_0\colon \mathcal O_{0}\hookrightarrow\mathcal O$ 为嵌入; $i_0$ 是代数模式的态射.</p>
+<p><strong>例</strong>. $\Theta_2\to\Gamma$ 为可充实模式. 其 $\langle 0 \rangle$ 上的纤维 $(\Theta_2)_0$ 恰为代数模式 $\Delta^\natural$.</p>
 </details></section></p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>含幺算畴</h2>
@@ -1213,14 +1216,14 @@ $$
 <p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
 <li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $X$ 沿 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $X\to \widetilde Y$.</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升 $X\to \widetilde Y$.</li>
 <li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
 </ul>
 <p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
 <p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
 <ul>
-<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的提升;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的提升.</li>
+<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升;</li>
+<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升.</li>
 </ul>
 <p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
 <p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
@@ -1336,7 +1339,7 @@ $$
 <p><section class="block" data-taxon=""><details ><summary id="HADR-3-assoc"><header><h1><span class="taxon"></span>HADR (3) 结合代数 <a class="slug" href="./HADR-3-assoc.html">[HADR-3-assoc]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 4 章 Associative Algebras and Their Modules.</p>
 </details></section></p>
-<p><section class="block" data-taxon=""><details ><summary id="HADR-4-fact"><header><h1><span class="taxon"></span>HADR (4) En-代数与分解同调 <a class="slug" href="./HADR-4-fact.html">[HADR-4-fact]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-4-fact"><header><h1><span class="taxon"></span>HADR (4) 分解同调 <a class="slug" href="./HADR-4-fact.html">[HADR-4-fact]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本部分大致对应 <span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span> 第 5 章 Little Cubes and Factorizable Sheaves.</p>
 <p><section class="block" data-taxon=""><details ><summary id="HADR-Ek"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h3>算畴 $\mathbb E_k$</h3>
@@ -1527,6 +1530,8 @@ $$
 \mathsf{Alg}_{\mathbb E_M}(B) \to \mathsf{Alg}_{\mathsf{Disk}(M)}(B),
 $$
 其像恰为局部常值 $\mathsf{Disk}(M)$-代数的全子范畴. 这里 $\mathsf{Disk}(M)$-代数可理解为对每个圆盘 $U\subset M$ 指定一个对象 $A(U)$, 对每组互不相交的子圆盘 $V_1,\cdots,V_m\subset U$ 指定一个态射 $A(V_1)\otimes\cdots \otimes A(V_m)\to A(U)$, 而局部常值指的是对任意子圆盘 $V\subset U$ 态射 $A(V)\to A(U)$ 为同构.</p>
+</details></section></p>
+<p><section class="block" data-taxon=""><details ><summary id="HADR-strat-fact"><header><h1><span class="taxon"></span>HADR - 分层空间的分解同调 <a class="slug" href="./HADR-strat-fact.html">[HADR-strat-fact]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 </details></section></p>
 </details></section></p>
 </details></section><section class="block" data-taxon=""><details ><summary id="HADR-EM"><header><h1><span class="taxon"></span>HADR - E_M <a class="slug" href="./HADR-EM.html">[HADR-EM]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
