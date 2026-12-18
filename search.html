@@ -563,7 +563,84 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style></head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><style>
+</style><style>
+  #local-search {
+    margin-top: 0.5em;
+  }
+
+  #local-search .local-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5em 0.65em;
+    font: inherit;
+    color: inherit;
+    background-color: var(--background-color);
+    border: 1px solid var(--slug-color);
+    border-radius: var(--radius);
+  }
+
+  #local-search .local-search-input:focus {
+    border-color: var(--link-color);
+  }
+
+  #local-search .local-search-status {
+    margin: 0.5em 0 0;
+    color: var(--slug-color);
+    font-size: 0.85em;
+  }
+
+  #local-search .local-search-status:empty {
+    display: none;
+  }
+
+  #local-search .local-search-results {
+    margin-top: 0.4em;
+  }
+
+  #local-search .local-search-result {
+    display: block;
+    padding: 0.55em 0;
+    border-bottom: 1px solid var(--slug-color);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #local-search .local-search-result:last-child {
+    border-bottom: none;
+  }
+
+  #local-search .local-search-result:hover .local-search-result-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #local-search .local-search-result-title {
+    color: var(--link-color);
+    font-weight: 600;
+  }
+
+  #local-search .local-search-result-tag {
+    margin-left: 0.5em;
+    color: var(--slug-color);
+    font-size: 0.85em;
+  }
+
+  #local-search .local-search-result-snippet {
+    margin: 0.25em 0 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  #local-search .local-search-result mark {
+    background: transparent;
+    color: var(--link-color);
+    font-weight: 600;
+  }
+</style>
+
+<script src="./assets/local-search.js" defer></script>
+</head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><style>
   body:has(input[value="furina"]:checked) {
     --article-max-width: 110ex; /* default: 90ex */
 
@@ -826,8 +903,5 @@
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
 
 <article><section class="block" data-taxon=""><details open><summary id="search"><header><h1><span class="taxon"></span>搜索 <a class="slug" href="./search.html">[search]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
-<p>通过以下 Google 搜索框可以搜索单纯百科的页面.</p>
-<p>2026-04-02: 这个搜索目前似乎有问题, 直接搜某些页面的标题都搜不到.</p>
-<script async src="https://cse.google.com/cse.js?cx=26b04124c4b5c43f9">
-</script>
-<div class="gcse-search"></div></details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>单纯百科 Simplopedia <a class="slug" href="./index.html">[index]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>
+<p>通过以下搜索框可以搜索单纯百科的页面.</p>
+<div id="local-search"></div></details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>单纯百科 Simplopedia <a class="slug" href="./index.html">[index]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>
