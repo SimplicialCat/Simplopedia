@@ -563,7 +563,84 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style></head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./notion.html'" title="观念">« 观念</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><style>
+</style><style>
+  #local-search {
+    margin-top: 0.5em;
+  }
+
+  #local-search .local-search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5em 0.65em;
+    font: inherit;
+    color: inherit;
+    background-color: var(--background-color);
+    border: 1px solid var(--slug-color);
+    border-radius: var(--radius);
+  }
+
+  #local-search .local-search-input:focus {
+    border-color: var(--link-color);
+  }
+
+  #local-search .local-search-status {
+    margin: 0.5em 0 0;
+    color: var(--slug-color);
+    font-size: 0.85em;
+  }
+
+  #local-search .local-search-status:empty {
+    display: none;
+  }
+
+  #local-search .local-search-results {
+    margin-top: 0.4em;
+  }
+
+  #local-search .local-search-result {
+    display: block;
+    padding: 0.55em 0;
+    border-bottom: 1px solid var(--slug-color);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #local-search .local-search-result:last-child {
+    border-bottom: none;
+  }
+
+  #local-search .local-search-result:hover .local-search-result-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #local-search .local-search-result-title {
+    color: var(--link-color);
+    font-weight: 600;
+  }
+
+  #local-search .local-search-result-tag {
+    margin-left: 0.5em;
+    color: var(--slug-color);
+    font-size: 0.85em;
+  }
+
+  #local-search .local-search-result-snippet {
+    margin: 0.25em 0 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+
+  #local-search .local-search-result mark {
+    background: transparent;
+    color: var(--link-color);
+    font-weight: 600;
+  }
+</style>
+
+<script src="./assets/local-search.js" defer></script>
+</head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./notion.html'" title="观念">« 观念</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><style>
   body:has(input[value="furina"]:checked) {
     --article-max-width: 110ex; /* default: 90ex */
 
