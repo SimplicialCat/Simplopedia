@@ -965,6 +965,7 @@ $$</p>
 <li>映射 $M\to\mathbb{R}$ 等同于 $M$ 上的光滑函数 (全忠实性).</li>
 <li>映射 $M\to\mathbb{R}/\flat\mathbb{R}$ 等同于每个局部选取一个光滑函数, 两个选取之间允许相差常值函数; 由微分形式的 Poincaré 引理, 这恰好等同于 $M$ 上的一个闭 $1$-形式.</li>
 </ul>
+<h3>微分形式</h3>
 <p>记 $\Omega^1_{\mathrm{cl}}$ 为闭 $1$-形式的分类空间 (它在流形 $M$ 上的取值即为 $M$ 上闭 $1$-形式的集合 $\Omega^1_{\mathrm{cl}}(M)$), 则有态射
 $$
 d\colon \mathbb{R}\to\Omega^1_{\mathrm{cl}},
@@ -973,16 +974,28 @@ $$
 $$
 \mathbb{R} / \flat \mathbb{R} \overset{\simeq}{\to} \Omega^1_{\mathrm{cl}}.
 $$</p>
-<h3>主丛与平坦主丛</h3>
+<p>事实上, 有 <span class="link local"><a href="./Abel范畴.html" title="Abel 范畴 [Abel范畴]">Abel 范畴</a></span> $\mathsf{Sh}(\mathsf{Mfd},\mathsf{Ab})$ 中的长正合列
+$$
+0\to\flat\mathbb{R}\to\mathbb{R}\to\Omega^1\to\Omega^2\to\cdots.\,(\star)
+$$
+这是常值层 $\flat\mathbb{R}=\underline{\mathbb{R}}$ 的消解. 将长正合列拆开, 每一项左右放置左右的像与核, 就得到如下的短正合列:</p>
+<ul>
+<li>$\flat\mathbb{R} \hookrightarrow \mathbb{R}\overset{d}{\to} \Omega^1_{\mathrm{cl}}$;</li>
+<li>$\Omega^1_{\mathrm{cl}} \hookrightarrow \Omega^1\overset{d}{\to}\Omega^2_{\mathrm{cl}}$;</li>
+<li>…</li>
+</ul>
+<h3>主丛</h3>
 <p>考虑任意 Lie 群 $G$ 和相应的 Lie 代数 $\mathfrak g$. 仍设 $M\in\mathsf{Mfd}\subset\mathsf{Sh}(\mathsf{Mfd})$.</p>
-<p>假设读者已经熟悉意象中主丛的理论. 回忆, 映射 $M\to\mathbf{B}G$ 等同于 $M$ 上的 $G$-<span class="link local"><a href="./主丛.html" title="主齐性空间, 主丛 [主丛]">主丛</a></span>.</p>
+<p>假设读者已经熟悉意象中主丛的理论.</p>
+<p>回忆, 映射 $M\to\mathbf{B}G$ 等同于 $M$ 上的 $G$-<span class="link local"><a href="./主丛.html" title="主齐性空间, 主丛 [主丛]">主丛</a></span>.</p>
 <p>注意到 $\flat$ 保持有限积与几何实现, 故有等价
 $$
 \flat\mathbf{B}G\simeq \mathbf{B}(\flat G).
 $$
 因此, 对于一个映射 $M\to\flat\mathbf{B}G$, 也即 $M$ 上的 $\flat G$-主丛, 它又等同于底层 $G$-主丛到 $\flat G$ 的一个<span class="link local"><a href="./主丛的约化.html" title="主丛的约化 [主丛的约化]">约化</a></span>.</p>
 <p>类似于上一节 “局部常值函数” 中的讨论, 我们知道映射 $M\to G / \flat G$ 等同于每个局部选取一个 $G$-值光滑函数, 两个选取之间允许相差一个 $G$-值常值函数.</p>
-<p>记 $\Omega^1(\mathfrak g)$ 为 $\mathfrak g$-值微分形式的分类空间, 则有态射
+<p>若将 $\mathbf{B}G$ 理解为 $G$-<span class="link local"><a href="./主丛.html" title="主齐性空间, 主丛 [主丛]">主齐性空间</a></span>的生象, 即 $G$-主丛的分类空间, 则 $\flat\mathbf{B}G$ 可理解为<strong>带平坦联络的 $G$-主丛</strong>的分类空间. 映射 $M\to\flat \mathbf{B}G$ 等同于 $M$ 上的 “局部常值” $G$-主丛, 这里由于目标的同伦层级提升 ($\mathbf{B}G$ 是 $1$-截断而非 $0$-截断), 我们要更小心地理解局部常值这一概念.</p>
+<p>与 $\mathbb{R}$ 的情形类似, 商对象 $G / \flat G$ 与一阶 $\mathfrak g$-值微分形式有关, 但一般 $G$ 非交换时事情没有那么简单. 记 $\Omega^1(\mathfrak g)$ 为一阶 $\mathfrak g$-值微分形式的分类空间, 则有态射
 $$
 \theta\colon G\to G / \flat G \to \Omega^1(\mathfrak g).
 $$
@@ -1013,5 +1026,23 @@ $$</p>
 <p>注意到伴随链 $\Pi\dashv\operatorname{Disc}\dashv\Gamma$ 给出伴随 $\operatorname{Disc}\Pi\dashv \operatorname{Disc}\Gamma$, 即
 $$
 ʃ \dashv \flat.
+$$</p>
+<h2>$\mathrm{U}(1)$-联络与曲率</h2>
+<p>对于交换 Lie 群 $A$, 联络与曲率的理论比较简单. 首先, 前面的纤维列可以无限延伸下去:
+$$
+\begin{aligned}
+\flat A &amp;\to A \to(\flat_{\mathrm{dR}}\mathbf{B}A = A/\flat A)
+\to\\
+\flat\mathbf{B}A&amp;\to \mathbf{B}A\to(\flat_{\mathrm{dR}}\mathbf{B}^2 A = \mathbf{B}(A/\flat A))\to\cdots.
+\end{aligned}
+$$</p>
+<h3>关于 $\mathrm{U}(1)$</h3>
+<p>设我们考虑的合聚意象中有一个<span class="link local"><a href="./意象中的满射.html" title="意象中的满射 [意象中的满射]">满射</a></span>
+$$
+\operatorname{exp}\colon \mathbb{R} \to \mathrm{U}(1).
+$$
+在 $\mathsf{Sh}(\mathsf{Mfd})$ 中, 这就是通常所说的指数映射 $\phi \mapsto e^{i\phi}$. 作用平模态得到
+$$
+\flat\mathbb{R}\to\flat\mathrm{U}(1).
 $$</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>Maurer–Cartan 形式 <a class="slug" href="./Maurer--Cartan形式.html">[Maurer--Cartan形式]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>讲稿, 笔记 <a class="slug" href="./notes.html">[notes]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>曲率 <a class="slug" href="./曲率.html">[曲率]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>联络 <a class="slug" href="./联络.html">[联络]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>
