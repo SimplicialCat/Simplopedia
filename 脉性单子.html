@@ -910,8 +910,12 @@
 <p>固定<span class="link local"><a href="./稠密子范畴.html" title="稠密子范畴 [稠密子范畴]">稠密</a></span><span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全子范畴</a></span> $\mathcal A\subset\mathcal E$, 定义 $\mathcal A$-<strong>预理论</strong> (pretheory) 为<span class="link local"><a href="./本质满函子.html" title="本质满函子 [本质满函子]">本质满函子</a></span>
 $$
 j\colon \mathcal A \to \mathcal K.
-$$
-这里的直观是 $\mathcal K$ 就像一个 <span class="link local"><a href="./Kleisli范畴.html" title="Kleisli 范畴 [Kleisli范畴]">Kleisli 范畴</a></span>, 其中的对象是元数, 态射是一个代数理论中的变量代换. 记预理论的范畴为 $\mathsf{Pth}(\mathcal A)$. 定义预理论 $\mathcal K$ 的<strong>模型</strong>的范畴为如下拉回,
+$$</p>
+<ul>
+<li>这里的直观是 $\mathcal K$ 就像一个 <span class="link local"><a href="./Kleisli范畴.html" title="Kleisli 范畴 [Kleisli范畴]">Kleisli 范畴</a></span>, 其中的对象是元数, 态射是一个代数理论中的变量代换 (或代数理论中的运算, 或<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>中的<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">活性映射</a></span>);</li>
+<li>另一种理解方式是 $\mathcal K$ 的对象是对应元数的<span class="link local"><a href="./自由-遗忘伴随.html" title="自由–遗忘伴随 [自由-遗忘伴随]">自由代数</a></span>.</li>
+</ul>
+<p>记预理论的范畴为 $\mathsf{Pth}(\mathcal A)$. 定义预理论 $\mathcal K$ 的<strong>模型</strong>的范畴为如下拉回,
 $$
 \begin{CD}
 \mathsf{Mod}_{\mathcal E}(\mathcal K) @&gt;&gt;&gt; \widehat {\mathcal K}  \\
@@ -920,6 +924,9 @@ $$
 \end{CD}
 $$
 其中 $\nu_{\mathcal A}\colon \mathcal E \to \widehat {\mathcal A}$ 为<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子; 由于 $\mathcal A$ 的稠密性, $\nu_{\mathcal A}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>.</p>
+<ul>
+<li>直观: $\mathcal K$ 的模型就是 $\mathcal E$ 的一个对象 $X$, 带有预层 $a\mapsto\operatorname{Hom}(a,X)$ 到 $\mathcal K$ 的一个扩张. 注意 $\mathcal A\subset\mathcal K$ 本质满, 因而这个扩张不增加新的对象, 而是指定新的态射, 也即理论中的运算的取值.</li>
+</ul>
 <p>由于 $j\colon \mathcal A\to\mathcal K$ 本质满, 可知 $j^*\colon \widehat {\mathcal K} \to \widehat {\mathcal A}$ <span class="link local"><a href="./单子性函子.html" title="单子性函子 [单子性函子]">单子性</a></span>, 进而 (由<span class="link local"><a href="./可表现范畴.html" title="可表现范畴 [可表现范畴]">可表现范畴</a></span>的性质) 其拉回 $\mathsf{Mod}(\mathcal E)(\mathcal K)\to\mathcal E$ 单子性, 即存在单子 $\mu^{\mathcal K}$ 使得 $\mathsf{Mod}_{\mathcal E}(\mathcal K) \simeq \mathcal E^{\mu^{\mathcal K}}$.</p>
 <p>这给出 $\mathcal A$-预理论到 $\mathcal E$ 上的<span class="link local"><a href="./单子.html" title="单子 [单子]">单子</a></span>的一个对应
 $$
@@ -929,7 +936,19 @@ $$</p>
 $$
 (\mu \dashv \operatorname{Th})\colon \mathsf{Pth}(\mathcal A) \rightleftarrows \mathsf{Mnd}(\mathcal E).
 $$</p>
-<p><strong>定义</strong>. 上述幂等伴随的不动点称为 $\mathcal A$-<strong>脉性单子</strong>.</p>
+<p><strong>定义</strong>. 上述幂等伴随的不动点称为 $\mathcal E$ 上的 $\mathcal A$-<strong>脉性单子</strong>.</p>
+<p>换言之, $\mathcal A$-脉性单子是 $\mathcal E$ 上的单子 $T$, 满足下图为拉回.
+$$
+\begin{CD}
+\mathsf{Alg}_{T} @&gt;&gt;&gt; \widehat {\operatorname{Th}(T)}  \\
+@VVV @VV{j^*}V \\
+\mathcal E @&gt;&gt;{\nu_{\mathcal A}}&gt; \widehat {\mathcal A}
+\end{CD}
+$$
+直观上, 这就是说要给定 $X\in\mathcal E$ 上的一个 $T$-代数结构, 只需要对每个 $a,a'\in\mathcal A$ 以及态射 $a\to Ta'$ (也即输入 $a'$ 元输出 $a$ 元的一个运算), 给定一个映射
+$$
+\operatorname{Hom}(a',X)\to\operatorname{Hom}(a,X).
+$$</p>
 <h2>例</h2>
 <h3>代数模式</h3>
 <p>设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, 即一个范畴 $\mathcal O$ 带有<span class="link local"><a href="./正交分解系.html" title="正交分解系 [正交分解系]">正交分解系</a></span> $(\mathcal O_{\mathrm{act}},\mathcal O_{\mathrm{int}})$ 以及<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全子范畴</a></span> $i\colon \mathcal O_{\mathrm{el}} \subset \mathcal O_{\mathrm{int}}$.
