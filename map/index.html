@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../main.css">
 <link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/furina.css">
-<link rel="stylesheet" href="./map.css">
+<link rel="stylesheet" href="./map.css?v=7">
 </head>
 <body class="map-document">
 <input type="radio" name="theme" id="furina" value="furina" checked hidden>
@@ -18,7 +18,13 @@
   </nav>
 </header>
 <main class="map-page">
-  <h1 class="map-title"><span class="map-taxon">线路图</span><a id="focus-title" href="../index.html"></a></h1>
+  <div class="map-heading">
+    <h1 class="map-title"><span class="map-taxon">线路图</span><a id="focus-title" href="../index.html"></a></h1>
+    <label class="map-depth-toggle">
+      <input type="checkbox" id="show-second-hop" checked>
+      <span>显示二跳</span>
+    </label>
+  </div>
   <p id="map-notice" class="map-notice" hidden></p>
   <section class="block map-block">
     <div class="map-scroll">
@@ -28,6 +34,6 @@
   <p id="map-note" class="map-note">点击中心进入页面，点击其它圆盘重新聚焦</p>
 </main>
 <noscript>线路图需要启用 JavaScript。</noscript>
-<script src="./map.js" defer></script>
+<script src="./map.js?v=7" defer></script>
 </body>
 </html>

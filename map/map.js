@@ -3,10 +3,11 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
   const LABEL_FONT_SIZE = 12;
+  const FOCUS_LABEL_FONT_SIZE = 14;
   const LABEL_MAX_CHARS = 10;
   const LABEL_GAP_ABOVE = 4;
-  const LABEL_PADDING_X = 2;
-  const LABEL_PADDING_Y = 2;
+  const LABEL_PADDING_X = 3;
+  const LABEL_PADDING_Y = 3;
   const VIEW_PADDING = 24;
 
   const RADIUS_MIN = 2.4;
@@ -32,6 +33,7 @@
   const titleElement = document.getElementById("focus-title");
   const noteElement = document.getElementById("map-note");
   const noticeElement = document.getElementById("map-notice");
+  const secondHopToggle = document.getElementById("show-second-hop");
 
   const state = {
     nodes: [],
@@ -40,6 +42,7 @@
     threshold: 0.95,
     defaultIndex: 0,
     currentIndex: -1,
+    showSecondHop: true,
     collator: new Intl.Collator("zh-Hans", { numeric: true }),
   };
 
@@ -104,13 +107,22 @@
     return "other";
   }
 
-  function measureLabel(text, node) {
+  function measureLabel(text, node, fontSize = LABEL_FONT_SIZE, fontWeight = null) {
     if (!canvasContext) {
-      return text.length * LABEL_FONT_SIZE;
+      return {
+        width: text.length * fontSize,
+        ascent: fontSize,
+        descent: 3,
+      };
     }
-    const weight = isHub(node) ? 600 : 400;
-    canvasContext.font = `${weight} ${LABEL_FONT_SIZE}px ${fontFamily}`;
-    return canvasContext.measureText(text).width;
+    const weight = fontWeight ?? (isHub(node) ? 600 : 400);
+    canvasContext.font = `${weight} ${fontSize}px ${fontFamily}`;
+    const metrics = canvasContext.measureText(text);
+    return {
+      width: metrics.width,
+      ascent: Math.ceil(metrics.actualBoundingBoxAscent || fontSize),
+      descent: Math.ceil(metrics.actualBoundingBoxDescent || 3),
+    };
   }
 
   function boxesOverlap(first, second) {
@@ -330,51 +342,54 @@
     const firstHop = Array.from(state.adjacency[focusIndex]).sort(compareNodes);
     const firstHopSet = new Set(firstHop);
 
-    const secondHopSet = new Set();
-    for (const parent of firstHop) {
-      for (const candidate of state.adjacency[parent]) {
-        if (candidate !== focusIndex && !firstHopSet.has(candidate)) {
-          secondHopSet.add(candidate);
+    let orderedSecondHop = [];
+    let parentOf = new Map();
+    if (state.showSecondHop) {
+      const secondHopSet = new Set();
+      for (const parent of firstHop) {
+        for (const candidate of state.adjacency[parent]) {
+          if (candidate !== focusIndex && !firstHopSet.has(candidate)) {
+            secondHopSet.add(candidate);
+          }
         }
       }
-    }
-    const secondHop = Array.from(secondHopSet);
+      const secondHop = Array.from(secondHopSet);
 
-    const firstHopOrder = new Map(firstHop.map((index, order) => [index, order]));
-    const parentOf = new Map();
-    for (const candidate of secondHop) {
-      let bestParent = -1;
-      let bestValue = -Infinity;
-      let bestOrder = Infinity;
-      for (const neighbour of state.adjacency[candidate]) {
-        if (!firstHopSet.has(neighbour)) {
-          continue;
+      const firstHopOrder = new Map(firstHop.map((index, order) => [index, order]));
+      for (const candidate of secondHop) {
+        let bestParent = -1;
+        let bestValue = -Infinity;
+        let bestOrder = Infinity;
+        for (const neighbour of state.adjacency[candidate]) {
+          if (!firstHopSet.has(neighbour)) {
+            continue;
+          }
+          const value =
+            typeof state.nodes[neighbour].value === "number" ? state.nodes[neighbour].value : -1;
+          const order = firstHopOrder.get(neighbour);
+          if (value > bestValue || (value === bestValue && order < bestOrder)) {
+            bestParent = neighbour;
+            bestValue = value;
+            bestOrder = order;
+          }
         }
-        const value =
-          typeof state.nodes[neighbour].value === "number" ? state.nodes[neighbour].value : -1;
-        const order = firstHopOrder.get(neighbour);
-        if (value > bestValue || (value === bestValue && order < bestOrder)) {
-          bestParent = neighbour;
-          bestValue = value;
-          bestOrder = order;
+        if (bestParent !== -1) {
+          parentOf.set(candidate, bestParent);
         }
       }
-      if (bestParent !== -1) {
-        parentOf.set(candidate, bestParent);
-      }
-    }
 
-    const children = new Map(firstHop.map((parent) => [parent, []]));
-    for (const candidate of secondHop) {
-      const parent = parentOf.get(candidate);
-      if (parent !== undefined) {
-        children.get(parent).push(candidate);
+      const children = new Map(firstHop.map((parent) => [parent, []]));
+      for (const candidate of secondHop) {
+        const parent = parentOf.get(candidate);
+        if (parent !== undefined) {
+          children.get(parent).push(candidate);
+        }
       }
+      for (const list of children.values()) {
+        list.sort(compareNodes);
+      }
+      orderedSecondHop = firstHop.flatMap((parent) => children.get(parent));
     }
-    for (const list of children.values()) {
-      list.sort(compareNodes);
-    }
-    const orderedSecondHop = firstHop.flatMap((parent) => children.get(parent));
 
     const allIndices = [focusIndex, ...firstHop, ...orderedSecondHop];
     const localOf = new Map(allIndices.map((globalIndex, localIndex) => [globalIndex, localIndex]));
@@ -395,20 +410,31 @@
       const globalIndex = allIndices[localIndex];
       const node = state.nodes[globalIndex];
       const fullText = node.title;
-      const text = displayTitle(fullText);
+      const isFocus = localIndex === 0;
+      const fontSize = isFocus ? FOCUS_LABEL_FONT_SIZE : LABEL_FONT_SIZE;
+      const fontWeight = isFocus ? 600 : isHub(node) ? 600 : 400;
+      const text = isFocus ? fullText : displayTitle(fullText);
+      const metrics = measureLabel(text, node, fontSize, fontWeight);
+      const fullMetrics = measureLabel(fullText, node, fontSize, fontWeight);
       labelInfos.set(globalIndex, {
         text,
         fullText,
-        width: measureLabel(text, node),
-        fullWidth: measureLabel(fullText, node),
-        opacity: labelOpacity(node),
+        fontSize,
+        isFocus,
+        width: metrics.width,
+        ascent: metrics.ascent,
+        descent: metrics.descent,
+        fullWidth: fullMetrics.width,
+        fullAscent: fullMetrics.ascent,
+        fullDescent: fullMetrics.descent,
+        opacity: isFocus ? 1 : labelOpacity(node),
         hub: isHub(node),
-        priority: typeof node.value === "number" ? node.value : -1,
+        priority: isFocus ? Infinity : typeof node.value === "number" ? node.value : -1,
         localIndex,
       });
     }
 
-    const candidates = [];
+    const candidates = [focusIndex];
     for (let localIndex = 1; localIndex < allIndices.length; localIndex += 1) {
       const globalIndex = allIndices[localIndex];
       const node = state.nodes[globalIndex];
@@ -435,8 +461,8 @@
       const box = {
         left: positions.x[localIndex] - info.width / 2 - LABEL_PADDING_X,
         right: positions.x[localIndex] + info.width / 2 + LABEL_PADDING_X,
-        top: baselineY - LABEL_FONT_SIZE - LABEL_PADDING_Y,
-        bottom: baselineY + LABEL_PADDING_Y,
+        top: baselineY - info.ascent - LABEL_PADDING_Y,
+        bottom: baselineY + info.descent + LABEL_PADDING_Y,
       };
       if (placedBoxes.some((placed) => boxesOverlap(placed, box))) {
         continue;
@@ -460,8 +486,8 @@
         Math.abs(y) + radius,
         Math.abs(x - fullWidth / 2 - LABEL_PADDING_X),
         Math.abs(x + fullWidth / 2 + LABEL_PADDING_X),
-        Math.abs(baselineY - LABEL_FONT_SIZE - LABEL_PADDING_Y),
-        Math.abs(baselineY + LABEL_PADDING_Y),
+        Math.abs(baselineY - info.fullAscent - LABEL_PADDING_Y),
+        Math.abs(baselineY + info.fullDescent + LABEL_PADDING_Y),
       );
     }
     const viewRadius = extent + VIEW_PADDING;
@@ -559,6 +585,9 @@
     };
 
     const showHoverLabel = (globalIndex) => {
+      if (globalIndex === focusIndex) {
+        return;
+      }
       if (hoveredGlobalIndex === globalIndex) {
         return;
       }
@@ -640,8 +669,15 @@
     for (const globalIndex of staticLabels) {
       const info = labelInfos.get(globalIndex);
       const localIndex = info.localIndex;
+      const classes = ["map-label"];
+      if (info.hub) {
+        classes.push("is-hub");
+      }
+      if (info.isFocus) {
+        classes.push("is-focus");
+      }
       const text = svgElement("text", {
-        class: `map-label${info.hub ? " is-hub" : ""}`,
+        class: classes.join(" "),
         x: positions.x[localIndex].toFixed(2),
         y: placedLabels.get(globalIndex).baselineY.toFixed(2),
         "text-anchor": "middle",
@@ -699,6 +735,15 @@
         }
         state.adjacency[source].add(target);
         state.adjacency[target].add(source);
+      }
+      state.showSecondHop = secondHopToggle ? secondHopToggle.checked : true;
+      if (secondHopToggle) {
+        secondHopToggle.addEventListener("change", () => {
+          state.showSecondHop = secondHopToggle.checked;
+          if (state.currentIndex >= 0) {
+            render(state.currentIndex);
+          }
+        });
       }
 
       const initial = readNodeFromUrl();
