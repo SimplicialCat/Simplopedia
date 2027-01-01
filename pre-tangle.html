@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -522,229 +32,229 @@
 <p>This page contains no AI-generated content.</p>
 <h2>Introduction</h2>
 <p>Important tangle invariants can be defined by constructing functors from a category of tangles. By the universal property of the category of tangles, such a functor can be uniquely determined by an object in a suitably monoidal category.</p>
-<p>The following picture of a tangle shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a braided monoidal category.</p>
+<p>The following picture of a tangle shows a <span class="math math-inline">$1$</span>-morphism of <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2}$</span>, which is a braided monoidal category.</p>
 <img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="400" style="display:block; margin:auto;">
-<p>For any braided monoidal category $\mathcal C$ and any object $X\in\mathcal C$, we can assign to the shown tangle a $1$-morphism $X\otimes X\otimes X\otimes X^\vee \to X\otimes X\otimes X\otimes X^\vee$ in $\mathcal C$. This demonstrates a general phenomenon which we will describe in this talk.</p>
+<p>For any braided monoidal category <span class="math math-inline">$\mathcal C$</span> and any object <span class="math math-inline">$X\in\mathcal C$</span>, we can assign to the shown tangle a <span class="math math-inline">$1$</span>-morphism <span class="math math-inline">$X\otimes X\otimes X\otimes X^\vee \to X\otimes X\otimes X\otimes X^\vee$</span> in <span class="math math-inline">$\mathcal C$</span>. This demonstrates a general phenomenon which we will describe in this talk.</p>
 <h2>Conventions</h2>
 <h3>Spaces</h3>
-<p>Let $\mathcal S$ denote the category of spaces.</p>
-<p>The correct way to think of $\mathcal S$ is that:</p>
+<p>Let <span class="math math-inline">$\mathcal S$</span> denote the category of spaces.</p>
+<p>The correct way to think of <span class="math math-inline">$\mathcal S$</span> is that:</p>
 <ul>
-<li>an object of $\mathcal S$ is <strong>a collection of things</strong>, but <strong>may not be a set</strong>, for the following important reason;</li>
+<li>an object of <span class="math math-inline">$\mathcal S$</span> is <strong>a collection of things</strong>, but <strong>may not be a set</strong>, for the following important reason;</li>
 <li>whenever we talk about two things, we should not ask <strong>if</strong> they are equal; we should ask <strong>how</strong> they are equal.</li>
 </ul>
 <p>For example, consider the space of configurations of two points on the plane.</p>
 <img src="/assets/conf-path-example.svg" alt="" width="360" style="display:block; margin:auto;">
 <p>We see that the left and right configurations are equal, but it is not enough to say so; we have to remember <strong>how</strong> they are equal. In fact, they can be equal <strong>in two different ways</strong>. Thus the space is not a set.</p>
-<p>If you are not familiar with these ideas, just think of an object of $\mathcal S$ as a topological space up to homotopy. (But that is not the most correct way to think of it.)</p>
-<p>Another class of examples of spaces is called <strong>classifying spaces</strong>. Whenever something has an automorphism group $G$, it defines a structure classified by the space $\mathbf{B}G$. For instance, the space $\mathbf{B}\mathrm{O}(n)\simeq \mathbf{B}\mathrm{GL}(n)$ is the classifying space of $n$-dimensional real vector spaces. A rank-$n$ real vector bundle on any space $M$ is classified by a map $M\to\mathbf{B}\mathrm{O}(n)$.</p>
-<h3>$k$-categories</h3>
-<p>This talk uses the concept of <strong>$k$-categories</strong>. It is a structure containg objects, $1$-morphisms, and all the way up to $k$-morphisms.</p>
+<p>If you are not familiar with these ideas, just think of an object of <span class="math math-inline">$\mathcal S$</span> as a topological space up to homotopy. (But that is not the most correct way to think of it.)</p>
+<p>Another class of examples of spaces is called <strong>classifying spaces</strong>. Whenever something has an automorphism group <span class="math math-inline">$G$</span>, it defines a structure classified by the space <span class="math math-inline">$\mathbf{B}G$</span>. For instance, the space <span class="math math-inline">$\mathbf{B}\mathrm{O}(n)\simeq \mathbf{B}\mathrm{GL}(n)$</span> is the classifying space of <span class="math math-inline">$n$</span>-dimensional real vector spaces. A rank-<span class="math math-inline">$n$</span> real vector bundle on any space <span class="math math-inline">$M$</span> is classified by a map <span class="math math-inline">$M\to\mathbf{B}\mathrm{O}(n)$</span>.</p>
+<h3><span class="math math-inline">$k$</span>-categories</h3>
+<p>This talk uses the concept of <strong><span class="math math-inline">$k$</span>-categories</strong>. It is a structure containg objects, <span class="math math-inline">$1$</span>-morphisms, and all the way up to <span class="math math-inline">$k$</span>-morphisms.</p>
 <ul>
-<li>A $0$-category is a space, i.e. an object of $\mathcal S$.</li>
-<li>A $1$-category is what we usually call a category.</li>
-<li>A $k$-category can have noninvertible $i$-morphisms for $i\leq k$.</li>
+<li>A <span class="math math-inline">$0$</span>-category is a space, i.e. an object of <span class="math math-inline">$\mathcal S$</span>.</li>
+<li>A <span class="math math-inline">$1$</span>-category is what we usually call a category.</li>
+<li>A <span class="math math-inline">$k$</span>-category can have noninvertible <span class="math math-inline">$i$</span>-morphisms for <span class="math math-inline">$i\leq k$</span>.</li>
 </ul>
-<h3>How to think of a $k$-category</h3>
+<h3>How to think of a <span class="math math-inline">$k$</span>-category</h3>
 <p>The audience can safely skip this part without losing the main idea of the talk.</p>
-<p>To me, the best way to think of an $k$-category $\mathcal C$ is as a rule that assigns every “test shape” the space of diagrams in $\mathcal C$ of that shape. This is also how the tangle categories are technically defined.</p>
-<p>Let $\Delta = \{[0],[1],[2],\cdots\}$ denote the simplex category and let $\Delta^k$ denote its $k$-th power. An object $([n_1],\cdots,[n_k])$ of $\Delta^k$ is a test shape, a grid with $n_i$ intervals in the $i$-th dimension. We can use it to test a $k$-category.</p>
-<p>The following is a picture of the object $([3],[2],[1])\in\Delta^3$.</p>
+<p>To me, the best way to think of an <span class="math math-inline">$k$</span>-category <span class="math math-inline">$\mathcal C$</span> is as a rule that assigns every “test shape” the space of diagrams in <span class="math math-inline">$\mathcal C$</span> of that shape. This is also how the tangle categories are technically defined.</p>
+<p>Let <span class="math math-inline">$\Delta = \{[0],[1],[2],\cdots\}$</span> denote the simplex category and let <span class="math math-inline">$\Delta^k$</span> denote its <span class="math math-inline">$k$</span>-th power. An object <span class="math math-inline">$([n_1],\cdots,[n_k])$</span> of <span class="math math-inline">$\Delta^k$</span> is a test shape, a grid with <span class="math math-inline">$n_i$</span> intervals in the <span class="math math-inline">$i$</span>-th dimension. We can use it to test a <span class="math math-inline">$k$</span>-category.</p>
+<p>The following is a picture of the object <span class="math math-inline">$([3],[2],[1])\in\Delta^3$</span>.</p>
 <img src="/assets/grid-1-2-3.svg" alt="" width="250" style="display:block; margin:auto;">
-<p>A $k$-category is a presheaf on the category $\Delta^k$, i.e. a functor $(\Delta^k)^{\mathrm{op}}\to\mathcal{S}$, satisfying certain conditions, the most important one being the Segal condition
-$$
+<p>A <span class="math math-inline">$k$</span>-category is a presheaf on the category <span class="math math-inline">$\Delta^k$</span>, i.e. a functor <span class="math math-inline">$(\Delta^k)^{\mathrm{op}}\to\mathcal{S}$</span>, satisfying certain conditions, the most important one being the Segal condition
+<span class="math math-display">$$
 \mathcal C (X) = \operatorname{lim}_{E\hookrightarrow X\text{ elementary}} \mathcal C(E).
-$$
-Here “elementary” means that $E\hookrightarrow X$ is just a single cell of some dimension in $X$.</p>
-<p>Note that for $i &lt; k$ we have an inclusion $\Delta^i\subset\Delta^k$, regarding a dimension-$i$ grid $([n_1],\cdots, [n_i])$ as a dimension-$k$ grid $([n_1],\cdots,[n_i],[0],\cdots,[0])$.</p>
-<p>For a $k$-category $\mathcal C$, seen as a presheaf, we have the following intuitions.</p>
+$$</span>
+Here “elementary” means that <span class="math math-inline">$E\hookrightarrow X$</span> is just a single cell of some dimension in <span class="math math-inline">$X$</span>.</p>
+<p>Note that for <span class="math math-inline">$i &lt; k$</span> we have an inclusion <span class="math math-inline">$\Delta^i\subset\Delta^k$</span>, regarding a dimension-<span class="math math-inline">$i$</span> grid <span class="math math-inline">$([n_1],\cdots, [n_i])$</span> as a dimension-<span class="math math-inline">$k$</span> grid <span class="math math-inline">$([n_1],\cdots,[n_i],[0],\cdots,[0])$</span>.</p>
+<p>For a <span class="math math-inline">$k$</span>-category <span class="math math-inline">$\mathcal C$</span>, seen as a presheaf, we have the following intuitions.</p>
 <ul>
-<li>$\mathcal C ([0])$ is the space of objects in $\mathcal C$.</li>
-<li>$\mathcal C ([1])$ is the space of morphisms in $\mathcal C$.</li>
-<li>$\mathcal C ([1],[1])$ is the space of $2$-morphisms in $\mathcal C$.</li>
-<li>$\mathcal C ([2])$ is the space of composable pairs of morphisms $*\overset{f}{\to} * \overset{g}{\to} *$ in $\mathcal C$.</li>
-<li>Composition is given by the map $\mathcal C ([2]) \to \mathcal C ([1])$ coming from the map $[1]\to [2]$ sending endpoints to endpoints.</li>
-<li>Composition maps of higher morphisms are similarly given by maps of the form $\mathcal C(X)\to \mathcal C(Y)$ where $X$ is a subdivision of $Y$.</li>
+<li><span class="math math-inline">$\mathcal C ([0])$</span> is the space of objects in <span class="math math-inline">$\mathcal C$</span>.</li>
+<li><span class="math math-inline">$\mathcal C ([1])$</span> is the space of morphisms in <span class="math math-inline">$\mathcal C$</span>.</li>
+<li><span class="math math-inline">$\mathcal C ([1],[1])$</span> is the space of <span class="math math-inline">$2$</span>-morphisms in <span class="math math-inline">$\mathcal C$</span>.</li>
+<li><span class="math math-inline">$\mathcal C ([2])$</span> is the space of composable pairs of morphisms <span class="math math-inline">$*\overset{f}{\to} * \overset{g}{\to} *$</span> in <span class="math math-inline">$\mathcal C$</span>.</li>
+<li>Composition is given by the map <span class="math math-inline">$\mathcal C ([2]) \to \mathcal C ([1])$</span> coming from the map <span class="math math-inline">$[1]\to [2]$</span> sending endpoints to endpoints.</li>
+<li>Composition maps of higher morphisms are similarly given by maps of the form <span class="math math-inline">$\mathcal C(X)\to \mathcal C(Y)$</span> where <span class="math math-inline">$X$</span> is a subdivision of <span class="math math-inline">$Y$</span>.</li>
 </ul>
-<p>In this talk, we will informally describe an $n$-category by merely describing its $i$-morphisms, i.e. its values on $[1]^i$. But from the description, its value on any object $X\in\Delta^k$ will be evident, and so will be the composition maps.</p>
-<p>This ends our discussion of $k$-categories.</p>
+<p>In this talk, we will informally describe an <span class="math math-inline">$n$</span>-category by merely describing its <span class="math math-inline">$i$</span>-morphisms, i.e. its values on <span class="math math-inline">$[1]^i$</span>. But from the description, its value on any object <span class="math math-inline">$X\in\Delta^k$</span> will be evident, and so will be the composition maps.</p>
+<p>This ends our discussion of <span class="math math-inline">$k$</span>-categories.</p>
 <h2>Framed submanifolds</h2>
 <p>To fully understand the statement of Tangle Hypothesis, we have to introduce the correct notion of <span class="link local"><a href="./标架流形.html" title="标架流形 [标架流形]">framed manifolds and submanifolds</a></span>. This part cannot be safely skipped because it concerns the specific objects and morphisms in the tangle categories.</p>
 <h3>How to keep track of the indices</h3>
-<p>Before we introduce the definitions of framings and the tangle category, it might be helpful to keep in mind the following ideas to keep track of the indices $n,k,i$ etc.</p>
+<p>Before we introduce the definitions of framings and the tangle category, it might be helpful to keep in mind the following ideas to keep track of the indices <span class="math math-inline">$n,k,i$</span> etc.</p>
 <ul>
-<li>The number $n$ is the <strong>space</strong> dimension. All braiding happens in space dimension $n=2$. It is also the <strong>codimension of tangles</strong>.</li>
-<li>The number $k$ is the <strong>time</strong> dimension or the <strong>cobordism</strong> dimension. It is also the <strong>maximal degree of noninvertible morphisms</strong> in the tangle category. For this course we take $k=1$. For usual TQFTs seen in mathematical physics, we have $k=1$.</li>
-<li>The number $i$ is the categorical degree of some morphism, the <strong>dimension of a tangle</strong>. An $i$-morphism in the tangle category appears to be an $i$-dimensional submanifold.</li>
+<li>The number <span class="math math-inline">$n$</span> is the <strong>space</strong> dimension. All braiding happens in space dimension <span class="math math-inline">$n=2$</span>. It is also the <strong>codimension of tangles</strong>.</li>
+<li>The number <span class="math math-inline">$k$</span> is the <strong>time</strong> dimension or the <strong>cobordism</strong> dimension. It is also the <strong>maximal degree of noninvertible morphisms</strong> in the tangle category. For this course we take <span class="math math-inline">$k=1$</span>. For usual TQFTs seen in mathematical physics, we have <span class="math math-inline">$k=1$</span>.</li>
+<li>The number <span class="math math-inline">$i$</span> is the categorical degree of some morphism, the <strong>dimension of a tangle</strong>. An <span class="math math-inline">$i$</span>-morphism in the tangle category appears to be an <span class="math math-inline">$i$</span>-dimensional submanifold.</li>
 </ul>
 <img src="/assets/tangle-Tang-1-E2-2.svg" alt="" width="250" style="display:block; margin:auto;">
 <p>In this example we have</p>
 <ul>
-<li>$n = 2$ (the two objects on both ends are points on a plane),</li>
-<li>$k = 1$ (time goes from left to right),</li>
-<li>$i = 1$ (the picture is showing a $1$-dimensional tangle).</li>
+<li><span class="math math-inline">$n = 2$</span> (the two objects on both ends are points on a plane),</li>
+<li><span class="math math-inline">$k = 1$</span> (time goes from left to right),</li>
+<li><span class="math math-inline">$i = 1$</span> (the picture is showing a <span class="math math-inline">$1$</span>-dimensional tangle).</li>
 </ul>
 <p>We will stick to the conventions throughout this talk.</p>
 <h3>Framings on manifolds</h3>
-<p><strong>Definition</strong>. Let $n,k$ be natural numbers and let $0\leq i\leq k$. An $(n+k)$-framing on an $(n+i)$-dimensional manifold $X$ is a trivialization of $T_X\oplus\mathbb{R}^{k-i}$.</p>
-<p>For example, the $2$-dimensional sphere $S^2$ admits a $3$-framing but no $2$-framings.</p>
+<p><strong>Definition</strong>. Let <span class="math math-inline">$n,k$</span> be natural numbers and let <span class="math math-inline">$0\leq i\leq k$</span>. An <span class="math math-inline">$(n+k)$</span>-framing on an <span class="math math-inline">$(n+i)$</span>-dimensional manifold <span class="math math-inline">$X$</span> is a trivialization of <span class="math math-inline">$T_X\oplus\mathbb{R}^{k-i}$</span>.</p>
+<p>For example, the <span class="math math-inline">$2$</span>-dimensional sphere <span class="math math-inline">$S^2$</span> admits a <span class="math math-inline">$3$</span>-framing but no <span class="math math-inline">$2$</span>-framings.</p>
 <h3>Framings on submanifolds</h3>
-<p><strong>Definition</strong>. Let $X$ be an $(n+k)$-framed $(n+i)$-manifold and $M\subset X$ be an $i$-dimensional submanifold. A <strong>$k$-framing</strong> of $M$ is a null homotopy of the Gauss map
-$$
+<p><strong>Definition</strong>. Let <span class="math math-inline">$X$</span> be an <span class="math math-inline">$(n+k)$</span>-framed <span class="math math-inline">$(n+i)$</span>-manifold and <span class="math math-inline">$M\subset X$</span> be an <span class="math math-inline">$i$</span>-dimensional submanifold. A <strong><span class="math math-inline">$k$</span>-framing</strong> of <span class="math math-inline">$M$</span> is a null homotopy of the Gauss map
+<span class="math math-display">$$
 M\to\mathrm{Gr}_n (\mathbb{R}^{n+k}) = *\times_{\mathbf{B}\mathrm{O}(n+k)}(\mathbf{B}\mathrm{O}(n)\times\mathbf{B}\mathrm{O}(k)).
-$$
-given by the normal bundle of $M\subset X$. Equivalently, it is a trivialization of the map $\nu_M\hookrightarrow (T_X\oplus\mathbb{R}^{k-i})|_M$ compatible with the given trivialization of $T_X\oplus\mathbb{R}^{k-i}$. The latter formulation helps to define compatibility of framings across boundaries.</p>
-<p>A framing of a submanifold is not just a trivialization of its normal bundle. For example, consider $\mathbb{R}^{1+1}$ with the usual $(1+1)$-framing and the submanifold $S^1\subset\mathbb{R}^{1+1}$. The normal bundle is trivial but the Gauss map $S^1\to\mathrm{Gr}_1 (\mathbb{R}^{1+1}) = \mathbb{R}P^1$ is not null-homotopic.</p>
-<p>Let us consider $k$-framings of a point in an $(n+k)$-framed $n$-manifold ($n,k\geq 1$). By definition, it is a null homotopy of $*\to\mathrm{Gr}_n (\mathbb{R}^{n+k})$, which is a loop. Up to equivalence there are $\pi_1\mathrm{Gr}_n (\mathbb{R}^{n+k})$ different framings.
+$$</span>
+given by the normal bundle of <span class="math math-inline">$M\subset X$</span>. Equivalently, it is a trivialization of the map <span class="math math-inline">$\nu_M\hookrightarrow (T_X\oplus\mathbb{R}^{k-i})|_M$</span> compatible with the given trivialization of <span class="math math-inline">$T_X\oplus\mathbb{R}^{k-i}$</span>. The latter formulation helps to define compatibility of framings across boundaries.</p>
+<p>A framing of a submanifold is not just a trivialization of its normal bundle. For example, consider <span class="math math-inline">$\mathbb{R}^{1+1}$</span> with the usual <span class="math math-inline">$(1+1)$</span>-framing and the submanifold <span class="math math-inline">$S^1\subset\mathbb{R}^{1+1}$</span>. The normal bundle is trivial but the Gauss map <span class="math math-inline">$S^1\to\mathrm{Gr}_1 (\mathbb{R}^{1+1}) = \mathbb{R}P^1$</span> is not null-homotopic.</p>
+<p>Let us consider <span class="math math-inline">$k$</span>-framings of a point in an <span class="math math-inline">$(n+k)$</span>-framed <span class="math math-inline">$n$</span>-manifold (<span class="math math-inline">$n,k\geq 1$</span>). By definition, it is a null homotopy of <span class="math math-inline">$*\to\mathrm{Gr}_n (\mathbb{R}^{n+k})$</span>, which is a loop. Up to equivalence there are <span class="math math-inline">$\pi_1\mathrm{Gr}_n (\mathbb{R}^{n+k})$</span> different framings.
 We have
-$$
+<span class="math math-display">$$
 \pi_1 \mathrm{Gr}_n (\mathbb{R}^{n+k}) \simeq 
 \begin{cases}
 \mathbb{Z} / 2 &amp; n+k\geq 3\\
 \mathbb{Z} &amp; n+k=2
 \end{cases}
 .
-$$
-This means that in almost all cases, a framing of a point can be identified as a $+ / -$ sign, while for $n=k = 1$ a framing is labeled by an integer.</p>
-<p>If the codimension $n$ tends to infinity, then the concept of a $k$-framed submanifold “converges” to that of a $k$-framed manifold. This is manifest in e.g. the fact that
-$$
+$$</span>
+This means that in almost all cases, a framing of a point can be identified as a <span class="math math-inline">$+ / -$</span> sign, while for <span class="math math-inline">$n=k = 1$</span> a framing is labeled by an integer.</p>
+<p>If the codimension <span class="math math-inline">$n$</span> tends to infinity, then the concept of a <span class="math math-inline">$k$</span>-framed submanifold “converges” to that of a <span class="math math-inline">$k$</span>-framed manifold. This is manifest in e.g. the fact that
+<span class="math math-display">$$
 \operatorname{colim}_{n\to\infty}\mathrm{Gr}_n(\mathbb{R}^{n+k}) = \mathbf{B}\mathrm{O}(k).
-$$</p>
+$$</span></p>
 <h2>The category of tangles</h2>
-<p>Let $n,k$ be natural numbers.
-Given an $(n+k)$-framed $n$-manifold $V$, we may define a $k$-category $\mathsf{Tang}_k^V$. It can be roughly described as follows.</p>
+<p>Let <span class="math math-inline">$n,k$</span> be natural numbers.
+Given an <span class="math math-inline">$(n+k)$</span>-framed <span class="math math-inline">$n$</span>-manifold <span class="math math-inline">$V$</span>, we may define a <span class="math math-inline">$k$</span>-category <span class="math math-inline">$\mathsf{Tang}_k^V$</span>. It can be roughly described as follows.</p>
 <ul>
-<li>An object $X$ of $\mathsf{Tang}_k^V$ is a $k$-framed compact $0$-dimensional submanifold of $V$.</li>
-<li>A $1$-morphism $X\to Y$ is a $k$-framed $1$-dimensional submanifold of $V\times [0,1]$ that intersects $V\times \{0\}$ at $X$, and $V\times \{1\}$ at $Y$, and that <strong>induces the framings</strong> on $X$ and $Y$.</li>
-<li>For $i \leq k$, an $i$-morphism between $(i-1)$-morphisms is an $i$-dimensional $k$-framed submanifold of $V\times [0,1]^i$ that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
+<li>An object <span class="math math-inline">$X$</span> of <span class="math math-inline">$\mathsf{Tang}_k^V$</span> is a <span class="math math-inline">$k$</span>-framed compact <span class="math math-inline">$0$</span>-dimensional submanifold of <span class="math math-inline">$V$</span>.</li>
+<li>A <span class="math math-inline">$1$</span>-morphism <span class="math math-inline">$X\to Y$</span> is a <span class="math math-inline">$k$</span>-framed <span class="math math-inline">$1$</span>-dimensional submanifold of <span class="math math-inline">$V\times [0,1]$</span> that intersects <span class="math math-inline">$V\times \{0\}$</span> at <span class="math math-inline">$X$</span>, and <span class="math math-inline">$V\times \{1\}$</span> at <span class="math math-inline">$Y$</span>, and that <strong>induces the framings</strong> on <span class="math math-inline">$X$</span> and <span class="math math-inline">$Y$</span>.</li>
+<li>For <span class="math math-inline">$i \leq k$</span>, an <span class="math math-inline">$i$</span>-morphism between <span class="math math-inline">$(i-1)$</span>-morphisms is an <span class="math math-inline">$i$</span>-dimensional <span class="math math-inline">$k$</span>-framed submanifold of <span class="math math-inline">$V\times [0,1]^i$</span> that intersects the boundary at prescribed places (and satisfies some transversality conditions).</li>
 </ul>
-<p>By our definitions of a $k$-category, it is not enough to just describe the $i$-morphisms. We should describe for any grid $([n_1],\cdots,[n_k])\in\Delta^k$ the space of diagrams of that shape. But intuitively, this should be clear. Such a diagram should be a codimension-$n$ $k$-framed submanifold of
-$$
+<p>By our definitions of a <span class="math math-inline">$k$</span>-category, it is not enough to just describe the <span class="math math-inline">$i$</span>-morphisms. We should describe for any grid <span class="math math-inline">$([n_1],\cdots,[n_k])\in\Delta^k$</span> the space of diagrams of that shape. But intuitively, this should be clear. Such a diagram should be a codimension-<span class="math math-inline">$n$</span> <span class="math math-inline">$k$</span>-framed submanifold of
+<span class="math math-display">$$
 V\times [0,n_1]\times\cdots\times [0,n_k]
-$$
+$$</span>
 satisfying some differential topological conditions.</p>
-<p>The following picture shows an element of $\mathsf{Tang}_2^{\mathbb{R}^1}([2],[1])$. It contains two $2$-morphisms which can be composed into one $2$-morphism. You can imagine what condition we should put on this submanifold to make it what we want.</p>
+<p>The following picture shows an element of <span class="math math-inline">$\mathsf{Tang}_2^{\mathbb{R}^1}([2],[1])$</span>. It contains two <span class="math math-inline">$2$</span>-morphisms which can be composed into one <span class="math math-inline">$2$</span>-morphism. You can imagine what condition we should put on this submanifold to make it what we want.</p>
 <img src="/assets/Tang_2_R1_2_1.svg" alt="" width="450" style="display:block; margin:auto;">
 <h3>Examples</h3>
-<p>The following picture shows a $1$-morphism of $\mathsf{Tang}_1^{\mathbb{R}^2}$, which is a $1$-framed $1$-dimensional submanifold of $\mathbb{R}^2\times [0,1]$. Its intersections with $\mathbb{R}^2\times\{0\}$ and $\mathbb{R}^2\times\{1\}$ are two objects, which are $1$-framed $0$-dimensional submanifolds of $\mathbb{R}^2$.</p>
+<p>The following picture shows a <span class="math math-inline">$1$</span>-morphism of <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2}$</span>, which is a <span class="math math-inline">$1$</span>-framed <span class="math math-inline">$1$</span>-dimensional submanifold of <span class="math math-inline">$\mathbb{R}^2\times [0,1]$</span>. Its intersections with <span class="math math-inline">$\mathbb{R}^2\times\{0\}$</span> and <span class="math math-inline">$\mathbb{R}^2\times\{1\}$</span> are two objects, which are <span class="math math-inline">$1$</span>-framed <span class="math math-inline">$0$</span>-dimensional submanifolds of <span class="math math-inline">$\mathbb{R}^2$</span>.</p>
 <img src="/assets/tangle-Tang-1-E2.svg" alt="" width="270" style="display:block; margin:auto;">
-<p>In the case of $\mathsf{Tang}_1^{\mathbb{R}^2}$, the framing on an object can be regarded as the choice of a $+ / -$ sign for each point, because of the computation $\pi_1\mathrm{Gr}_2(\mathbb{R}^3)\simeq\mathbb{Z}/2$ explained earlier.</p>
-<p>Note an interesting special case $k=0$. The space $\mathsf{Tang}_0^{V}$ is just the space of all finite subsets of $V$. In other words, it is the union of all configuration spaces $\operatorname{Conf}_m (V)$ of unordered $m$-tuple of points in $V$.</p>
-<p>The case $V = \mathbb{R}^n$ of the tangle caregory is particularly important because of the following fact.</p>
-<p><strong>Fact</strong>. $\mathsf{Tang}_k^{\mathbb{R}^n}$ is a rigid $\mathbb E_n$-monoidal $k$-category.</p>
+<p>In the case of <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2}$</span>, the framing on an object can be regarded as the choice of a <span class="math math-inline">$+ / -$</span> sign for each point, because of the computation <span class="math math-inline">$\pi_1\mathrm{Gr}_2(\mathbb{R}^3)\simeq\mathbb{Z}/2$</span> explained earlier.</p>
+<p>Note an interesting special case <span class="math math-inline">$k=0$</span>. The space <span class="math math-inline">$\mathsf{Tang}_0^{V}$</span> is just the space of all finite subsets of <span class="math math-inline">$V$</span>. In other words, it is the union of all configuration spaces <span class="math math-inline">$\operatorname{Conf}_m (V)$</span> of unordered <span class="math math-inline">$m$</span>-tuple of points in <span class="math math-inline">$V$</span>.</p>
+<p>The case <span class="math math-inline">$V = \mathbb{R}^n$</span> of the tangle caregory is particularly important because of the following fact.</p>
+<p><strong>Fact</strong>. <span class="math math-inline">$\mathsf{Tang}_k^{\mathbb{R}^n}$</span> is a rigid <span class="math math-inline">$\mathbb E_n$</span>-monoidal <span class="math math-inline">$k$</span>-category.</p>
 <p>We will spend the next two sections explaining the statement.</p>
-<h2>$\mathbb E_n$-structure</h2>
-<p>We now explain the concept of an $\mathbb E_n$-structure. It is an algebraic structure where elements can be “tensored together along $\mathbb{R}^n$”.</p>
+<h2><span class="math math-inline">$\mathbb E_n$</span>-structure</h2>
+<p>We now explain the concept of an <span class="math math-inline">$\mathbb E_n$</span>-structure. It is an algebraic structure where elements can be “tensored together along <span class="math math-inline">$\mathbb{R}^n$</span>”.</p>
 <ul>
-<li>An $\mathbb E_1$-monoidal category is just a <strong>monoidal category</strong>: objects can be tensored together along a line (so they must be linearly ordered).</li>
-<li>An $\mathbb E_2$-monoidal category is a <strong>braided monoidal category</strong>: objects can be tensored along a plane (so one object can travel around another in loops, resulting in nontrivial automorphisms).</li>
-<li>An $\mathbb E_n$-monoidal category ($2 &lt; n &lt; \infty$) has more structure than a braiding, but is still not symmetric in general because of higher homotopies.</li>
-<li>An $\mathbb E_\infty$-monoidal category is a <strong>symmetric monoidal category</strong>: objects can be tensored along any direction in any order.</li>
+<li>An <span class="math math-inline">$\mathbb E_1$</span>-monoidal category is just a <strong>monoidal category</strong>: objects can be tensored together along a line (so they must be linearly ordered).</li>
+<li>An <span class="math math-inline">$\mathbb E_2$</span>-monoidal category is a <strong>braided monoidal category</strong>: objects can be tensored along a plane (so one object can travel around another in loops, resulting in nontrivial automorphisms).</li>
+<li>An <span class="math math-inline">$\mathbb E_n$</span>-monoidal category (<span class="math math-inline">$2 &lt; n &lt; \infty$</span>) has more structure than a braiding, but is still not symmetric in general because of higher homotopies.</li>
+<li>An <span class="math math-inline">$\mathbb E_\infty$</span>-monoidal category is a <strong>symmetric monoidal category</strong>: objects can be tensored along any direction in any order.</li>
 </ul>
-<p>The configuration space of points in $\mathbb{R}^n$
-$$
+<p>The configuration space of points in <span class="math math-inline">$\mathbb{R}^n$</span>
+<span class="math math-display">$$
 \bigsqcup_{i\geq 0}\operatorname{Conf}_i(\mathbb{R}^n)
-$$
-gives an important example of an $\mathbb E_n$-monoid (in fact, the free $\mathbb E_n$-monoid generated by one element).</p>
-<p>The following picture shows one particular multiplication of two elements in the free $\mathbb E_2$-monoid.</p>
+$$</span>
+gives an important example of an <span class="math math-inline">$\mathbb E_n$</span>-monoid (in fact, the free <span class="math math-inline">$\mathbb E_n$</span>-monoid generated by one element).</p>
+<p>The following picture shows one particular multiplication of two elements in the free <span class="math math-inline">$\mathbb E_2$</span>-monoid.</p>
 <img src="/assets/E2-monoid.svg" alt="" width="450" style="display:block; margin:auto;">
-<p>In an $\mathbb E_2$-monoid, two elements can be multiplied together in not only one way, but $S^1$ many ways.</p>
+<p>In an <span class="math math-inline">$\mathbb E_2$</span>-monoid, two elements can be multiplied together in not only one way, but <span class="math math-inline">$S^1$</span> many ways.</p>
 <h2>Duals and adjoints</h2>
 <h3>Duals</h3>
-<p>The category $\mathsf{Tang}_k^{\mathbb{R}^n}$ has duals for all objects and adjoints for all $i$-morphisms $(i &lt; k)$. (A $k$-morphism in a $k$-category cannot have adjoints unless it is invertible.)</p>
-<p>In the case $n+k\geq 3$ where a $k$-framing on an object can be identified with a $+ / -$ sign for each point, the dual of an object just inverts its $+ / -$ signs.</p>
-<p>The case $n=k=1$ deserves some special explanation. By definition, an object of $\mathsf{Tang}_1^{\mathbb{R}^1}$ is a finite set of points on $\mathbb{R}^1$, each labeled with an integer. The point with label $0$ has a left dual $(-1)$ and a right dual $(+1)$, and the left and right duals are not the same. The following picture shows the zig-zag identity (triangle identity) for the right dual of the object labelled $0$.</p>
+<p>The category <span class="math math-inline">$\mathsf{Tang}_k^{\mathbb{R}^n}$</span> has duals for all objects and adjoints for all <span class="math math-inline">$i$</span>-morphisms <span class="math math-inline">$(i &lt; k)$</span>. (A <span class="math math-inline">$k$</span>-morphism in a <span class="math math-inline">$k$</span>-category cannot have adjoints unless it is invertible.)</p>
+<p>In the case <span class="math math-inline">$n+k\geq 3$</span> where a <span class="math math-inline">$k$</span>-framing on an object can be identified with a <span class="math math-inline">$+ / -$</span> sign for each point, the dual of an object just inverts its <span class="math math-inline">$+ / -$</span> signs.</p>
+<p>The case <span class="math math-inline">$n=k=1$</span> deserves some special explanation. By definition, an object of <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^1}$</span> is a finite set of points on <span class="math math-inline">$\mathbb{R}^1$</span>, each labeled with an integer. The point with label <span class="math math-inline">$0$</span> has a left dual <span class="math math-inline">$(-1)$</span> and a right dual <span class="math math-inline">$(+1)$</span>, and the left and right duals are not the same. The following picture shows the zig-zag identity (triangle identity) for the right dual of the object labelled <span class="math math-inline">$0$</span>.</p>
 <img src="/assets/tangle-hypothesis-example-1.svg" alt="" width="450" style="display:block; margin:auto;">
 <h3>Adjoints</h3>
-<p>The folloing picture shows a $1$-morphism $f\colon {\ast\ast}\to\varnothing$ in $\mathsf{Tang}_2^{\mathbb{R}^1}$ and its adjoint $f^\vee\colon \varnothing\to{\ast\ast}$.</p>
+<p>The folloing picture shows a <span class="math math-inline">$1$</span>-morphism <span class="math math-inline">$f\colon {\ast\ast}\to\varnothing$</span> in <span class="math math-inline">$\mathsf{Tang}_2^{\mathbb{R}^1}$</span> and its adjoint <span class="math math-inline">$f^\vee\colon \varnothing\to{\ast\ast}$</span>.</p>
 <img src="/assets/tangle-adjoint-example.svg" alt="" width="450" style="display:block; margin:auto;">
-<p>The next picture shows the counit $f^{\vee}f\to\mathrm{id}_{\ast\ast}$.</p>
+<p>The next picture shows the counit <span class="math math-inline">$f^{\vee}f\to\mathrm{id}_{\ast\ast}$</span>.</p>
 <img src="/assets/tangle-adjoint-example-counit.svg" alt="" width="400" style="display:block; margin:auto;">
-<p>In a similar way we can construct the adjoint for any $i$-morphism $(i &lt; k)$ by reflecting it across the boundary on one side. The unit (counit) is obtained by gradually removing the middle part of the composition $ff^\vee$ ($f^\vee f$).</p>
+<p>In a similar way we can construct the adjoint for any <span class="math math-inline">$i$</span>-morphism <span class="math math-inline">$(i &lt; k)$</span> by reflecting it across the boundary on one side. The unit (counit) is obtained by gradually removing the middle part of the composition <span class="math math-inline">$ff^\vee$</span> (<span class="math math-inline">$f^\vee f$</span>).</p>
 <h2>Statement of the Tangle Hypothesis</h2>
-<p>Let $\mathcal C$ be an $\mathbb E_n$-monoidal $k$-category with duals. The Tangle Hypothesis states that any object $x$ in $\mathcal C$ determines a unique $\mathbb E_n$-monoidal functor
-$$
+<p>Let <span class="math math-inline">$\mathcal C$</span> be an <span class="math math-inline">$\mathbb E_n$</span>-monoidal <span class="math math-inline">$k$</span>-category with duals. The Tangle Hypothesis states that any object <span class="math math-inline">$x$</span> in <span class="math math-inline">$\mathcal C$</span> determines a unique <span class="math math-inline">$\mathbb E_n$</span>-monoidal functor
+<span class="math math-display">$$
 \mathsf{Tang}_k^{\mathbb R^n} \to \mathcal C
-$$
-sending the point $*\in\mathbb{R}^n$ to $x$. In other words, $\mathsf{Tang}_k^{\mathbb{R}^n}$ is the free rigid $\mathbb E_n$-monoidal category generated by one object.</p>
-<p>The special case $k=0$ tells us that $\mathsf{Tang}_0^{\mathbb E_n}$ is the free $\mathbb E_n$-monoid generated by one element.</p>
+$$</span>
+sending the point <span class="math math-inline">$*\in\mathbb{R}^n$</span> to <span class="math math-inline">$x$</span>. In other words, <span class="math math-inline">$\mathsf{Tang}_k^{\mathbb{R}^n}$</span> is the free rigid <span class="math math-inline">$\mathbb E_n$</span>-monoidal category generated by one object.</p>
+<p>The special case <span class="math math-inline">$k=0$</span> tells us that <span class="math math-inline">$\mathsf{Tang}_0^{\mathbb E_n}$</span> is the free <span class="math math-inline">$\mathbb E_n$</span>-monoid generated by one element.</p>
 <h2>The category of (co)bordisms</h2>
-<p>The category of (co)bordisms $\mathsf{Bord}_k$ is a symmetric monoidal $k$-category.</p>
+<p>The category of (co)bordisms <span class="math math-inline">$\mathsf{Bord}_k$</span> is a symmetric monoidal <span class="math math-inline">$k$</span>-category.</p>
 <ul>
-<li>An object $X$ of $\mathsf{Bord}_k$ is a framed compact $0$-manifold (where framing means a choice of a $+ / -$ sign for each point).</li>
-<li>A $1$-morphism $f\colon X\to Y$ is a framed $1$-manifold $M$ with $\partial M = \overline{X} \sqcup Y$.</li>
-<li>For $i\leq k$, an $i$-morphism between $(i-1)$-morphisms is a framed $i$-manifold with prescribed boundary.</li>
+<li>An object <span class="math math-inline">$X$</span> of <span class="math math-inline">$\mathsf{Bord}_k$</span> is a framed compact <span class="math math-inline">$0$</span>-manifold (where framing means a choice of a <span class="math math-inline">$+ / -$</span> sign for each point).</li>
+<li>A <span class="math math-inline">$1$</span>-morphism <span class="math math-inline">$f\colon X\to Y$</span> is a framed <span class="math math-inline">$1$</span>-manifold <span class="math math-inline">$M$</span> with <span class="math math-inline">$\partial M = \overline{X} \sqcup Y$</span>.</li>
+<li>For <span class="math math-inline">$i\leq k$</span>, an <span class="math math-inline">$i$</span>-morphism between <span class="math math-inline">$(i-1)$</span>-morphisms is a framed <span class="math math-inline">$i$</span>-manifold with prescribed boundary.</li>
 </ul>
-<p>This category is very much like $\mathsf{Tang}_k^V$, but objects and morphisms are not embedded into any ambient space.
-Intuitively, one may think of $\mathsf{Bord}_k$ as $\mathsf{Tang}_k^{\mathbb{R}^\infty}$.</p>
-<p><strong>Fact</strong>. For a fixed compact manifold with boundary $M$, the space of embeddings $M\to\mathbb{R}^\infty$ is contractible.</p>
-<p>When the ambient dimension $n$ tends to infinity, an embedded submanifold in $\mathbb{R}^n$ just becomes a manifold.</p>
+<p>This category is very much like <span class="math math-inline">$\mathsf{Tang}_k^V$</span>, but objects and morphisms are not embedded into any ambient space.
+Intuitively, one may think of <span class="math math-inline">$\mathsf{Bord}_k$</span> as <span class="math math-inline">$\mathsf{Tang}_k^{\mathbb{R}^\infty}$</span>.</p>
+<p><strong>Fact</strong>. For a fixed compact manifold with boundary <span class="math math-inline">$M$</span>, the space of embeddings <span class="math math-inline">$M\to\mathbb{R}^\infty$</span> is contractible.</p>
+<p>When the ambient dimension <span class="math math-inline">$n$</span> tends to infinity, an embedded submanifold in <span class="math math-inline">$\mathbb{R}^n$</span> just becomes a manifold.</p>
 <p><strong>Fact</strong>. The category of (co)bordisms is a kind of limit of categories of tangles when the ambient dimension tends to infinity:
-$$
+<span class="math math-display">$$
 \operatorname{colim}_{n\to\infty}\mathsf{Tang}_k^{\mathbb{R}^n} = \mathsf{Bord}_k.
-$$</p>
+$$</span></p>
 <h2>The Cobordism Hypothesis</h2>
-<p>Let $\mathcal C$ be a symmetric monoidal $k$-category with duals. The Cobordism Hypothesis states that any object $x$ in $\mathcal C$ determines a unique symmetric monoidal functor
-$$
+<p>Let <span class="math math-inline">$\mathcal C$</span> be a symmetric monoidal <span class="math math-inline">$k$</span>-category with duals. The Cobordism Hypothesis states that any object <span class="math math-inline">$x$</span> in <span class="math math-inline">$\mathcal C$</span> determines a unique symmetric monoidal functor
+<span class="math math-display">$$
 \mathsf{Bord}_k \to \mathcal C
-$$
-sending the point $*$ to $x$.</p>
+$$</span>
+sending the point <span class="math math-inline">$*$</span> to <span class="math math-inline">$x$</span>.</p>
 <p>Therefore, the Cobordism Hypothesis is a corollary (the limiting case) of the Tangle Hypothesis.</p>
 <h2>Ribbon categories</h2>
-<p>A ribbon category is a rigid $\mathbb E_2$-monoidal category with some extra structures. There are results similar to the Tangle Hypothesis that tell us about free such strctures generated by one object.</p>
+<p>A ribbon category is a rigid <span class="math math-inline">$\mathbb E_2$</span>-monoidal category with some extra structures. There are results similar to the Tangle Hypothesis that tell us about free such strctures generated by one object.</p>
 <p>The rest part of the talk contains <strong>unestablished</strong> proposals or work in progress, but their classical versions are well-known.</p>
 <h3>Balancing and orientation</h3>
-<p>The first structure is called a <strong>balancing</strong>, which in ordinary categorical context is a natural transformation $\theta_X\colon X\to X$ satisfying the following properties.</p>
+<p>The first structure is called a <strong>balancing</strong>, which in ordinary categorical context is a natural transformation <span class="math math-inline">$\theta_X\colon X\to X$</span> satisfying the following properties.</p>
 <ul>
-<li>$\theta_{X\otimes Y} = c_{Y,X}c_{X,Y}(\theta_X\otimes\theta_Y)$;</li>
-<li>$\theta_1 = \mathrm{id}$.</li>
+<li><span class="math math-inline">$\theta_{X\otimes Y} = c_{Y,X}c_{X,Y}(\theta_X\otimes\theta_Y)$</span>;</li>
+<li><span class="math math-inline">$\theta_1 = \mathrm{id}$</span>.</li>
 </ul>
 <p>There is a precise way to define such a structure, which we will describe briefly.</p>
-<p>Consider any map of spaces $B\to\mathbf{B}\mathrm{O}(n)$, prescribing a kind of structure we could put on an $n$-disk.</p>
+<p>Consider any map of spaces <span class="math math-inline">$B\to\mathbf{B}\mathrm{O}(n)$</span>, prescribing a kind of structure we could put on an <span class="math math-inline">$n$</span>-disk.</p>
 <ul>
-<li>$\mathbf{B}\mathrm{SO}(n)\to \mathbf{B}\mathrm{O}(n)$ corresponds to orientations.</li>
-<li>$\mathbf{B}\mathrm{Spin}(n) \to \mathbf{B}\mathrm{O}(n)$ corresponds to spin structures.</li>
-<li>The basepoint $*\to\mathbf{B}\mathrm{O}(n)$ corresponds to framings.</li>
+<li><span class="math math-inline">$\mathbf{B}\mathrm{SO}(n)\to \mathbf{B}\mathrm{O}(n)$</span> corresponds to orientations.</li>
+<li><span class="math math-inline">$\mathbf{B}\mathrm{Spin}(n) \to \mathbf{B}\mathrm{O}(n)$</span> corresponds to spin structures.</li>
+<li>The basepoint <span class="math math-inline">$*\to\mathbf{B}\mathrm{O}(n)$</span> corresponds to framings.</li>
 </ul>
-<p>For each such map, there is a kind of structure called $\mathbb E_B$. The structure $\mathbb E_2$ is the special case of framing.</p>
-<p>A <strong>balancing</strong> on an $\mathbb E_2$-monoidal category is precisely an extension of an $\mathbb E_{2}$-structure to an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure. Roughly, an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure is the following. Place $m$ disjoint <strong>oriented disks</strong> inside a large disk with matching orientations; then $m$ elements can be multiplied together according to this configuration.</p>
+<p>For each such map, there is a kind of structure called <span class="math math-inline">$\mathbb E_B$</span>. The structure <span class="math math-inline">$\mathbb E_2$</span> is the special case of framing.</p>
+<p>A <strong>balancing</strong> on an <span class="math math-inline">$\mathbb E_2$</span>-monoidal category is precisely an extension of an <span class="math math-inline">$\mathbb E_{2}$</span>-structure to an <span class="math math-inline">$\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$</span>-structure. Roughly, an <span class="math math-inline">$\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$</span>-structure is the following. Place <span class="math math-inline">$m$</span> disjoint <strong>oriented disks</strong> inside a large disk with matching orientations; then <span class="math math-inline">$m$</span> elements can be multiplied together according to this configuration.</p>
 <img src="/assets/oriented-disk-operad.svg" alt="" width="300" style="display:block; margin:auto;">
-<p>Notice that in the special case $m=1$, every embedding of a disk into another gives a unary operation. The identity embedding of an oriented disk admits a nontrivial automorphism by rotating a full turn; this gives the natural automorphism $\theta_X$. To see the condition on $\theta$, consider a large disk with two embedded oriented disks. There are two equivalent processes:</p>
+<p>Notice that in the special case <span class="math math-inline">$m=1$</span>, every embedding of a disk into another gives a unary operation. The identity embedding of an oriented disk admits a nontrivial automorphism by rotating a full turn; this gives the natural automorphism <span class="math math-inline">$\theta_X$</span>. To see the condition on <span class="math math-inline">$\theta$</span>, consider a large disk with two embedded oriented disks. There are two equivalent processes:</p>
 <ol>
 <li>rotate the two embedded disks as a whole;</li>
 <li>rotate the relative position of the two disks while keeping their directions fixed, and then rotate them separately.</li>
 </ol>
 <img src="/assets/balancing.svg" alt="" width="360" style="display:block; margin:auto;">
 <h3>Tangles with structures</h3>
-<p>Consider any map of spaces $B\to\mathbf{B}\mathrm{O}(2)$. Define a $1$-category $\mathsf{Tang}_1^{\mathbb{R}^2,B}$ analogous to $\mathsf{Tang}_1^{\mathbb{R}^2}$, but with the framing on $\mathbb{R}^2$ replaced by a $B$-structure. A $1$-morphism is a $1$-dimensional submanifold $L$ in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
-$$
+<p>Consider any map of spaces <span class="math math-inline">$B\to\mathbf{B}\mathrm{O}(2)$</span>. Define a <span class="math math-inline">$1$</span>-category <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,B}$</span> analogous to <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2}$</span>, but with the framing on <span class="math math-inline">$\mathbb{R}^2$</span> replaced by a <span class="math math-inline">$B$</span>-structure. A <span class="math math-inline">$1$</span>-morphism is a <span class="math math-inline">$1$</span>-dimensional submanifold <span class="math math-inline">$L$</span> in <span class="math math-inline">$\mathbb{R}^2\times [0,1]$</span> with a null homotopy of the map
+<span class="math math-display">$$
 L \to B\times_{\mathbf{B}O(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1)).
-$$</p>
-<p>Consider the group $\mathrm{SO}(2)$ of rotations in the $2$ space directions (fixing the time direction).</p>
-<p>We propose that the free <strong>balanced</strong> rigid $\mathbb E_2$-monoidal category generated by one object is $\mathsf{Tang}_1^{\mathbb{R}^2,\mathbf{B}\mathrm{SO}(2)}$. A morphism is a $1$-dimensional submanifold in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
-$$
+$$</span></p>
+<p>Consider the group <span class="math math-inline">$\mathrm{SO}(2)$</span> of rotations in the <span class="math math-inline">$2$</span> space directions (fixing the time direction).</p>
+<p>We propose that the free <strong>balanced</strong> rigid <span class="math math-inline">$\mathbb E_2$</span>-monoidal category generated by one object is <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,\mathbf{B}\mathrm{SO}(2)}$</span>. A morphism is a <span class="math math-inline">$1$</span>-dimensional submanifold in <span class="math math-inline">$\mathbb{R}^2\times [0,1]$</span> with a null homotopy of the map
+<span class="math math-display">$$
 L\to\mathbf{B}\mathrm{SO}(2)\times_{\mathbf{B}\mathrm{O}(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1)) = \mathrm{SO}(2) \backslash \mathbb{R}P^2.
-$$</p>
+$$</span></p>
 <h3>Ribbon structure</h3>
-<p>A balanced <strong>rigid</strong> $\mathbb E_2$-monoidal category is called <strong>ribbon</strong> if moreover the twist is compatible with duality:
-$$
+<p>A balanced <strong>rigid</strong> <span class="math math-inline">$\mathbb E_2$</span>-monoidal category is called <strong>ribbon</strong> if moreover the twist is compatible with duality:
+<span class="math math-display">$$
 \theta_{X^\vee} = (\theta_X)^\vee.
-$$</p>
-<p>A ribbon structure reflects a genuinely different phenomenon that cannot be captured by $\mathbb E_B$-structures. While an $\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$-structure involves rotating the spacial directions, a ribbon structure involves <strong>mixing the space and time directions</strong>!</p>
+$$</span></p>
+<p>A ribbon structure reflects a genuinely different phenomenon that cannot be captured by <span class="math math-inline">$\mathbb E_B$</span>-structures. While an <span class="math math-inline">$\mathbb E_{\mathbf{B}\mathrm{SO}(2)}$</span>-structure involves rotating the spacial directions, a ribbon structure involves <strong>mixing the space and time directions</strong>!</p>
 <h3>Normal-framed tangles and ribbon</h3>
-<p>The free <strong>ribbon</strong> category generated by one object may be denoted $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$, where the superscript “$\mathrm{or}$” actually means the classifying map $\mathbf{B}\mathrm{SO}(3)\to\mathbf{B}\mathrm{O}(3)$ for orientations. A $1$-morphism is a $1$-dimensional submanifold $L$ in $\mathbb{R}^2\times [0,1]$ with a null homotopy of the map
-$$
+<p>The free <strong>ribbon</strong> category generated by one object may be denoted <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$</span>, where the superscript “<span class="math math-inline">$\mathrm{or}$</span>” actually means the classifying map <span class="math math-inline">$\mathbf{B}\mathrm{SO}(3)\to\mathbf{B}\mathrm{O}(3)$</span> for orientations. A <span class="math math-inline">$1$</span>-morphism is a <span class="math math-inline">$1$</span>-dimensional submanifold <span class="math math-inline">$L$</span> in <span class="math math-inline">$\mathbb{R}^2\times [0,1]$</span> with a null homotopy of the map
+<span class="math math-display">$$
 L \to \mathbf{B}\mathrm{SO}(3)\times_{\mathbf{B}\mathrm{O}(3)}(\mathbf{B}\mathrm{O}(2)\times\mathbf{B}\mathrm{O}(1)) = \mathbf{B}\mathrm{O}(2).
-$$
-This amounts to <strong>a trivialization of its normal bundle</strong>. Such a trivialization, in the presence of the orientation on $\mathbb{R}^2\times [0,1]$, automatically and uniquely determines a forward direction.</p>
-<p>The following shows two different $1$-morphisms in the balanced category $\mathsf{Tang}_1^{\mathbb{R}^2,\mathbf{B}\mathrm{SO}(2)}$ that become equal in the ribbon category $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$.</p>
+$$</span>
+This amounts to <strong>a trivialization of its normal bundle</strong>. Such a trivialization, in the presence of the orientation on <span class="math math-inline">$\mathbb{R}^2\times [0,1]$</span>, automatically and uniquely determines a forward direction.</p>
+<p>The following shows two different <span class="math math-inline">$1$</span>-morphisms in the balanced category <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,\mathbf{B}\mathrm{SO}(2)}$</span> that become equal in the ribbon category <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$</span>.</p>
 <figure style="text-align:center; margin:0;">
   <img src="/assets/cup-twists.svg" alt="" width="550" style="display:block; margin:auto;">
   <figcaption style="font-size:12px; color:#888; margin-top:5px;">Image created using AI</figcaption>
 </figure>
-<p>The universal property of $\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$ is the following. Given a ribbon category $\mathcal C$, any object $x$ in $\mathcal C$ determines a unique ribbon functor
-$$
+<p>The universal property of <span class="math math-inline">$\mathsf{Tang}_1^{\mathbb{R}^2,\mathrm{or}}$</span> is the following. Given a ribbon category <span class="math math-inline">$\mathcal C$</span>, any object <span class="math math-inline">$x$</span> in <span class="math math-inline">$\mathcal C$</span> determines a unique ribbon functor
+<span class="math math-display">$$
 \mathsf{Tang}_1^{\mathbb R^2,\mathrm{or}} \to \mathcal C
-$$
-sending the point $*\in\mathbb{R}^n$ to $x$.</p>
+$$</span>
+sending the point <span class="math math-inline">$*\in\mathbb{R}^n$</span> to <span class="math math-inline">$x$</span>.</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>讲稿, 笔记 <a class="slug" href="./notes.html">[notes]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>缠结假设 <a class="slug" href="./缠结假设.html">[缠结假设]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

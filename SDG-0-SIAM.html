@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./SDG-notes.html'" title="综合微分几何讲稿">« 综合微分几何讲稿</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -540,55 +50,55 @@
 <p>分析学与微分几何一条新的道路, “光滑无穷小分析” (smooth infinitesimal analysis), 同时克服了上面的三个缺陷. 它的基础是光滑意象 (smooth topos). 光滑意象的构造证明了综合微分几何公理化方法的相容性, 而且提供了与传统流形理论的直接联系.</p>
 <p>代数几何中, 概形是仿射概形范畴上的层, 而仿射概形范畴是环范畴的形式对偶. 如果我们将环范畴改为光滑环范畴, 用同样的过程就会得到微分几何的模型.</p>
 <h2>光滑环</h2>
-<p>光滑环又称 $C^\infty$-代数, 是流形上光滑函数环的推广. 设想这样一种空间 $X$, 我们对这个空间仅有的了解, 就是其上的光滑函数, 即 $X$ 到 $\mathbb{R}$ 的 “光滑” 映射 (这个光滑性尚未定义, 或者说这个结构本身就是它的定义). 这种光滑性应当满足如下的条件.</p>
+<p>光滑环又称 <span class="math math-inline">$C^\infty$</span>-代数, 是流形上光滑函数环的推广. 设想这样一种空间 <span class="math math-inline">$X$</span>, 我们对这个空间仅有的了解, 就是其上的光滑函数, 即 <span class="math math-inline">$X$</span> 到 <span class="math math-inline">$\mathbb{R}$</span> 的 “光滑” 映射 (这个光滑性尚未定义, 或者说这个结构本身就是它的定义). 这种光滑性应当满足如下的条件.</p>
 <ul>
-<li>$X$ 上的光滑函数构成一个 $\mathbb{R}$-代数;</li>
-<li>对 $X$ 上的任意 $n$ 个光滑函数 $f_1,\cdots,f_n$ (也即 $X$ 到 $\mathbb{R}^n$ 的光滑映射), 以及任意光滑映射 $F \colon \mathbb{R}^n \to \mathbb{R}^m$, 存在合理的 “复合” 映射 $F(f_1,\cdots,f_n)$, 它是 $X$ 上的 $m$ 个光滑函数, 也即 $X$ 到 $\mathbb{R}^m$ 的光滑映射, 并且这样的 “复合” 有合理的结合律.</li>
+<li><span class="math math-inline">$X$</span> 上的光滑函数构成一个 <span class="math math-inline">$\mathbb{R}$</span>-代数;</li>
+<li>对 <span class="math math-inline">$X$</span> 上的任意 <span class="math math-inline">$n$</span> 个光滑函数 <span class="math math-inline">$f_1,\cdots,f_n$</span> (也即 <span class="math math-inline">$X$</span> 到 <span class="math math-inline">$\mathbb{R}^n$</span> 的光滑映射), 以及任意光滑映射 <span class="math math-inline">$F \colon \mathbb{R}^n \to \mathbb{R}^m$</span>, 存在合理的 “复合” 映射 <span class="math math-inline">$F(f_1,\cdots,f_n)$</span>, 它是 <span class="math math-inline">$X$</span> 上的 <span class="math math-inline">$m$</span> 个光滑函数, 也即 <span class="math math-inline">$X$</span> 到 <span class="math math-inline">$\mathbb{R}^m$</span> 的光滑映射, 并且这样的 “复合” 有合理的结合律.</li>
 </ul>
 <p>这解释了如下的定义.</p>
-<p><strong>定义</strong>. 光滑环是这样一个环 $A$: 对任意光滑映射 $F \colon \mathbb{R}^n \to \mathbb{R}^m$, 有一个环同态 $A(F) \colon A^n \to A^m$, 使得 $A(\pi_i) = \pi_i$ ($\pi_i$ 为投影映射), $A(\operatorname{id})=\operatorname{id}$, $A(F \circ G) = A(F) \circ A(G)$.</p>
+<p><strong>定义</strong>. 光滑环是这样一个环 <span class="math math-inline">$A$</span>: 对任意光滑映射 <span class="math math-inline">$F \colon \mathbb{R}^n \to \mathbb{R}^m$</span>, 有一个环同态 <span class="math math-inline">$A(F) \colon A^n \to A^m$</span>, 使得 <span class="math math-inline">$A(\pi_i) = \pi_i$</span> (<span class="math math-inline">$\pi_i$</span> 为投影映射), <span class="math math-inline">$A(\operatorname{id})=\operatorname{id}$</span>, <span class="math math-inline">$A(F \circ G) = A(F) \circ A(G)$</span>.</p>
 <p>光滑环的另一种理解是一个不仅允许多项式运算 (加法, 乘法等等), 而且允许任意光滑运算 (如 exp, arctan) 的代数结构.</p>
-<p>我们采用 <span class="link external"><a href="https://ncatlab.org/nlab/show/C%5E%E2%88%9E-ring" title="nLab [https://ncatlab.org/nlab/show/C%5E%E2%88%9E-ring]">nLab</a></span> 的记号, 用 $\mathsf{CartSp}$ 表示光滑流形范畴中由 $\mathbb{R}^n\,(n=0,1,2,\cdots)$ 构成的满子范畴. 那么光滑环可等价地定义为 $\mathsf {CartSp}$ 上保持乘积的余预层 (co-presheaf), 也即保持乘积的函子 $\mathsf {CartSp} \to \mathsf {Set}$. 由此可见, 光滑环的形式对偶即是 $\mathsf {CartSp}$ 上的某些预层 (presheaf).</p>
+<p>我们采用 <span class="link external"><a href="https://ncatlab.org/nlab/show/C%5E%E2%88%9E-ring" title="nLab [https://ncatlab.org/nlab/show/C%5E%E2%88%9E-ring]">nLab</a></span> 的记号, 用 <span class="math math-inline">$\mathsf{CartSp}$</span> 表示光滑流形范畴中由 <span class="math math-inline">$\mathbb{R}^n\,(n=0,1,2,\cdots)$</span> 构成的满子范畴. 那么光滑环可等价地定义为 <span class="math math-inline">$\mathsf {CartSp}$</span> 上保持乘积的余预层 (co-presheaf), 也即保持乘积的函子 <span class="math math-inline">$\mathsf {CartSp} \to \mathsf {Set}$</span>. 由此可见, 光滑环的形式对偶即是 <span class="math math-inline">$\mathsf {CartSp}$</span> 上的某些预层 (presheaf).</p>
 <blockquote>
-<p>这个范畴 $\mathsf {CartSp}$ 又称为光滑代数的 Lawvere 理论的句法范畴 (syntactic category, 见 <span class="link external"><a href="https://ncatlab.org/nlab/show/syntactic+category" title="nLab [https://ncatlab.org/nlab/show/syntactic+category]">nLab</a></span>.) 这是因为光滑环也可视作一种 Lawvere 理论, 见 <span class="link external"><a href="https://ncatlab.org/nlab/show/algebra+over+a+Lawvere+theory" title="nLab [https://ncatlab.org/nlab/show/algebra+over+a+Lawvere+theory]">nLab</a></span>.</p>
+<p>这个范畴 <span class="math math-inline">$\mathsf {CartSp}$</span> 又称为光滑代数的 Lawvere 理论的句法范畴 (syntactic category, 见 <span class="link external"><a href="https://ncatlab.org/nlab/show/syntactic+category" title="nLab [https://ncatlab.org/nlab/show/syntactic+category]">nLab</a></span>.) 这是因为光滑环也可视作一种 Lawvere 理论, 见 <span class="link external"><a href="https://ncatlab.org/nlab/show/algebra+over+a+Lawvere+theory" title="nLab [https://ncatlab.org/nlab/show/algebra+over+a+Lawvere+theory]">nLab</a></span>.</p>
 </blockquote>
-<p>光滑环 $A \colon \mathsf {CartSp} \to \mathsf {Set}$ 的底层集合 (underlying set) 是指 $A(\mathbb{R})$, 也即环 $A$ 的底层集合.</p>
+<p>光滑环 <span class="math math-inline">$A \colon \mathsf {CartSp} \to \mathsf {Set}$</span> 的底层集合 (underlying set) 是指 <span class="math math-inline">$A(\mathbb{R})$</span>, 也即环 <span class="math math-inline">$A$</span> 的底层集合.</p>
 <p><strong>练习</strong>. 描述光滑环的同态.</p>
 <p>使用函子的语言, 光滑环的同态不过是一个自然变换.</p>
 <p>下面来看几个例子.</p>
 <p><strong>例</strong>. 如下三个环是光滑环.</p>
 <ol>
-<li>$\mathbb{R}[x]/(x^2)$ 是光滑环.</li>
-<li>形式幂级数环 $\mathbb{R}[[x]]$ 是光滑环.</li>
-<li>一点 $0\in\mathbb{R}$ 处的光滑函数芽构成的环是光滑环.</li>
+<li><span class="math math-inline">$\mathbb{R}[x]/(x^2)$</span> 是光滑环.</li>
+<li>形式幂级数环 <span class="math math-inline">$\mathbb{R}[[x]]$</span> 是光滑环.</li>
+<li>一点 <span class="math math-inline">$0\in\mathbb{R}$</span> 处的光滑函数芽构成的环是光滑环.</li>
 </ol>
 <p>事实上, 上述三个例子都是光滑函数环的商环:</p>
 <ol>
-<li>$\mathbb{R}[x]/(x^2)$ 同构于 $C^\infty (\mathbb{R})/(x^2)$, 也即 $C^\infty (\mathbb{R})$ 商掉 $0$ 处零至二阶导数为 $0$ 的函数,</li>
-<li>$\mathbb{R}[[x]]$ 同构于 $C^\infty (\mathbb{R})$ 商掉 $0$ 处各阶导数都为 $0$ 的函数 (这是因为 Taylor 展开),</li>
-<li>$0$ 处光滑函数芽构成的环同构于 $C^\infty (\mathbb{R})$ 商掉那些在 $0$ 的一个邻域内恒为 $0$ 的函数. (这是因为, 每个函数芽都可延拓为整个 $\mathbb{R}$ 上的光滑函数)</li>
+<li><span class="math math-inline">$\mathbb{R}[x]/(x^2)$</span> 同构于 <span class="math math-inline">$C^\infty (\mathbb{R})/(x^2)$</span>, 也即 <span class="math math-inline">$C^\infty (\mathbb{R})$</span> 商掉 <span class="math math-inline">$0$</span> 处零至二阶导数为 <span class="math math-inline">$0$</span> 的函数,</li>
+<li><span class="math math-inline">$\mathbb{R}[[x]]$</span> 同构于 <span class="math math-inline">$C^\infty (\mathbb{R})$</span> 商掉 <span class="math math-inline">$0$</span> 处各阶导数都为 <span class="math math-inline">$0$</span> 的函数 (这是因为 Taylor 展开),</li>
+<li><span class="math math-inline">$0$</span> 处光滑函数芽构成的环同构于 <span class="math math-inline">$C^\infty (\mathbb{R})$</span> 商掉那些在 <span class="math math-inline">$0$</span> 的一个邻域内恒为 <span class="math math-inline">$0$</span> 的函数. (这是因为, 每个函数芽都可延拓为整个 <span class="math math-inline">$\mathbb{R}$</span> 上的光滑函数)</li>
 </ol>
 <p>这三个环依次对应越来越小的理想, 在几何上对应越来越大的 “无穷小邻域”. 高维的情形是完全类似的.</p>
-<p><strong>命题</strong>. 设 $A$ 为光滑环, $I\subset A$ 为 (普通意义下的) 理想, 那么投影 $A \to A/I$ 诱导了 $A/I$ 上的光滑环结构, 使得投影为光滑环同态.</p>
-<p><strong>证明</strong>. 为了证明光滑运算的良定性, 我们需要说明当 $a_i \equiv b_i \mod I\,(1\leq i \leq n)$ 时有 $A(F)(a_1,\cdots,a_n)\equiv A(F)(b_1,\cdots,b_n)\mod I$.</p>
-<p><strong>例</strong>. 对任意子集 $X \subset \mathbb{R}^n$ (是真的集合论意义下的子集), 我们可定义一个光滑环 $C^\infty (X)$, 其元素是 $X$ 到 $\mathbb{R}$ 的光滑映射: 光滑是指可以延拓为开集上的光滑函数.</p>
+<p><strong>命题</strong>. 设 <span class="math math-inline">$A$</span> 为光滑环, <span class="math math-inline">$I\subset A$</span> 为 (普通意义下的) 理想, 那么投影 <span class="math math-inline">$A \to A/I$</span> 诱导了 <span class="math math-inline">$A/I$</span> 上的光滑环结构, 使得投影为光滑环同态.</p>
+<p><strong>证明</strong>. 为了证明光滑运算的良定性, 我们需要说明当 <span class="math math-inline">$a_i \equiv b_i \mod I\,(1\leq i \leq n)$</span> 时有 <span class="math math-inline">$A(F)(a_1,\cdots,a_n)\equiv A(F)(b_1,\cdots,b_n)\mod I$</span>.</p>
+<p><strong>例</strong>. 对任意子集 <span class="math math-inline">$X \subset \mathbb{R}^n$</span> (是真的集合论意义下的子集), 我们可定义一个光滑环 <span class="math math-inline">$C^\infty (X)$</span>, 其元素是 <span class="math math-inline">$X$</span> 到 <span class="math math-inline">$\mathbb{R}$</span> 的光滑映射: 光滑是指可以延拓为开集上的光滑函数.</p>
 <p>下面列举光滑环范畴许多好的性质.</p>
 <p><strong>命题</strong>. 光滑环范畴的极限和余极限等同于底层集合的极限和余极限.</p>
-<p><strong>命题</strong>. 设 $M$ 是流形, 那么 $C^\infty (M)$ 是有限表现 (finitely presented) 的, 也即形如 $C^\infty (\mathbb{R}^n)/I$, 其中 $I$ 为有限生成理想.</p>
-<p><strong>定理</strong>. 流形范畴到光滑环范畴的反变函子 $M \mapsto C^\infty (M)$ 是全忠实的, 且将横截相交的拉回变为推出.</p>
+<p><strong>命题</strong>. 设 <span class="math math-inline">$M$</span> 是流形, 那么 <span class="math math-inline">$C^\infty (M)$</span> 是有限表现 (finitely presented) 的, 也即形如 <span class="math math-inline">$C^\infty (\mathbb{R}^n)/I$</span>, 其中 <span class="math math-inline">$I$</span> 为有限生成理想.</p>
+<p><strong>定理</strong>. 流形范畴到光滑环范畴的反变函子 <span class="math math-inline">$M \mapsto C^\infty (M)$</span> 是全忠实的, 且将横截相交的拉回变为推出.</p>
 <h2>处所</h2>
 <p>我们来到光滑环几何的一面.</p>
-<p><strong>定义</strong> (处所). 定义处所 (locus, loci) 的范畴 $\mathbb L$ 为有限生成光滑环范畴的对偶范畴. 记光滑环 $A$ 对应的处所为 $\ell A$.</p>
-<p><strong>定义</strong>. 令 $R = \ell C^\infty (\mathbb{R})$, $D = \ell \big(C^\infty (\mathbb{R}) / (x^2)\big)$.</p>
+<p><strong>定义</strong> (处所). 定义处所 (locus, loci) 的范畴 <span class="math math-inline">$\mathbb L$</span> 为有限生成光滑环范畴的对偶范畴. 记光滑环 <span class="math math-inline">$A$</span> 对应的处所为 <span class="math math-inline">$\ell A$</span>.</p>
+<p><strong>定义</strong>. 令 <span class="math math-inline">$R = \ell C^\infty (\mathbb{R})$</span>, <span class="math math-inline">$D = \ell \big(C^\infty (\mathbb{R}) / (x^2)\big)$</span>.</p>
 <p>这两个对象是综合微分几何的开端.</p>
 <p>上面关于流形范畴嵌入的命题可翻译为如下更加直观的命题.</p>
-<p><strong>命题</strong>. 流形范畴到处所范畴的函子 $M \mapsto \ell C^\infty (M)$ 是全忠实的, 且保持横截相交的拉回.</p>
+<p><strong>命题</strong>. 流形范畴到处所范畴的函子 <span class="math math-inline">$M \mapsto \ell C^\infty (M)$</span> 是全忠实的, 且保持横截相交的拉回.</p>
 <p>使用简单的微分几何, 我们可以证明如下命题.</p>
-<p><strong>命题</strong>. 设 $M$ 为流形, 则
-$$
+<p><strong>命题</strong>. 设 <span class="math math-inline">$M$</span> 为流形, 则
+<span class="math math-display">$$
 \big(\ell C^\infty (M)\big)^D \simeq \ell C^\infty (TM).
-$$</p>
-<p>这说明 $D$ 到 $M$ 的映射表示了 $M$ 的切向量!</p>
+$$</span></p>
+<p>这说明 <span class="math math-inline">$D$</span> 到 <span class="math math-inline">$M$</span> 的映射表示了 <span class="math math-inline">$M$</span> 的切向量!</p>
 <h2>延伸阅读</h2>
 <p>有一个 <span class="link external"><a href="https://mathoverflow.net/q/8537" title="MathOverflow 问题 [https://mathoverflow.net/q/8537]">MathOverflow 问题</a></span>探讨了综合微分几何的模型与传统微分几何的关系.</p>
 <p>关于这本书的 <span class="link external"><a href="https://ncatlab.org/nlab/show/Models+for+Smooth+Infinitesimal+Analysis" title="nLab 页面 [https://ncatlab.org/nlab/show/Models+for+Smooth+Infinitesimal+Analysis]">nLab 页面</a></span>包含一些有用的信息.</p>

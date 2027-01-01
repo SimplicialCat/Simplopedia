@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -521,9 +31,9 @@
 <h2>观念</h2>
 <p>纽结是这种东西:</p>
 <h2>定义</h2>
-<p>纽结是 $S^1$ 到 $\mathbb{R}^3$ 的嵌入, 满足<strong>温顺</strong> (tameness) 条件. 温顺性有如下陈述方式:</p>
+<p>纽结是 <span class="math math-inline">$S^1$</span> 到 <span class="math math-inline">$\mathbb{R}^3$</span> 的嵌入, 满足<strong>温顺</strong> (tameness) 条件. 温顺性有如下陈述方式:</p>
 <ul>
-<li>可延拓为 $S^1\times D$ 到 $\mathbb{R}^3$ 的嵌入;</li>
+<li>可延拓为 <span class="math math-inline">$S^1\times D$</span> 到 <span class="math math-inline">$\mathbb{R}^3$</span> 的嵌入;</li>
 <li>光滑嵌入;</li>
 <li>由若干条直线段组成.</li>
 </ul>
@@ -536,7 +46,7 @@
 </ul>
 <h2>性质</h2>
 <h3>投影图</h3>
-<p>纽结可以被投影图描述. 所谓投影图就是纽结在满足一些 “非退化” 条件的投影 $\mathbb{R}^3\to \mathbb{R}$ 下的像.</p>
+<p>纽结可以被投影图描述. 所谓投影图就是纽结在满足一些 “非退化” 条件的投影 <span class="math math-inline">$\mathbb{R}^3\to \mathbb{R}$</span> 下的像.</p>
 <p>投影图之间的等价可由三种基本操作生成, 称为 <strong>Reidemester 操作</strong>.</p>
 <h3>不变量</h3>
 <h4>可三染色性</h4>
@@ -549,33 +59,33 @@
 </ul>
 <p><strong>问题</strong> (困难). 两个纽结的连通和的交叉数是否等于交叉数的和?</p>
 <h4>拓扑不变量</h4>
-<p>补空间 $X = S^3 \setminus K$ 的同胚型是纽结不变量, 这是一个不平凡的事实.</p>
+<p>补空间 <span class="math math-inline">$X = S^3 \setminus K$</span> 的同胚型是纽结不变量, 这是一个不平凡的事实.</p>
 <p>由 <span class="link local"><a href="./Alexander对偶.html" title="Alexander 对偶 [Alexander对偶]">Alexander 对偶</a></span>, 补空间的同调群不能给我们任何信息.
-但补空间的基本群 $\pi_1(X)$ 是一个有用的不变量. 每个圈 $C\colon S^1\to X$ 在 $\operatorname{Ab}\pi_1(X)\simeq H_1(X)\simeq \mathbb{Z}$ 中的像等于 $C$ 与 $K$ 的<span class="link local"><a href="./缠绕数.html" title="缠绕数 [缠绕数]">缠绕数</a></span>.</p>
-<p>考虑 Abel 化 $\pi_1(X)\to\operatorname{Ab}\pi_1(X)$ 的核 $N$, 在覆叠 Galois 对应下对应一个覆叠 $\tilde X\to X$.</p>
-<p>取 Seifert 曲面 $F$, 即一个以 $K$ 为边界的嵌入曲面; 将 $X$ 关于 $F$ (的内部) 切开, 取 $\mathbb{Z}$ 个复制品, 即可粘出覆叠空间 $\tilde X$. (这类似于将 $\mathbb{C}\setminus \{0\}$ 沿射线切开后, 取 $\mathbb{Z}$ 个复制品, 可以粘出 $\operatorname{log}$ 的定义域.)
-此时 $H^1(\tilde X)$ 是 $\mathbb{Z}$-表示, 即 $\mathbb{Z}[t^{\pm 1}]$-模. 其中 $t$ 的行列式 $\Delta_K(t)\in \mathbb{Z}[t^{\pm 1}]$ 称为 <strong>Alexander 多项式</strong>.</p>
-<p>Conway 定义了<span class="link local"><a href="./链环.html" title="链环 [链环]">链环</a></span>的不变量 $\nabla_K(z)$:</p>
+但补空间的基本群 <span class="math math-inline">$\pi_1(X)$</span> 是一个有用的不变量. 每个圈 <span class="math math-inline">$C\colon S^1\to X$</span> 在 <span class="math math-inline">$\operatorname{Ab}\pi_1(X)\simeq H_1(X)\simeq \mathbb{Z}$</span> 中的像等于 <span class="math math-inline">$C$</span> 与 <span class="math math-inline">$K$</span> 的<span class="link local"><a href="./缠绕数.html" title="缠绕数 [缠绕数]">缠绕数</a></span>.</p>
+<p>考虑 Abel 化 <span class="math math-inline">$\pi_1(X)\to\operatorname{Ab}\pi_1(X)$</span> 的核 <span class="math math-inline">$N$</span>, 在覆叠 Galois 对应下对应一个覆叠 <span class="math math-inline">$\tilde X\to X$</span>.</p>
+<p>取 Seifert 曲面 <span class="math math-inline">$F$</span>, 即一个以 <span class="math math-inline">$K$</span> 为边界的嵌入曲面; 将 <span class="math math-inline">$X$</span> 关于 <span class="math math-inline">$F$</span> (的内部) 切开, 取 <span class="math math-inline">$\mathbb{Z}$</span> 个复制品, 即可粘出覆叠空间 <span class="math math-inline">$\tilde X$</span>. (这类似于将 <span class="math math-inline">$\mathbb{C}\setminus \{0\}$</span> 沿射线切开后, 取 <span class="math math-inline">$\mathbb{Z}$</span> 个复制品, 可以粘出 <span class="math math-inline">$\operatorname{log}$</span> 的定义域.)
+此时 <span class="math math-inline">$H^1(\tilde X)$</span> 是 <span class="math math-inline">$\mathbb{Z}$</span>-表示, 即 <span class="math math-inline">$\mathbb{Z}[t^{\pm 1}]$</span>-模. 其中 <span class="math math-inline">$t$</span> 的行列式 <span class="math math-inline">$\Delta_K(t)\in \mathbb{Z}[t^{\pm 1}]$</span> 称为 <strong>Alexander 多项式</strong>.</p>
+<p>Conway 定义了<span class="link local"><a href="./链环.html" title="链环 [链环]">链环</a></span>的不变量 <span class="math math-inline">$\nabla_K(z)$</span>:</p>
 <ul>
-<li>$\nabla(\mathrm{unknot}) = 1$,</li>
-<li>$\nabla(L_+)-\nabla(L_-) = z \nabla (L_0)$,</li>
-<li>$\nabla(\text{split link}) = 0$.</li>
+<li><span class="math math-inline">$\nabla(\mathrm{unknot}) = 1$</span>,</li>
+<li><span class="math math-inline">$\nabla(L_+)-\nabla(L_-) = z \nabla (L_0)$</span>,</li>
+<li><span class="math math-inline">$\nabla(\text{split link}) = 0$</span>.</li>
 </ul>
 <p>可计算出</p>
 <ul>
-<li>$\nabla(\text{Hopf link}) = z$,</li>
-<li>$\nabla(\text{trefoil}) = z^2 + 1$,</li>
+<li><span class="math math-inline">$\nabla(\text{Hopf link}) = z$</span>,</li>
+<li><span class="math math-inline">$\nabla(\text{trefoil}) = z^2 + 1$</span>,</li>
 <li>等等.</li>
 </ul>
 <h3>与流形拓扑学的关系</h3>
-<p>Whitehead 证明 Poincaré 猜想的尝试中发现了一个可缩却不同胚于 $\mathbb{R}^3$ 的三维开流形 $M$. 它来源于如下的链环,</p>
+<p>Whitehead 证明 Poincaré 猜想的尝试中发现了一个可缩却不同胚于 <span class="math math-inline">$\mathbb{R}^3$</span> 的三维开流形 <span class="math math-inline">$M$</span>. 它来源于如下的链环,</p>
 <p>…</p>
-<p>其中 $K_1$ 在 $S^3\setminus K_0$ 中同伦于平凡结, 但不同痕于平凡结.</p>
-<p>考虑一个 $S^3$ 的自同胚 $f$ 将 $T_0$ 映射到 $T_1$, 然后迭代这个映射, 定义 $T_n$. 令 $T_\infty =\bigcup_n T_n$. 那么 $S^3\setminus T_\infty$ 可缩但不同胚于 $\mathbb{R}^3$.</p>
-<p>(证明: 可缩性是由于每个 $S^3\setminus T_n$ 在 $S^3\setminus T_{n+1}$ 中可缩; 不同胚于 $\mathbb{R}^3$ 是因为其 “在 $\infty$ 处不单连通”.)</p>
+<p>其中 <span class="math math-inline">$K_1$</span> 在 <span class="math math-inline">$S^3\setminus K_0$</span> 中同伦于平凡结, 但不同痕于平凡结.</p>
+<p>考虑一个 <span class="math math-inline">$S^3$</span> 的自同胚 <span class="math math-inline">$f$</span> 将 <span class="math math-inline">$T_0$</span> 映射到 <span class="math math-inline">$T_1$</span>, 然后迭代这个映射, 定义 <span class="math math-inline">$T_n$</span>. 令 <span class="math math-inline">$T_\infty =\bigcup_n T_n$</span>. 那么 <span class="math math-inline">$S^3\setminus T_\infty$</span> 可缩但不同胚于 <span class="math math-inline">$\mathbb{R}^3$</span>.</p>
+<p>(证明: 可缩性是由于每个 <span class="math math-inline">$S^3\setminus T_n$</span> 在 <span class="math math-inline">$S^3\setminus T_{n+1}$</span> 中可缩; 不同胚于 <span class="math math-inline">$\mathbb{R}^3$</span> 是因为其 “在 <span class="math math-inline">$\infty$</span> 处不单连通”.)</p>
 <h4>四维流形</h4>
-<p>将 $S^3$ 视为 $D^4$ 的边界, 其中的纽结若为 $D^4$ 中 $2$ 维温顺 (光滑) 曲面的边界, 则称之为 (光滑) <strong>切口</strong> (slice) 结.</p>
-<p><strong>定理</strong>. 若 $K$ 为拓扑切口结而不为光滑切口结, 则可构造 $4$ 维流形 $M$ 同胚于 $\mathbb{R}^4$ 但不光滑同胚于 $\mathbb{R}^4$.</p>
+<p>将 <span class="math math-inline">$S^3$</span> 视为 <span class="math math-inline">$D^4$</span> 的边界, 其中的纽结若为 <span class="math math-inline">$D^4$</span> 中 <span class="math math-inline">$2$</span> 维温顺 (光滑) 曲面的边界, 则称之为 (光滑) <strong>切口</strong> (slice) 结.</p>
+<p><strong>定理</strong>. 若 <span class="math math-inline">$K$</span> 为拓扑切口结而不为光滑切口结, 则可构造 <span class="math math-inline">$4$</span> 维流形 <span class="math math-inline">$M$</span> 同胚于 <span class="math math-inline">$\mathbb{R}^4$</span> 但不光滑同胚于 <span class="math math-inline">$\mathbb{R}^4$</span>.</p>
 <h2>相关概念</h2>
 <ul>
 <li>有理结</li>

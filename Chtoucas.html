@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -520,90 +30,90 @@
 <article><section class="block" data-taxon=""><details open><summary id="Chtoucas"><header><h1><span class="taxon"></span>Chtouca 与整体 Langlands 参数 <a class="slug" href="./Chtoucas.html">[Chtoucas]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>本文是 <span class="link local"><a href="./VLafforgueCht.html" title="Chtoucas pour les groupes réductifs et paramétrisation de Langlands globale [VLafforgueCht]">V. Lafforgue 文章</a></span>的阅读笔记.</p>
 <h2>1. Hecke 叠</h2>
-<p>设 $X$ 为 $\mathbb F_q$ 上的不可约光滑射影曲线, $G$ 为约化群.</p>
-<p>设 $N\subset X$ 为有限点集, 定义 $\mathrm{Bun}_{G,N}$ 为 $X$ 上具有 “$N$ 级结构” 的 $G$-丛的<span class="link local"><a href="./模空间.html" title="模空间 [模空间]">模空间</a></span>. 所谓 “$N$ 级结构” (structure de niveau $N$) $(\mathcal G,\psi)$ 是指在 $N$ 上的平凡化 $\psi\colon \mathcal G|_N \simeq G|_N$.</p>
-<p>设 $I$ 为有限集, $(I_1,\cdots,I_k)$ 为 $I$ 的分划, 计顺序. 定义 <strong>Hecke 叠</strong>
-$$
+<p>设 <span class="math math-inline">$X$</span> 为 <span class="math math-inline">$\mathbb F_q$</span> 上的不可约光滑射影曲线, <span class="math math-inline">$G$</span> 为约化群.</p>
+<p>设 <span class="math math-inline">$N\subset X$</span> 为有限点集, 定义 <span class="math math-inline">$\mathrm{Bun}_{G,N}$</span> 为 <span class="math math-inline">$X$</span> 上具有 “<span class="math math-inline">$N$</span> 级结构” 的 <span class="math math-inline">$G$</span>-丛的<span class="link local"><a href="./模空间.html" title="模空间 [模空间]">模空间</a></span>. 所谓 “<span class="math math-inline">$N$</span> 级结构” (structure de niveau <span class="math math-inline">$N$</span>) <span class="math math-inline">$(\mathcal G,\psi)$</span> 是指在 <span class="math math-inline">$N$</span> 上的平凡化 <span class="math math-inline">$\psi\colon \mathcal G|_N \simeq G|_N$</span>.</p>
+<p>设 <span class="math math-inline">$I$</span> 为有限集, <span class="math math-inline">$(I_1,\cdots,I_k)$</span> 为 <span class="math math-inline">$I$</span> 的分划, 计顺序. 定义 <strong>Hecke 叠</strong>
+<span class="math math-display">$$
 \mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)}
-$$
+$$</span>
 为如下资料的分类叠:</p>
 <ul>
-<li>$x_i\in X\setminus N$ ($i\in I$);</li>
-<li>$(\mathcal G_0,\psi_0),\cdots,(\mathcal G_k,\psi_k) \in \mathrm{Bun}_{G,N}$;</li>
-<li>对 $j\in\{1,\cdots,k\}$, 同构 $\phi_j\colon \mathcal G_{j-1}|_{X\setminus \{x_i\colon i\in I_j\}} \simeq \mathcal G_{j}|_{X\setminus \{x_i\colon i\in I_j\}}$, 保持级结构.</li>
+<li><span class="math math-inline">$x_i\in X\setminus N$</span> (<span class="math math-inline">$i\in I$</span>);</li>
+<li><span class="math math-inline">$(\mathcal G_0,\psi_0),\cdots,(\mathcal G_k,\psi_k) \in \mathrm{Bun}_{G,N}$</span>;</li>
+<li>对 <span class="math math-inline">$j\in\{1,\cdots,k\}$</span>, 同构 <span class="math math-inline">$\phi_j\colon \mathcal G_{j-1}|_{X\setminus \{x_i\colon i\in I_j\}} \simeq \mathcal G_{j}|_{X\setminus \{x_i\colon i\in I_j\}}$</span>, 保持级结构.</li>
 </ul>
-<p>简言之, $\mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)}$ 的一个点对应着一个具有 $N$ 级结构的 $G$-丛经过一列调整, 每次调整 $I_j$ 个点处.</p>
-<p>当 $N = \varnothing$ 时在记号中将其省略.</p>
-<p>将 $(I_1,\cdots,I_k)$ 的某些相连片段合并, 相应地将调整过程的中间步骤遗忘, 可得遗忘映射
-$$
+<p>简言之, <span class="math math-inline">$\mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)}$</span> 的一个点对应着一个具有 <span class="math math-inline">$N$</span> 级结构的 <span class="math math-inline">$G$</span>-丛经过一列调整, 每次调整 <span class="math math-inline">$I_j$</span> 个点处.</p>
+<p>当 <span class="math math-inline">$N = \varnothing$</span> 时在记号中将其省略.</p>
+<p>将 <span class="math math-inline">$(I_1,\cdots,I_k)$</span> 的某些相连片段合并, 相应地将调整过程的中间步骤遗忘, 可得遗忘映射
+<span class="math math-display">$$
 \pi^{(I_1,\cdots,I_k)}_{(I'_1,\cdots,I'_{k'})}\colon \mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)} \to \mathrm{Hecke}_{N,I}^{(I'_1,\cdots,I'_{k'})}.
-$$
+$$</span>
 当然, 还有投影映射
-$$
+<span class="math math-display">$$
 p_0\colon \mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)} \to \mathrm{Bun}_{G,N}.
-$$</p>
-<p>定义 <strong>Beilinson–Drinfeld Grassmann 空间</strong> $\mathrm{Gr}_I^{(I_1,\cdots,I_k)}$ 为类似 $\mathrm{Hecke}_{I}^{(I_1,\cdots,I_k)}$ 的模空间, 但增加一个 $\mathcal G_k$ 的平凡化.</p>
-<p>当 $I$ 为单点集时, 记 $\mathrm{Gr}_I^{(I)}$ 为 $\mathrm{Gr}$. 这个空间在一点 $x\in X$ 处的纤维就是通常说的<span class="link local"><a href="./仿射Grassmann空间.html" title="仿射 Grassmann 空间 [仿射Grassmann空间]">仿射 Grassmann 空间</a></span>, 即 fpqc 商 $G(F_x)/G(\mathcal O_x)$.</p>
-<p>以 $\sum\infty x_i$ 表示各点 $x_i$ 的形式邻域的并. 考虑去心邻域 $\sum\infty x_i \setminus x_i$. 我们无需给出其定义, 只要求如下性质: 去心邻域上的同构 $\phi\colon \mathcal G \to \mathcal G'$ 相当于对 $G$ 的任意有限维表示 $V$ 给出一个态射 $V_{\mathcal G} \to V_{\mathcal G'}(N\sum x_i)$, 其中 $N$ 依赖于 $V$, 这些态射满足函子性, 且与张量积, 对偶相容.</p>
+$$</span></p>
+<p>定义 <strong>Beilinson–Drinfeld Grassmann 空间</strong> <span class="math math-inline">$\mathrm{Gr}_I^{(I_1,\cdots,I_k)}$</span> 为类似 <span class="math math-inline">$\mathrm{Hecke}_{I}^{(I_1,\cdots,I_k)}$</span> 的模空间, 但增加一个 <span class="math math-inline">$\mathcal G_k$</span> 的平凡化.</p>
+<p>当 <span class="math math-inline">$I$</span> 为单点集时, 记 <span class="math math-inline">$\mathrm{Gr}_I^{(I)}$</span> 为 <span class="math math-inline">$\mathrm{Gr}$</span>. 这个空间在一点 <span class="math math-inline">$x\in X$</span> 处的纤维就是通常说的<span class="link local"><a href="./仿射Grassmann空间.html" title="仿射 Grassmann 空间 [仿射Grassmann空间]">仿射 Grassmann 空间</a></span>, 即 fpqc 商 <span class="math math-inline">$G(F_x)/G(\mathcal O_x)$</span>.</p>
+<p>以 <span class="math math-inline">$\sum\infty x_i$</span> 表示各点 <span class="math math-inline">$x_i$</span> 的形式邻域的并. 考虑去心邻域 <span class="math math-inline">$\sum\infty x_i \setminus x_i$</span>. 我们无需给出其定义, 只要求如下性质: 去心邻域上的同构 <span class="math math-inline">$\phi\colon \mathcal G \to \mathcal G'$</span> 相当于对 <span class="math math-inline">$G$</span> 的任意有限维表示 <span class="math math-inline">$V$</span> 给出一个态射 <span class="math math-inline">$V_{\mathcal G} \to V_{\mathcal G'}(N\sum x_i)$</span>, 其中 <span class="math math-inline">$N$</span> 依赖于 <span class="math math-inline">$V$</span>, 这些态射满足函子性, 且与张量积, 对偶相容.</p>
 <blockquote>
-<p>注记. 这可视为 <span class="link local"><a href="./淡中对偶.html" title="淡中对偶 [淡中对偶]">Tannaka 重构</a></span>观念的应用; 形式圆盘 $\infty x_i$ 上的 $G$-丛等同于对称幺半函子 $\mathsf{Rep}(G)\to\mathsf{QCoh}(\infty x_i)$, 而 $G$-丛的同构等同于这种函子之间的自然变换; 去心形式圆盘 $\infty x_i\setminus x_i$ 上的拟凝聚层范畴 $\mathsf{QCoh}(\infty x_i\setminus x_i)$ 是 $\mathsf{QCoh}(\infty x_i)$ 的一个<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span> (将 $\mathcal O(D)$ 的截面变得可逆), 而局部化范畴中的态射可用原范畴中的态射 $V_{\mathcal G} \to V_{\mathcal G'}(N x_i)$ 计算.</p>
+<p>注记. 这可视为 <span class="link local"><a href="./淡中对偶.html" title="淡中对偶 [淡中对偶]">Tannaka 重构</a></span>观念的应用; 形式圆盘 <span class="math math-inline">$\infty x_i$</span> 上的 <span class="math math-inline">$G$</span>-丛等同于对称幺半函子 <span class="math math-inline">$\mathsf{Rep}(G)\to\mathsf{QCoh}(\infty x_i)$</span>, 而 <span class="math math-inline">$G$</span>-丛的同构等同于这种函子之间的自然变换; 去心形式圆盘 <span class="math math-inline">$\infty x_i\setminus x_i$</span> 上的拟凝聚层范畴 <span class="math math-inline">$\mathsf{QCoh}(\infty x_i\setminus x_i)$</span> 是 <span class="math math-inline">$\mathsf{QCoh}(\infty x_i)$</span> 的一个<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span> (将 <span class="math math-inline">$\mathcal O(D)$</span> 的截面变得可逆), 而局部化范畴中的态射可用原范畴中的态射 <span class="math math-inline">$V_{\mathcal G} \to V_{\mathcal G'}(N x_i)$</span> 计算.</p>
 </blockquote>
-<p>Beilinson–Drinfeld Grassmann 空间 $\mathrm{Gr}_I^{(I_1,\cdots,I_k)}$ 在 $(x_i)_{i\in I}$ 上的一个点是如下资料:</p>
+<p>Beilinson–Drinfeld Grassmann 空间 <span class="math math-inline">$\mathrm{Gr}_I^{(I_1,\cdots,I_k)}$</span> 在 <span class="math math-inline">$(x_i)_{i\in I}$</span> 上的一个点是如下资料:</p>
 <ul>
-<li>$\sum\infty x_i$ 上的 $G$-丛 $\mathcal G_0,\cdots,\mathcal G_k$,</li>
-<li>$\mathcal G_{j-i}$ 和 $\mathcal G_{j}$ 在 $(\sum\infty x_i) \setminus \{x_i\colon i\in I_j\}$ 上的同构 $\phi_j$,</li>
-<li>$\mathcal G_k$ 的平凡化 $\theta$.</li>
+<li><span class="math math-inline">$\sum\infty x_i$</span> 上的 <span class="math math-inline">$G$</span>-丛 <span class="math math-inline">$\mathcal G_0,\cdots,\mathcal G_k$</span>,</li>
+<li><span class="math math-inline">$\mathcal G_{j-i}$</span> 和 <span class="math math-inline">$\mathcal G_{j}$</span> 在 <span class="math math-inline">$(\sum\infty x_i) \setminus \{x_i\colon i\in I_j\}$</span> 上的同构 <span class="math math-inline">$\phi_j$</span>,</li>
+<li><span class="math math-inline">$\mathcal G_k$</span> 的平凡化 <span class="math math-inline">$\theta$</span>.</li>
 </ul>
-<p>直观: 由于加入了 $\mathcal G_k$ 的平凡化, 并且 $\mathcal G_k$ 和前面每个 $\mathcal G_i$ 在 $x_i$ 之外同构, 故 $\mathcal G_i$ 可以只保留 $x_i$ 的形式邻域上的部分.</p>
-<h2>2. $G$-Chtouca 的叠</h2>
-<p>设 $I$ 为有限集, $(I_1,\cdots,I_k)$ 是 $I$ 的分拆. 设 $N\subset X$ 为有限点集, 定义 $(X\setminus N)^I$ 上的叠
-$$
+<p>直观: 由于加入了 <span class="math math-inline">$\mathcal G_k$</span> 的平凡化, 并且 <span class="math math-inline">$\mathcal G_k$</span> 和前面每个 <span class="math math-inline">$\mathcal G_i$</span> 在 <span class="math math-inline">$x_i$</span> 之外同构, 故 <span class="math math-inline">$\mathcal G_i$</span> 可以只保留 <span class="math math-inline">$x_i$</span> 的形式邻域上的部分.</p>
+<h2>2. <span class="math math-inline">$G$</span>-Chtouca 的叠</h2>
+<p>设 <span class="math math-inline">$I$</span> 为有限集, <span class="math math-inline">$(I_1,\cdots,I_k)$</span> 是 <span class="math math-inline">$I$</span> 的分拆. 设 <span class="math math-inline">$N\subset X$</span> 为有限点集, 定义 <span class="math math-inline">$(X\setminus N)^I$</span> 上的叠
+<span class="math math-display">$$
 \mathrm{Cht}_{N,I}^{(I_1,\cdots,I_k)}
-$$
+$$</span>
 分类的资料为 Hecke 叠所分类的资料加上一个保持级结构的同构
-$$
+<span class="math math-display">$$
 \sigma\colon {^\tau\mathcal G_0} \overset{\sim}{\to} \mathcal G_k.
-$$
+$$</span>
 有遗忘映射
-$$
+<span class="math math-display">$$
 \gamma_{N,(I)}^{(I_1,\cdots,I_k)} \colon \mathrm{Cht}_{N,I}^{(I_1,\cdots,I_k)} \to \mathrm{Hecke}_{N,I}^{(I_1,\cdots,I_k)},
-$$
-忘掉同构 $\sigma$; 有投影映射
-$$
+$$</span>
+忘掉同构 <span class="math math-inline">$\sigma$</span>; 有投影映射
+<span class="math math-display">$$
 \mathfrak p_{N,I}^{(I_1,\cdots,I_k)}\colon \mathrm{Cht}_{N,I}^{(I_1,\cdots,I_k)} \to (X\setminus N)^I,
-$$
+$$</span>
 称为<strong>爪</strong> (les pattes).</p>
-<p>将 $(I_1,\cdots,I_k)$ 的某些相连片段合并, 相应地将 chtoucas 的中间步骤遗忘, 可得遗忘映射
-$$
+<p>将 <span class="math math-inline">$(I_1,\cdots,I_k)$</span> 的某些相连片段合并, 相应地将 chtoucas 的中间步骤遗忘, 可得遗忘映射
+<span class="math math-display">$$
 \pi^{(I_1,\cdots,I_k)}_{(I'_1,\cdots,I'_{k'})}\colon \mathrm{Cht}_{N,I}^{(I_1,\cdots,I_k)} \to \mathrm{Cht}_{N,I}^{(I'_1,\cdots,I'_{k'})}.
-$$</p>
+$$</span></p>
 <h2>4. 上同调的层</h2>
 <h3>4.2</h3>
 <p>定义
-$$
+<span class="math math-display">$$
 \begin{aligned}
 \mathcal H^{\leq\mu,E}_{N,I,\underline\omega} &amp;= R(\mathfrak p_{N,I}^{(I_1,\cdots,I_k),\leq \mu})_!
 (\mathcal F^{(I_1,\cdots,I_k)}_{N,I,\underline\omega,\Xi,E}|_{\mathrm{Cht}_{N,I,\underline\omega}^{(I_1,\cdots,I_k),\leq \mu}})\\
 &amp;\in D_c^b((X\setminus N)^I,E).
 \end{aligned}
-$$</p>
+$$</span></p>
 <h2>5. 创生与湮灭</h2>
 <h3>特化同态 (spécialisation)</h3>
-<p>$$
+<p><span class="math math-display">$$
 \mathfrak {sp}\colon 
-$$</p>
+$$</span></p>
 <p>有同构
-$$
+<span class="math math-display">$$
 \begin{aligned}
 \mathfrak {sp}^*\colon&amp; (\operatorname{colim}_\mu \mathcal H_{N,I,W}^{0,\leq\mu,E}|_{\Delta(\bar\eta)})^{\text{Hf}}
 \\
 \simeq\,&amp;(\operatorname{colim}_\mu \mathcal H_{N,I,W}^{0,\leq\mu,E}|_{\overline{\eta^I}})^{\text{Hf}}.
 \end{aligned}
-$$</p>
-<p>定义远足算子 $S_{I,W,x,\xi,(\gamma_i)_{i\in I}}$ 为如下复合:
-$$
+$$</span></p>
+<p>定义远足算子 <span class="math math-inline">$S_{I,W,x,\xi,(\gamma_i)_{i\in I}}$</span> 为如下复合:
+<span class="math math-display">$$
 S_{I,W,x,\xi,(\gamma_i)_{i\in I}} := C_\xi^\flat 
 (\mathfrak{sp}^*)^{-1}(\gamma_i)_{i\in I}\mathfrak {sp}^*
 C_\xi^\sharp.
-$$</p>
+$$</span></p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>讲稿, 笔记 <a class="slug" href="./notes.html">[notes]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>远足代数 <a class="slug" href="./远足代数.html">[远足代数]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

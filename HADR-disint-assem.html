@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,78 +19,79 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./HADR-1-ope.html'" title="HADR (1) 代数模式与算畴">« HADR (1) 代数模式与算畴</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
 
 <article><section class="block" data-taxon=""><details open><summary id="HADR-disint-assem"><header><h1><span class="taxon"></span>HADR - 拆解与汇编 <a class="slug" href="./HADR-disint-assem.html">[HADR-disint-assem]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>含幺算畴</h2>
-<p>设 $p\colon \mathcal O \to \Gamma$ 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 $f\colon \langle 1\rangle \to \langle n \rangle$, $\mathcal O$ 中居于 $f$ 上的态射可理解为 $n$ 元运算. 特别地, $n=1$ 时, 颜色范畴 $\mathcal O_{\langle 1 \rangle}$ 中的活性态射即是 $1$ 元运算.</p>
-<p>现在我们考虑一个更基本的对象, 即 $0$ 元运算. 它是 $\mathcal O$ 中居于 $\langle 1 \rangle \to \langle 0 \rangle$ 上的态射. 注意 $\mathcal O_{\langle 0 \rangle} = 1$, 我们记 $\mathcal O_{\langle 0 \rangle}$ 中唯一的对象为 $\varnothing$, 因为它的直观确实是 “$0$ 个颜色放在一起”.</p>
-<p><strong>定义</strong>. 若对任意 $X \in \mathcal O_{\langle 1 \rangle}$, $\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$, 换言之 $\varnothing$ 是 $\mathcal O$ 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 $\mathcal O$ 为<strong>含幺算畴</strong> (unital operad).</p>
+<p>设 <span class="math math-inline">$p\colon \mathcal O \to \Gamma$</span> 为算畴, 即代数模式的弱 Segal 纤维化. 考虑唯一的活性映射 <span class="math math-inline">$f\colon \langle 1\rangle \to \langle n \rangle$</span>, <span class="math math-inline">$\mathcal O$</span> 中居于 <span class="math math-inline">$f$</span> 上的态射可理解为 <span class="math math-inline">$n$</span> 元运算. 特别地, <span class="math math-inline">$n=1$</span> 时, 颜色范畴 <span class="math math-inline">$\mathcal O_{\langle 1 \rangle}$</span> 中的活性态射即是 <span class="math math-inline">$1$</span> 元运算.</p>
+<p>现在我们考虑一个更基本的对象, 即 <span class="math math-inline">$0$</span> 元运算. 它是 <span class="math math-inline">$\mathcal O$</span> 中居于 <span class="math math-inline">$\langle 1 \rangle \to \langle 0 \rangle$</span> 上的态射. 注意 <span class="math math-inline">$\mathcal O_{\langle 0 \rangle} = 1$</span>, 我们记 <span class="math math-inline">$\mathcal O_{\langle 0 \rangle}$</span> 中唯一的对象为 <span class="math math-inline">$\varnothing$</span>, 因为它的直观确实是 “<span class="math math-inline">$0$</span> 个颜色放在一起”.</p>
+<p><strong>定义</strong>. 若对任意 <span class="math math-inline">$X \in \mathcal O_{\langle 1 \rangle}$</span>, <span class="math math-inline">$\operatorname{Hom}_{\mathcal O}(X,\varnothing) = 1$</span>, 换言之 <span class="math math-inline">$\varnothing$</span> 是 <span class="math math-inline">$\mathcal O$</span> 的<span class="link local"><a href="./零对象.html" title="零对象 [零对象]">零对象</a></span>, 则称 <span class="math math-inline">$\mathcal O$</span> 为<strong>含幺算畴</strong> (unital operad).</p>
 <p><strong>例</strong>.</p>
 <ul>
-<li>$\Gamma$ 自身是含幺算畴, 因为 $\langle 0\rangle = \varnothing$ 是零对象.</li>
-<li>$\mathbb E_0$ 是含幺算畴, 但 $\mathsf{Triv}$ 不是含幺算畴. 注意 $\mathbb E_0$ 中存在唯一的态射 $\langle 1\rangle\to\langle 0 \rangle = \varnothing$, 代表 $0$ 元运算 “取基点”, 而平凡算畴 $\mathsf{Triv}$ 中不存在这个态射.</li>
+<li><span class="math math-inline">$\Gamma$</span> 自身是含幺算畴, 因为 <span class="math math-inline">$\langle 0\rangle = \varnothing$</span> 是零对象.</li>
+<li><span class="math math-inline">$\mathbb E_0$</span> 是含幺算畴, 但 <span class="math math-inline">$\mathsf{Triv}$</span> 不是含幺算畴. 注意 <span class="math math-inline">$\mathbb E_0$</span> 中存在唯一的态射 <span class="math math-inline">$\langle 1\rangle\to\langle 0 \rangle = \varnothing$</span>, 代表 <span class="math math-inline">$0$</span> 元运算 “取基点”, 而平凡算畴 <span class="math math-inline">$\mathsf{Triv}$</span> 中不存在这个态射.</li>
 </ul>
 <h3>不含幺算畴</h3>
-<p>考虑<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span> $\Gamma_{\mathrm{nu}}\subset\Gamma$, 一个态射 $\langle n \rangle \to \langle m \rangle$ 属于 $\Gamma_{\mathrm{nu}}$ 当且仅当其对每个 $i\in\{1,\cdots,n\}$ 指定一个<strong>非空</strong>子集 $S_i\subset\{1,\cdots,m\}$.</p>
-<p>注意 $\Gamma_{\mathrm{nu}} \simeq \mathsf{Surj}^{\mathrm{op}}$ 为有限集与满射构成的范畴的反范畴.</p>
-<p>对任意算畴 $\mathcal O \to \Gamma$, 定义其<strong>去幺化</strong>为代数模式
-$$
+<p>考虑<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span> <span class="math math-inline">$\Gamma_{\mathrm{nu}}\subset\Gamma$</span>, 一个态射 <span class="math math-inline">$\langle n \rangle \to \langle m \rangle$</span> 属于 <span class="math math-inline">$\Gamma_{\mathrm{nu}}$</span> 当且仅当其对每个 <span class="math math-inline">$i\in\{1,\cdots,n\}$</span> 指定一个<strong>非空</strong>子集 <span class="math math-inline">$S_i\subset\{1,\cdots,m\}$</span>.</p>
+<p>注意 <span class="math math-inline">$\Gamma_{\mathrm{nu}} \simeq \mathsf{Surj}^{\mathrm{op}}$</span> 为有限集与满射构成的范畴的反范畴.</p>
+<p>对任意算畴 <span class="math math-inline">$\mathcal O \to \Gamma$</span>, 定义其<strong>去幺化</strong>为代数模式
+<span class="math math-display">$$
 \mathcal O_{\mathrm{nu}} = \mathcal O \times_{\Gamma} \Gamma_{\mathrm{nu}}.
-$$
+$$</span>
 注意</p>
 <ul>
-<li>$\mathcal O_{\mathrm{nu}}$ 的对象, 基本对象和惰性映射都原封不动地继承自 $\mathcal O$.</li>
-<li>$\mathcal O_{\mathrm{nu}}$ 中被去掉的态射是 $\mathcal O$ 中将某些颜色变为空的态射.</li>
-<li>$\mathcal O_{\mathrm{nu}}\to\Gamma$ 仍为弱 Segal 纤维化, 即 $\mathcal O_{\mathrm{nu}}$ 仍为算畴.</li>
+<li><span class="math math-inline">$\mathcal O_{\mathrm{nu}}$</span> 的对象, 基本对象和惰性映射都原封不动地继承自 <span class="math math-inline">$\mathcal O$</span>.</li>
+<li><span class="math math-inline">$\mathcal O_{\mathrm{nu}}$</span> 中被去掉的态射是 <span class="math math-inline">$\mathcal O$</span> 中将某些颜色变为空的态射.</li>
+<li><span class="math math-inline">$\mathcal O_{\mathrm{nu}}\to\Gamma$</span> 仍为弱 Segal 纤维化, 即 <span class="math math-inline">$\mathcal O_{\mathrm{nu}}$</span> 仍为算畴.</li>
 </ul>
 <h3>幺化</h3>
 <p>todo</p>
 <h2>广义算畴</h2>
-<p>考虑代数模式 $\Gamma^{\natural}$, 其基本对象为 $\langle 0 \rangle,\langle 1\rangle$.</p>
-<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 $\Gamma^{\natural}$ 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
+<p>考虑代数模式 <span class="math math-inline">$\Gamma^{\natural}$</span>, 其基本对象为 <span class="math math-inline">$\langle 0 \rangle,\langle 1\rangle$</span>.</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.2.1). 称 <span class="math math-inline">$\Gamma^{\natural}$</span> 上的<span class="link local"><a href="./弱Segal纤维化.html" title="弱 Segal 纤维化 (代数体) [弱Segal纤维化]">弱 Segal 纤维化</a></span>为<strong>广义算畴</strong> (generalized operad). 展开定义, 它包含如下资料:</p>
 <ul>
-<li>函子 $q\colon \mathcal O\to\Gamma$, 具有惰性映射的水平 (Cartesian) 提升;</li>
-<li>$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$ 是等价;</li>
-<li>对每个 $X\in\mathcal O_{\langle m \rangle}$, $X$ 都是其中基本对象 (即每个 $g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$ 与 $g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$ 的水平提升 $g^*X\to X$) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]">$q$-余极限</a></span>.</li>
+<li>函子 <span class="math math-inline">$q\colon \mathcal O\to\Gamma$</span>, 具有惰性映射的水平 (Cartesian) 提升;</li>
+<li><span class="math math-inline">$\mathcal O_{\langle n \rangle} \to \mathcal O_{\langle 1 \rangle}\times_{\mathcal O_{\langle 0\rangle}}\cdots\times_{\mathcal O_{\langle 0\rangle}}\mathcal O_{\langle 1 \rangle}$</span> 是等价;</li>
+<li>对每个 <span class="math math-inline">$X\in\mathcal O_{\langle m \rangle}$</span>, <span class="math math-inline">$X$</span> 都是其中基本对象 (即每个 <span class="math math-inline">$g\colon \langle 0\rangle\rightarrowtail\langle m \rangle$</span> 与 <span class="math math-inline">$g\colon \langle 1\rangle\rightarrowtail\langle m \rangle$</span> 的水平提升 <span class="math math-inline">$g^*X\to X$</span>) 的 <span class="link local"><a href="./相对极限.html" title="相对 (余) 极限 [相对极限]"><span class="math math-inline">$q$</span>-余极限</a></span>.</li>
 </ul>
-<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 $\mathcal C$ 为 $\langle 0 \rangle$ 上纤维的广义算畴可理解为 $\mathcal C$ 参数化的一族算畴.</p>
-<p><strong>命题</strong>. 对于范畴 $\mathcal C$, 以下两种资料互相等价.</p>
+<p>下面的命题告诉我们, 广义算畴相比于算畴本质上没有新东西, 以范畴 <span class="math math-inline">$\mathcal C$</span> 为 <span class="math math-inline">$\langle 0 \rangle$</span> 上纤维的广义算畴可理解为 <span class="math math-inline">$\mathcal C$</span> 参数化的一族算畴.</p>
+<p><strong>命题</strong>. 对于范畴 <span class="math math-inline">$\mathcal C$</span>, 以下两种资料互相等价.</p>
 <ol>
-<li>广义算畴 $\mathcal O\to\Gamma^{\natural}$, 满足 $\mathcal O_{\langle 0\rangle}\simeq\mathcal C$.</li>
-<li><strong>$\mathcal C$-族算畴</strong>, 即函子 $p\colon \mathcal O\to\mathcal C\times\Gamma$, 满足以下条件:</li>
+<li>广义算畴 <span class="math math-inline">$\mathcal O\to\Gamma^{\natural}$</span>, 满足 <span class="math math-inline">$\mathcal O_{\langle 0\rangle}\simeq\mathcal C$</span>.</li>
+<li><strong><span class="math math-inline">$\mathcal C$</span>-族算畴</strong>, 即函子 <span class="math math-inline">$p\colon \mathcal O\to\mathcal C\times\Gamma$</span>, 满足以下条件:</li>
 </ol>
 <ul>
-<li>对任意 $c\in\mathcal C$, 纤维 $\mathcal O_c\to\Gamma$ 为算畴;</li>
-<li>对于 $(c,\langle m\rangle)\in\mathcal C\times\Gamma$, $X\in\mathcal O_{c,\langle m\rangle}$, $\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$, 存在 $X$ 沿 $\alpha$ 的 $p$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\bar\alpha\colon Y\to X$.</li>
-<li>对于 $X\in\mathcal O_{c,\langle m \rangle}$, 所有映射 $\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$ 的水平提升 $X_i\to X$ 构成 $p$-余极限.</li>
+<li>对任意 <span class="math math-inline">$c\in\mathcal C$</span>, 纤维 <span class="math math-inline">$\mathcal O_c\to\Gamma$</span> 为算畴;</li>
+<li>对于 <span class="math math-inline">$(c,\langle m\rangle)\in\mathcal C\times\Gamma$</span>, <span class="math math-inline">$X\in\mathcal O_{c,\langle m\rangle}$</span>, <span class="math math-inline">$\alpha\colon \langle n \rangle\rightarrowtail\langle m\rangle$</span>, 存在 <span class="math math-inline">$X$</span> 沿 <span class="math math-inline">$\alpha$</span> 的 <span class="math math-inline">$p$</span>-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 <span class="math math-inline">$\bar\alpha\colon Y\to X$</span>.</li>
+<li>对于 <span class="math math-inline">$X\in\mathcal O_{c,\langle m \rangle}$</span>, 所有映射 <span class="math math-inline">$\rho_i\colon \langle 1\rangle\rightarrowtail \langle m \rangle$</span> 的水平提升 <span class="math math-inline">$X_i\to X$</span> 构成 <span class="math math-inline">$p$</span>-余极限.</li>
 </ul>
 <h2>汇编</h2>
 <p>广义算畴的<strong>汇编</strong> (assembly) 是其自由变成的算畴, 即子范畴含入
-$$
+<span class="math math-display">$$
 \mathsf{WSegFib}_{\Gamma}\to\mathsf{WSegFib}_{\Gamma^\natural}
-$$
+$$</span>
 的<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">左伴随</a></span>.</p>
 <h2>近似</h2>
-<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 $p\colon \mathcal O \to \Gamma$ 为算畴, $f\colon \mathcal C \to \mathcal O$ 为函子, 若以下条件同时成立, 则称 $f$ 为算畴的<strong>近似</strong> (approximation):</p>
+<p><strong>定义</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 2.3.3.6). 设 <span class="math math-inline">$p\colon \mathcal O \to \Gamma$</span> 为算畴, <span class="math math-inline">$f\colon \mathcal C \to \mathcal O$</span> 为函子, 若以下条件同时成立, 则称 <span class="math math-inline">$f$</span> 为算畴的<strong>近似</strong> (approximation):</p>
 <ul>
-<li>(惰性提升) 记 $p' = p \circ f$, 对任意 $X\in\mathcal C$, 记 $p'(X) = \langle n \rangle$, 存在 $X$ 沿 $\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$ 的 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 $\alpha_i\colon X_i \to X$, 且 $f(\alpha_i)$ 为 $\mathcal O$ 中的惰性映射;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在 $p'$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升 $X\to \widetilde Y$.</li>
-<li>(2’) 对任意 $X\in\mathcal C$ 与任意态射 $f(X)\to Y$, 存在唯一的分解 $X\to X'$, $f(X')\rightarrowtail Y$. todo</li>
+<li>(惰性提升) 记 <span class="math math-inline">$p' = p \circ f$</span>, 对任意 <span class="math math-inline">$X\in\mathcal C$</span>, 记 <span class="math math-inline">$p'(X) = \langle n \rangle$</span>, 存在 <span class="math math-inline">$X$</span> 沿 <span class="math math-inline">$\rho_i\colon \langle 1 \rangle \rightarrowtail \langle n \rangle$</span> 的 <span class="math math-inline">$p'$</span>-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升 <span class="math math-inline">$\alpha_i\colon X_i \to X$</span>, 且 <span class="math math-inline">$f(\alpha_i)$</span> 为 <span class="math math-inline">$\mathcal O$</span> 中的惰性映射;</li>
+<li>(活性提升) 对任意 <span class="math math-inline">$X\in\mathcal C$</span> 与活性映射 <span class="math math-inline">$f(X)\leadsto Y$</span>, 存在 <span class="math math-inline">$p'$</span>-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升 <span class="math math-inline">$X\to \widetilde Y$</span>.</li>
+<li>(2’) 对任意 <span class="math math-inline">$X\in\mathcal C$</span> 与任意态射 <span class="math math-inline">$f(X)\to Y$</span>, 存在唯一的分解 <span class="math math-inline">$X\to X'$</span>, <span class="math math-inline">$f(X')\rightarrowtail Y$</span>. todo</li>
 </ul>
 <p>上述概念似乎有如下的推广 (如下条件是 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 定义 6.1 与定义 7.2 的合取), 但我还没有确认.</p>
-<p><strong>定义</strong> (草稿). 设 $\mathcal O$ 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, $f\colon \mathcal C \to \mathcal O$ 为函子. 若以下条件同时成立, 则称 $f$ 为代数模式的<strong>近似</strong> (approximation):</p>
+<p><strong>定义</strong> (草稿). 设 <span class="math math-inline">$\mathcal O$</span> 为<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>, <span class="math math-inline">$f\colon \mathcal C \to \mathcal O$</span> 为函子. 若以下条件同时成立, 则称 <span class="math math-inline">$f$</span> 为代数模式的<strong>近似</strong> (approximation):</p>
 <ul>
-<li>(惰性提升) 对任意 $X\in\mathcal C$ 与基本对象到 $f(X)$ 的惰性映射 $E\rightarrowtail f(X)$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升;</li>
-<li>(活性提升) 对任意 $X\in\mathcal C$ 与活性映射 $f(X)\leadsto Y$, 存在唯一的 $f$-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升.</li>
+<li>(惰性提升) 对任意 <span class="math math-inline">$X\in\mathcal C$</span> 与基本对象到 <span class="math math-inline">$f(X)$</span> 的惰性映射 <span class="math math-inline">$E\rightarrowtail f(X)$</span>, 存在唯一的 <span class="math math-inline">$f$</span>-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">拉回</a></span>提升;</li>
+<li>(活性提升) 对任意 <span class="math math-inline">$X\in\mathcal C$</span> 与活性映射 <span class="math math-inline">$f(X)\leadsto Y$</span>, 存在唯一的 <span class="math math-inline">$f$</span>-<span class="link local"><a href="./推前.html" title="推前, 拉回 (纤维范畴) [推前]">推前</a></span>提升.</li>
 </ul>
-<p>注意此时 $\mathcal P$ 上带有诱导的代数模式结构: 基本对象为 $f^{-1}(\mathcal O_{\mathrm{el}})$, 活性映射和惰性映射为 $(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$.</p>
-<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). $\gamma\colon \Delta \to \mathsf{Assoc}$ 是近似.</p>
+<p>注意此时 <span class="math math-inline">$\mathcal P$</span> 上带有诱导的代数模式结构: 基本对象为 <span class="math math-inline">$f^{-1}(\mathcal O_{\mathrm{el}})$</span>, 活性映射和惰性映射为 <span class="math math-inline">$(f^{-1}(\mathcal O_{\mathrm{act}}),f^{-1}(\mathcal O_{\mathrm{int}}))$</span>.</p>
+<p><strong>例</strong> (<span class="link local"><a href="./LurieHA.html" title="Higher Algebra [LurieHA]">Lurie HA</a></span>, 4.1.2.11). <span class="math math-inline">$\gamma\colon \Delta \to \mathsf{Assoc}$</span> 是近似.</p>
 <p>算畴近似的主要作用是在代数范畴之间给出等价.</p>
-<p><strong>命题</strong>. 设 $f\colon \mathcal C\to\mathcal O$ 是算畴的近似, todo</p>
+<p><strong>命题</strong>. 设 <span class="math math-inline">$f\colon \mathcal C\to\mathcal O$</span> 是算畴的近似, todo</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>HADR - 凝聚算畴 <a class="slug" href="./HADR-coh-ope.html">[HADR-coh-ope]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

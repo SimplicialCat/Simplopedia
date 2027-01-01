@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./SDG-notes.html'" title="综合微分几何讲稿">« 综合微分几何讲稿</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -524,103 +34,103 @@
 </blockquote>
 <p>本文的前置知识是基础的微积分.</p>
 <h2>直线的结构</h2>
-<p>综合微分几何的基础是直线 $R$. $R$ 上的点也称为数, 数可以相加减, 相乘, 但不一定可以相除. 使用 $R$ 这个字母是为了让人联想起经典几何中使用的实数域 $\mathbb{R}$. 之所以不规定数可以相除, 是因为我们希望 $R$ 中存在这样一些元素, 它不是 $0$, 但它的平方等于 $0$. 这就是所谓无穷小.</p>
+<p>综合微分几何的基础是直线 <span class="math math-inline">$R$</span>. <span class="math math-inline">$R$</span> 上的点也称为数, 数可以相加减, 相乘, 但不一定可以相除. 使用 <span class="math math-inline">$R$</span> 这个字母是为了让人联想起经典几何中使用的实数域 <span class="math math-inline">$\mathbb{R}$</span>. 之所以不规定数可以相除, 是因为我们希望 <span class="math math-inline">$R$</span> 中存在这样一些元素, 它不是 <span class="math math-inline">$0$</span>, 但它的平方等于 <span class="math math-inline">$0$</span>. 这就是所谓无穷小.</p>
 <blockquote>
-<p>初学者可以跳过这段评注 (下面我们将省略这句话). $R$ 是一个意象 (topos) $\mathcal E$ 中的环对象. 意象是一种性质类似于集合范畴的范畴, 其中有一种内语言 (internal language) 使得我们可以 “假装” 所谈论的对象是集合, 而态射是集合的映射. 综合微分几何从头到尾都使用这种语言. 特别地, 我们可以 “假装” $R$ 是一个普通的环. 另外, 以下我们将用 “空间” (甚至 “集合”) 来指 $\mathcal E$ 的对象, “(光滑) 映射” 指 $\mathcal E$ 的态射.</p>
+<p>初学者可以跳过这段评注 (下面我们将省略这句话). <span class="math math-inline">$R$</span> 是一个意象 (topos) <span class="math math-inline">$\mathcal E$</span> 中的环对象. 意象是一种性质类似于集合范畴的范畴, 其中有一种内语言 (internal language) 使得我们可以 “假装” 所谈论的对象是集合, 而态射是集合的映射. 综合微分几何从头到尾都使用这种语言. 特别地, 我们可以 “假装” <span class="math math-inline">$R$</span> 是一个普通的环. 另外, 以下我们将用 “空间” (甚至 “集合”) 来指 <span class="math math-inline">$\mathcal E$</span> 的对象, “(光滑) 映射” 指 <span class="math math-inline">$\mathcal E$</span> 的态射.</p>
 </blockquote>
-<p>综合微分几何一个重要的对象是 “原点的无穷小邻域” $D$. 定义
-$$
+<p>综合微分几何一个重要的对象是 “原点的无穷小邻域” <span class="math math-inline">$D$</span>. 定义
+<span class="math math-display">$$
 D = \{x \in R \colon x^2 = 0\}.
-$$
-$D$ 中的元素是那些 “如此小以至于其平方等于零” 的数.</p>
-<p>由定义, $D$ 有如下的性质.</p>
+$$</span>
+<span class="math math-inline">$D$</span> 中的元素是那些 “如此小以至于其平方等于零” 的数.</p>
+<p>由定义, <span class="math math-inline">$D$</span> 有如下的性质.</p>
 <ul>
-<li>$D$ 关于数乘封闭: 对任意 $d\in D$, $x\in R$, 有 $d\cdot x \in D$.</li>
-<li>$D$ 关于加法不封闭: 对于 $d_1,d_2\in D$, $d_1+d_2$ 落在 $D$ 中当且仅当 $d_1d_2 = 0$.</li>
+<li><span class="math math-inline">$D$</span> 关于数乘封闭: 对任意 <span class="math math-inline">$d\in D$</span>, <span class="math math-inline">$x\in R$</span>, 有 <span class="math math-inline">$d\cdot x \in D$</span>.</li>
+<li><span class="math math-inline">$D$</span> 关于加法不封闭: 对于 <span class="math math-inline">$d_1,d_2\in D$</span>, <span class="math math-inline">$d_1+d_2$</span> 落在 <span class="math math-inline">$D$</span> 中当且仅当 <span class="math math-inline">$d_1d_2 = 0$</span>.</li>
 </ul>
 <blockquote>
-<p>$D$ 的定义式的实际含义如下. 由环对象的定义我们有乘法映射 $\mu \colon R\times R \to R$ 与 “零元” $0_R \colon 1 \to R$. 记 $\Delta \colon R \to R \times R$ 为对角映射. 考虑映射 $0 = 0_R \circ 1$ 以及平方映射 $(-)^2 = \mu \circ \Delta$. $D$ 是两个映射 $0$ 与 $(-)^2$ 的等化子 (equalizer). 另外, 借用代数几何的语言, 我们可将之记为 “仿射 $R$-概形” $\operatorname{spec}_R(R[x]/(x^2))$.</p>
+<p><span class="math math-inline">$D$</span> 的定义式的实际含义如下. 由环对象的定义我们有乘法映射 <span class="math math-inline">$\mu \colon R\times R \to R$</span> 与 “零元” <span class="math math-inline">$0_R \colon 1 \to R$</span>. 记 <span class="math math-inline">$\Delta \colon R \to R \times R$</span> 为对角映射. 考虑映射 <span class="math math-inline">$0 = 0_R \circ 1$</span> 以及平方映射 <span class="math math-inline">$(-)^2 = \mu \circ \Delta$</span>. <span class="math math-inline">$D$</span> 是两个映射 <span class="math math-inline">$0$</span> 与 <span class="math math-inline">$(-)^2$</span> 的等化子 (equalizer). 另外, 借用代数几何的语言, 我们可将之记为 “仿射 <span class="math math-inline">$R$</span>-概形” <span class="math math-inline">$\operatorname{spec}_R(R[x]/(x^2))$</span>.</p>
 </blockquote>
-<p>对于一条曲线, 当我们观察它很小的局部, 它近乎是一条直线. 对于一个函数, 当我们观察它在无穷小邻域 $D$ 上的行为, 它近乎是线性函数. 我们需要一条公理来表达这种直观.</p>
-<p><strong>公理</strong> (Kock–Lawvere). 对任意映射 $f \colon D \to R$, 存在唯一的 $a,b \in R$, 使得
-$$
+<p>对于一条曲线, 当我们观察它很小的局部, 它近乎是一条直线. 对于一个函数, 当我们观察它在无穷小邻域 <span class="math math-inline">$D$</span> 上的行为, 它近乎是线性函数. 我们需要一条公理来表达这种直观.</p>
+<p><strong>公理</strong> (Kock–Lawvere). 对任意映射 <span class="math math-inline">$f \colon D \to R$</span>, 存在唯一的 <span class="math math-inline">$a,b \in R$</span>, 使得
+<span class="math math-display">$$
 f(d) = a + d \cdot b,\quad \forall d\in D.
-$$</p>
-<p>换言之, $D$ 是如此之小, 以至于 $D$ 到 $R$ 的任何映射都是一次函数; 换言之, 可延拓为 $R$ 到 $R$ 的一次函数. 后面我们将简记这条公理为 K-L 公理.</p>
-<p>如下的例子或许可帮助理解 $D$ 的形状.</p>
-<p><strong>例</strong>. 平面 $R^2$ 上的直线 $y=0$ 与圆 $x^2 + (y-1)^2 = 1$ 的交集是 $D$. 这是因为将 $y=0$ 代入圆的方程, 就得到 $x^2 + 1 = 1$, 也即 $x^2 = 0$. 直观上, 直线与圆相切, 两者在相切处共有一条无穷小的线段. 更一般地, 任意两条相切的曲线都共有一条形如 $D$ 的无穷小线段, 这便是两条曲线共同的切向量.</p>
+$$</span></p>
+<p>换言之, <span class="math math-inline">$D$</span> 是如此之小, 以至于 <span class="math math-inline">$D$</span> 到 <span class="math math-inline">$R$</span> 的任何映射都是一次函数; 换言之, 可延拓为 <span class="math math-inline">$R$</span> 到 <span class="math math-inline">$R$</span> 的一次函数. 后面我们将简记这条公理为 K-L 公理.</p>
+<p>如下的例子或许可帮助理解 <span class="math math-inline">$D$</span> 的形状.</p>
+<p><strong>例</strong>. 平面 <span class="math math-inline">$R^2$</span> 上的直线 <span class="math math-inline">$y=0$</span> 与圆 <span class="math math-inline">$x^2 + (y-1)^2 = 1$</span> 的交集是 <span class="math math-inline">$D$</span>. 这是因为将 <span class="math math-inline">$y=0$</span> 代入圆的方程, 就得到 <span class="math math-inline">$x^2 + 1 = 1$</span>, 也即 <span class="math math-inline">$x^2 = 0$</span>. 直观上, 直线与圆相切, 两者在相切处共有一条无穷小的线段. 更一般地, 任意两条相切的曲线都共有一条形如 <span class="math math-inline">$D$</span> 的无穷小线段, 这便是两条曲线共同的切向量.</p>
 <p>K-L 公理可理解为一阶 Taylor 公式.</p>
-<p><strong>定理</strong> (一阶 Taylor 公式). 对任意映射 $f \colon R \to R$, 存在映射 $f' \colon R \to R$ 满足
-$$
+<p><strong>定理</strong> (一阶 Taylor 公式). 对任意映射 <span class="math math-inline">$f \colon R \to R$</span>, 存在映射 <span class="math math-inline">$f' \colon R \to R$</span> 满足
+<span class="math math-display">$$
 f(x+d) = f(x) + d \cdot f'(x),\quad \forall x\in R\,\forall d\in D.
-$$
-称 $f'$ 为 $f$ 的导函数. 我们发现, “任何函数都是可导的”, 而且可以归纳地定义 $k$ 阶导数 $f^{(k)}(x)$.</p>
+$$</span>
+称 <span class="math math-inline">$f'$</span> 为 <span class="math math-inline">$f$</span> 的导函数. 我们发现, “任何函数都是可导的”, 而且可以归纳地定义 <span class="math math-inline">$k$</span> 阶导数 <span class="math math-inline">$f^{(k)}(x)$</span>.</p>
 <blockquote>
-<p>成熟的读者可能感到逻辑上的不适. 这是因为, 为了研究综合微分几何, 我们采用一种没有排中律的直觉主义逻辑, 即意象 $\mathcal{E}$ 的内语言. 本文并非逻辑完整的, 但读者可考虑如下的例子来体会. 假若排中律成立, 我们就可以定义显然不可导的函数 $f(x) = \begin{cases} 1 &amp; x = 0\\0 &amp; x\neq 0 \end{cases}$, 而且存在 $d_0 \in D$ 使得 $d_0 \neq 0$, 那么 $0 = f(d_0) = f(0) + d_0 f'(0) = 1 + d_0$, 这导致 $1=0$.</p>
+<p>成熟的读者可能感到逻辑上的不适. 这是因为, 为了研究综合微分几何, 我们采用一种没有排中律的直觉主义逻辑, 即意象 <span class="math math-inline">$\mathcal{E}$</span> 的内语言. 本文并非逻辑完整的, 但读者可考虑如下的例子来体会. 假若排中律成立, 我们就可以定义显然不可导的函数 <span class="math math-inline">$f(x) = \begin{cases} 1 &amp; x = 0\\0 &amp; x\neq 0 \end{cases}$</span>, 而且存在 <span class="math math-inline">$d_0 \in D$</span> 使得 <span class="math math-inline">$d_0 \neq 0$</span>, 那么 <span class="math math-inline">$0 = f(d_0) = f(0) + d_0 f'(0) = 1 + d_0$</span>, 这导致 <span class="math math-inline">$1=0$</span>.</p>
 </blockquote>
-<p><strong>定理</strong> (Leibniz 法则). 对任意映射 $f,g \colon R \to R$, $(fg)' = f'g + fg'$.</p>
-<p>这是因为对任意 $d\in D$,
-$$
+<p><strong>定理</strong> (Leibniz 法则). 对任意映射 <span class="math math-inline">$f,g \colon R \to R$</span>, <span class="math math-inline">$(fg)' = f'g + fg'$</span>.</p>
+<p>这是因为对任意 <span class="math math-inline">$d\in D$</span>,
+<span class="math math-display">$$
 \begin{aligned}
     &amp;f(x+d)g(x+d)\\
     &amp;= (f(x) + d\cdot f'(x))
     (g(x) + d\cdot g'(x))\\
     &amp;=f(x)g(x) + d\cdot (f'(x)g(x) + f(x)g'(x)).
 \end{aligned}
-$$
-(注意由于 $d^2 = 0$, 二阶项消失了.)</p>
+$$</span>
+(注意由于 <span class="math math-inline">$d^2 = 0$</span>, 二阶项消失了.)</p>
 <p>高阶 Taylor 公式需要高阶无穷小邻域. 定义
-$$
+<span class="math math-display">$$
 D_k = \{ x \in R \colon x^{k+1} = 0 \}.
-$$</p>
+$$</span></p>
 <blockquote>
-<p>类似地, $D_k = \operatorname{spec}_R(R[x]/(x^{k+1}))$.</p>
+<p>类似地, <span class="math math-inline">$D_k = \operatorname{spec}_R(R[x]/(x^{k+1}))$</span>.</p>
 </blockquote>
-<p>很明显我们有包含关系 $\{0\} \subset D \subset D_2 \subset D_3 \subset\cdots$. 直观上, 更大的无穷小邻域能够体现更高阶 Taylor 展开的信息. 为了表达这种直观, 我们需要配套的公理.</p>
-<p><strong>公理</strong>. 对任意映射 $f \colon D_k \to R$, 存在唯一的 $a_0, \cdots, a_k \in R$ 使得
-$$
+<p>很明显我们有包含关系 <span class="math math-inline">$\{0\} \subset D \subset D_2 \subset D_3 \subset\cdots$</span>. 直观上, 更大的无穷小邻域能够体现更高阶 Taylor 展开的信息. 为了表达这种直观, 我们需要配套的公理.</p>
+<p><strong>公理</strong>. 对任意映射 <span class="math math-inline">$f \colon D_k \to R$</span>, 存在唯一的 <span class="math math-inline">$a_0, \cdots, a_k \in R$</span> 使得
+<span class="math math-display">$$
 f(x) = a_0 + a_1 d + \cdots + a_k d^k,\quad \forall d\in D_k.
-$$</p>
-<p>换言之, $D_k$ 到 $R$ 的映射可唯一地延拓为 $R$ 上不超过 $k$ 次的多项式映射.</p>
-<p><strong>定理</strong> (Taylor 公式). 对任意映射 $f \colon R \to R$,
-$$
+$$</span></p>
+<p>换言之, <span class="math math-inline">$D_k$</span> 到 <span class="math math-inline">$R$</span> 的映射可唯一地延拓为 <span class="math math-inline">$R$</span> 上不超过 <span class="math math-inline">$k$</span> 次的多项式映射.</p>
+<p><strong>定理</strong> (Taylor 公式). 对任意映射 <span class="math math-inline">$f \colon R \to R$</span>,
+<span class="math math-display">$$
 f(x+\delta) = f(x)+\delta f'(x)+\cdots+ \frac{\delta^k}{k!}f^{(k)}(x),\,\forall \delta\in D_k.
-$$</p>
-<p>讨论完了一元微分学, 我们进入二元微分学. 对任意函数 $f \colon R^2 \to R$, 如下定义 $\dfrac{\partial f}{\partial x_1}$: 对 $d\in D$,
-$$
+$$</span></p>
+<p>讨论完了一元微分学, 我们进入二元微分学. 对任意函数 <span class="math math-inline">$f \colon R^2 \to R$</span>, 如下定义 <span class="math math-inline">$\dfrac{\partial f}{\partial x_1}$</span>: 对 <span class="math math-inline">$d\in D$</span>,
+<span class="math math-display">$$
 f(x_1+d,x_2) = f(x_1,x_2) + d\cdot \frac{\partial f}{\partial x_1}(x_1,x_2)
-$$
-若 $f$ 仅在一个区域 $U \subset R^2$ 上定义, 那么 $\dfrac{\partial f}{\partial x_1}$ 的定义域是 $\{(x_1,x_2) \colon (x_1+d,x_2)\in U\,\forall d\in D\}$.</p>
-<p>对两个量 $d_1,d_2 \in D$,
-$$
+$$</span>
+若 <span class="math math-inline">$f$</span> 仅在一个区域 <span class="math math-inline">$U \subset R^2$</span> 上定义, 那么 <span class="math math-inline">$\dfrac{\partial f}{\partial x_1}$</span> 的定义域是 <span class="math math-inline">$\{(x_1,x_2) \colon (x_1+d,x_2)\in U\,\forall d\in D\}$</span>.</p>
+<p>对两个量 <span class="math math-inline">$d_1,d_2 \in D$</span>,
+<span class="math math-display">$$
 \begin{aligned}
     &amp;f(x_1+d_1,x_2+d_2)\\
     &amp;= f(x_1,x_2) + d_1 \frac{\partial f}{\partial x_1}(x_1,x_2) + d_2 \frac{\partial f}{\partial x_2}(x_1,x_2) \\&amp;\quad + d_1d_2 \frac{\partial^2 f}{\partial x_1\partial x_2}(x_1,x_2).
 \end{aligned}
-$$
+$$</span>
 由此, 偏导是交换的.</p>
-<p>“无穷小方块” $D\times D \subset R^2$ 满足如下 “性质 W”. 对任意 $f \colon D\times D \to R$, 假设 $f(0,d) = f(d,0) = 0\,\forall d\in D$, 则存在唯一的 $t \in R$, 使得
-$$
+<p>“无穷小方块” <span class="math math-inline">$D\times D \subset R^2$</span> 满足如下 “性质 W”. 对任意 <span class="math math-inline">$f \colon D\times D \to R$</span>, 假设 <span class="math math-inline">$f(0,d) = f(d,0) = 0\,\forall d\in D$</span>, 则存在唯一的 <span class="math math-inline">$t \in R$</span>, 使得
+<span class="math math-display">$$
 f(d_1,d_2) = td_1d_2\quad \forall d_1,d_2\in D.
-$$</p>
+$$</span></p>
 <blockquote>
-<p>“性质 W” 中的 W 代表 Weil 代数, 也即 $R[x_1,\cdots,x_n]/(f_1,\cdots,f_m)$.</p>
+<p>“性质 W” 中的 W 代表 Weil 代数, 也即 <span class="math math-inline">$R[x_1,\cdots,x_n]/(f_1,\cdots,f_m)$</span>.</p>
 </blockquote>
-<p>让我们思考这样一个问题. 二维平面 $R^2$ 中原点的 “一阶无穷小邻域” 是 $D\times D$ 吗?</p>
+<p>让我们思考这样一个问题. 二维平面 <span class="math math-inline">$R^2$</span> 中原点的 “一阶无穷小邻域” 是 <span class="math math-inline">$D\times D$</span> 吗?</p>
 <p>所谓一阶无穷小邻域就是一个 “很小” 的邻域, 以至于其上的函数有且只有一次函数.
-但是我们看到, $D\times D$ 上不仅有一次函数, 还可能存在着 $f(d_1,d_2) = d_1d_2$ 这样的函数.</p>
-<p>这启发我们, 那个一阶无穷小邻域不是 $D\times D$, 而是
-$$
+但是我们看到, <span class="math math-inline">$D\times D$</span> 上不仅有一次函数, 还可能存在着 <span class="math math-inline">$f(d_1,d_2) = d_1d_2$</span> 这样的函数.</p>
+<p>这启发我们, 那个一阶无穷小邻域不是 <span class="math math-inline">$D\times D$</span>, 而是
+<span class="math math-display">$$
 \{(x,y)\in R^2 \colon  x^2=y^2=xy=0\}.
-$$
-我们把它记作 $D(2)$.
-很明显, $D(2)$ 包含于 $D\times D$.</p>
-<p>对 “自然性” 敏感的读者会注意到, $D(2)$ 的内蕴刻画是其上任意两个线性函数的乘积都消失, 因此它不依赖于坐标, 也即在线性同构下不变 — 这也是它有资格作为一阶无穷小邻域的原因之一.</p>
-<p>自然地, $R^n$ 中原点的一阶无穷小邻域就是
-$$
+$$</span>
+我们把它记作 <span class="math math-inline">$D(2)$</span>.
+很明显, <span class="math math-inline">$D(2)$</span> 包含于 <span class="math math-inline">$D\times D$</span>.</p>
+<p>对 “自然性” 敏感的读者会注意到, <span class="math math-inline">$D(2)$</span> 的内蕴刻画是其上任意两个线性函数的乘积都消失, 因此它不依赖于坐标, 也即在线性同构下不变 — 这也是它有资格作为一阶无穷小邻域的原因之一.</p>
+<p>自然地, <span class="math math-inline">$R^n$</span> 中原点的一阶无穷小邻域就是
+<span class="math math-display">$$
 D(n) = \{(x_1,\cdots,x_n) \in R^n \colon x_ix_j = 0\forall i,j\}.
-$$</p>
+$$</span></p>
 <blockquote>
-<p>可以设想, 高维空间中会有更复杂的无穷小邻域 $\operatorname{spec}_R\big(R[x_1,\cdots,x_n]/(f_1,\cdots,f_m)\big)$, 以及配套的性质 W. 这里暂略.</p>
+<p>可以设想, 高维空间中会有更复杂的无穷小邻域 <span class="math math-inline">$\operatorname{spec}_R\big(R[x_1,\cdots,x_n]/(f_1,\cdots,f_m)\big)$</span>, 以及配套的性质 W. 这里暂略.</p>
 </blockquote>
 </details></section><footer></footer></article></div></body></html>

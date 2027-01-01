@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -520,138 +30,138 @@
 <article><section class="block" data-taxon=""><details open><summary id="nearby"><header><h1><span class="taxon"></span>Nearby Cycles <a class="slug" href="./nearby.html">[nearby]</a></h1><div class="metadata"><ul><li class="meta-item">Note</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>This note mainly follows <span class="link local"><a href="./ZhengNearby.html" title="Nearby Cycles over General Bases [ZhengNearby]">Prof. Zheng’s MCM talk</a></span>.</p>
 <h2>The Milnor fibration</h2>
-<p>Let $f\colon (\mathbb{C}^{n+1},0) \to (\mathbb{C},0)$ be a germ of holomorphic function having an isolated critical point at $0$.</p>
-<p><strong>Theorem</strong> (Milnor 1967). For $0&lt;\eta \ll \varepsilon \ll 1$,
-$$
+<p>Let <span class="math math-inline">$f\colon (\mathbb{C}^{n+1},0) \to (\mathbb{C},0)$</span> be a germ of holomorphic function having an isolated critical point at <span class="math math-inline">$0$</span>.</p>
+<p><strong>Theorem</strong> (Milnor 1967). For <span class="math math-inline">$0&lt;\eta \ll \varepsilon \ll 1$</span>,
+<span class="math math-display">$$
 f\colon B_\varepsilon\cap f^{-1}(D_\eta) \to D_\eta
-$$
-induces a fibration over $D_\eta \setminus \{0\}$, where $B_\varepsilon$ and $D_\eta$ are respectively the ball and the disk centered at $0$.</p>
+$$</span>
+induces a fibration over <span class="math math-inline">$D_\eta \setminus \{0\}$</span>, where <span class="math math-inline">$B_\varepsilon$</span> and <span class="math math-inline">$D_\eta$</span> are respectively the ball and the disk centered at <span class="math math-inline">$0$</span>.</p>
 <p>This is called the <span class="link local"><a href="./Milnor纤维化.html" title="Milnor 纤维化 [Milnor纤维化]">milnor fibration</a></span> (see there for more motivation).</p>
-<p>The fiber $M_t = f^{-1}(t) \cap B_\varepsilon$ is homotopy equivalent to a bouquet of $\mu$ $S^n$’s, where $\mu$ is the Milnor number
-$$
+<p>The fiber <span class="math math-inline">$M_t = f^{-1}(t) \cap B_\varepsilon$</span> is homotopy equivalent to a bouquet of <span class="math math-inline">$\mu$</span> <span class="math math-inline">$S^n$</span>’s, where <span class="math math-inline">$\mu$</span> is the Milnor number
+<span class="math math-display">$$
 \mu = \dim_\mathbb{C} \mathbb{C}\{z_0,\cdots,z_n\}/(\partial_1 f,\cdots,\partial_n f).
-$$</p>
+$$</span></p>
 <p><strong>Examples</strong>.</p>
 <ul>
-<li>$f(x,y) = x^3 - y^2$. The Milnor fiber $M_t$ is a punctured torus (its boundary being a trefoil knot), homotopy equivalent to $S^1 \vee S^1$. The Milnor number is $\dim_\mathbb{C} \{x,y\}/(3x^2,2y) = 2$.</li>
+<li><span class="math math-inline">$f(x,y) = x^3 - y^2$</span>. The Milnor fiber <span class="math math-inline">$M_t$</span> is a punctured torus (its boundary being a trefoil knot), homotopy equivalent to <span class="math math-inline">$S^1 \vee S^1$</span>. The Milnor number is <span class="math math-inline">$\dim_\mathbb{C} \{x,y\}/(3x^2,2y) = 2$</span>.</li>
 </ul>
-<p>Let $\Phi^i$ denote the reduced cohomology of the fiber $M_t$, acted on by a monodromy operator $T\in\operatorname{Aut}(\Phi^i)$ as $t$ turns around $0$.</p>
-<p><strong>Conjecture</strong> (Milnor). The eigenvalues of $T$ are roots of unity.</p>
+<p>Let <span class="math math-inline">$\Phi^i$</span> denote the reduced cohomology of the fiber <span class="math math-inline">$M_t$</span>, acted on by a monodromy operator <span class="math math-inline">$T\in\operatorname{Aut}(\Phi^i)$</span> as <span class="math math-inline">$t$</span> turns around <span class="math math-inline">$0$</span>.</p>
+<p><strong>Conjecture</strong> (Milnor). The eigenvalues of <span class="math math-inline">$T$</span> are roots of unity.</p>
 <h2>Nearby cycles over one-dimensional bases</h2>
-<p>Let $S$ be the spectrum of a (strictly local) <span class="link local"><a href="./Hensel环.html" title="Hensel 环 [Hensel环]">Henselian</a></span> <span class="link local"><a href="./离散赋值环.html" title="离散赋值环 [离散赋值环]">DVR</a></span>. It will be the analog of a disk.
+<p>Let <span class="math math-inline">$S$</span> be the spectrum of a (strictly local) <span class="link local"><a href="./Hensel环.html" title="Hensel 环 [Hensel环]">Henselian</a></span> <span class="link local"><a href="./离散赋值环.html" title="离散赋值环 [离散赋值环]">DVR</a></span>. It will be the analog of a disk.
 More precisely, there is a dictionary between complex analytic and étale settings:</p>
 <table><thead><tr><th>Complex analytic</th><th>Etale</th></tr></thead><tbody>
-<tr><td>disk $D_\eta$</td><td>base $S$</td></tr>
-<tr><td>center $0\in D_\eta$</td><td>closed point $s\in S$</td></tr>
-<tr><td>punctured disk $D_\eta\setminus\{0\}$</td><td>generic point $\eta\in S$</td></tr>
-<tr><td>parameter $t\in D\setminus\{0\}$</td><td>separable closure $\bar\eta$</td></tr>
-<tr><td>fundamental group $\pi_1(D\setminus\{0\},t)$</td><td>inertia group $\operatorname{Gal}(\bar\eta / \eta)$</td></tr>
-<tr><td>local systems on $D_\eta\setminus\{0\}$</td><td>sheaves on $\eta_{\text{\'et}}$</td></tr>
+<tr><td>disk <span class="math math-inline">$D_\eta$</span></td><td>base <span class="math math-inline">$S$</span></td></tr>
+<tr><td>center <span class="math math-inline">$0\in D_\eta$</span></td><td>closed point <span class="math math-inline">$s\in S$</span></td></tr>
+<tr><td>punctured disk <span class="math math-inline">$D_\eta\setminus\{0\}$</span></td><td>generic point <span class="math math-inline">$\eta\in S$</span></td></tr>
+<tr><td>parameter <span class="math math-inline">$t\in D\setminus\{0\}$</span></td><td>separable closure <span class="math math-inline">$\bar\eta$</span></td></tr>
+<tr><td>fundamental group <span class="math math-inline">$\pi_1(D\setminus\{0\},t)$</span></td><td>inertia group <span class="math math-inline">$\operatorname{Gal}(\bar\eta / \eta)$</span></td></tr>
+<tr><td>local systems on <span class="math math-inline">$D_\eta\setminus\{0\}$</span></td><td>sheaves on <span class="math math-inline">$\eta_{\text{\'et}}$</span></td></tr>
 </tbody></table>
 <h3>The complex analytic setting</h3>
-<p>In the complex analytic setting, following <span class="link local"><a href="./DimcaShvTop.html" title="Sheaves in Topology [DimcaShvTop]">Dimca</a></span>, we have a analytic function $f\colon X\to\mathbb{C}$. Denote $X_t = f^{-1}(t)$. Consider the pullback diagram</p>
-<p><figure><img src="./nearby-1.svg" class="color-invert"/></figure></p>
-<p>where $T = f^{-1}(D_\varepsilon)$ is a tube near $X_0$, and $f$ now denotes the Milnor fibration. The sheaf of <strong>nearby cycles</strong> of $F\in D^b(X)$ is defined by
-$$
+<p>In the complex analytic setting, following <span class="link local"><a href="./DimcaShvTop.html" title="Sheaves in Topology [DimcaShvTop]">Dimca</a></span>, we have a analytic function <span class="math math-inline">$f\colon X\to\mathbb{C}$</span>. Denote <span class="math math-inline">$X_t = f^{-1}(t)$</span>. Consider the pullback diagram</p>
+<p><figure class="typst-block"><img src="./nearby-1.svg" class="color-invert"/></figure></p>
+<p>where <span class="math math-inline">$T = f^{-1}(D_\varepsilon)$</span> is a tube near <span class="math math-inline">$X_0$</span>, and <span class="math math-inline">$f$</span> now denotes the Milnor fibration. The sheaf of <strong>nearby cycles</strong> of <span class="math math-inline">$F\in D^b(X)$</span> is defined by
+<span class="math math-display">$$
 \psi_f F := i^* \, R(j\hat\pi)_* \, (j\hat\pi)^* F \in D^b(X_0).
-$$</p>
-<p>We remark that $E$ can be regarded as the universal/canonical fiber of the Milnor fibration, and the map $j\hat\pi$ is a canonical model (i.e. independent of the choice of a specific fiber) for the inclusion of a fiber $X_t$ into the tube $T$.</p>
-<p>There is a monodromy “deck transformation” $h\colon E\to E$ coming from the action of the generator of $\mathbb{Z} = \pi_1(D_\varepsilon^*)$.</p>
+$$</span></p>
+<p>We remark that <span class="math math-inline">$E$</span> can be regarded as the universal/canonical fiber of the Milnor fibration, and the map <span class="math math-inline">$j\hat\pi$</span> is a canonical model (i.e. independent of the choice of a specific fiber) for the inclusion of a fiber <span class="math math-inline">$X_t$</span> into the tube <span class="math math-inline">$T$</span>.</p>
+<p>There is a monodromy “deck transformation” <span class="math math-inline">$h\colon E\to E$</span> coming from the action of the generator of <span class="math math-inline">$\mathbb{Z} = \pi_1(D_\varepsilon^*)$</span>.</p>
 <p>The following proposition explains the name of nearby cycles.</p>
-<p><strong>Proposition</strong>. For $x\in X_0$, the cohomology of the sheaf of nearby cycles
-$$
+<p><strong>Proposition</strong>. For <span class="math math-inline">$x\in X_0$</span>, the cohomology of the sheaf of nearby cycles
+<span class="math math-display">$$
 \mathcal H^k(\psi_f F)_x \simeq H^k(F_x,F)
-$$
-recovers the cohomology of the local Milnor fiber $F_x = B_\epsilon (x) \cap X_t$ ($0&lt;|t|\ll \varepsilon$), the monodromy morphisms matching as well.</p>
-<p><strong>Example</strong>. Let $F=\mathbb{C}_X$; then $\dim H^n(F_x,F)=\mu$ is the Milnor number.</p>
+$$</span>
+recovers the cohomology of the local Milnor fiber <span class="math math-inline">$F_x = B_\epsilon (x) \cap X_t$</span> (<span class="math math-inline">$0&lt;|t|\ll \varepsilon$</span>), the monodromy morphisms matching as well.</p>
+<p><strong>Example</strong>. Let <span class="math math-inline">$F=\mathbb{C}_X$</span>; then <span class="math math-inline">$\dim H^n(F_x,F)=\mu$</span> is the Milnor number.</p>
 <p>Consider the unit of the adjunction
-$$
+<span class="math math-display">$$
 F \to R(j\hat\pi)_* \, (j\hat\pi)^* F
-$$
+$$</span>
 giving the comparison morphism
-$$
+<span class="math math-display">$$
 i^* F \to \psi_f F.
-$$
-Define the sheaf of <strong>vanishing cycles</strong> $\varphi_f F \in D^b(X_0)$ to be the third term in the fiber / cofiber sequence
-$$
+$$</span>
+Define the sheaf of <strong>vanishing cycles</strong> <span class="math math-inline">$\varphi_f F \in D^b(X_0)$</span> to be the third term in the fiber / cofiber sequence
+<span class="math math-display">$$
 i^*F \to \psi_f F \to \varphi_f F
-$$
+$$</span>
 with an induced monodromy operator.</p>
 <h3>The étale setting</h3>
-<p>In the étale setting, we consider a morphism of schemes $X\to S$ and the base-change diagram</p>
-<p><figure><img src="./nearby-2.svg" class="color-invert"/></figure></p>
-<p>Let $\Lambda = \mathbb{Z}/m\mathbb{Z}$ for $m$ invertible on $S$. We work with sheaves of $\Lambda$-modules on étale topoi.</p>
-<p>Following <span class="link local"><a href="./ZhengNearby.html" title="Nearby Cycles over General Bases [ZhengNearby]">Zheng</a></span>, for $K\in D(X_\eta)$ define
-$$
+<p>In the étale setting, we consider a morphism of schemes <span class="math math-inline">$X\to S$</span> and the base-change diagram</p>
+<p><figure class="typst-block"><img src="./nearby-2.svg" class="color-invert"/></figure></p>
+<p>Let <span class="math math-inline">$\Lambda = \mathbb{Z}/m\mathbb{Z}$</span> for <span class="math math-inline">$m$</span> invertible on <span class="math math-inline">$S$</span>. We work with sheaves of <span class="math math-inline">$\Lambda$</span>-modules on étale topoi.</p>
+<p>Following <span class="link local"><a href="./ZhengNearby.html" title="Nearby Cycles over General Bases [ZhengNearby]">Zheng</a></span>, for <span class="math math-inline">$K\in D(X_\eta)$</span> define
+<span class="math math-display">$$
 R\Psi K = i^* \, Rj_* (K|_{X_{\bar\eta}}) \in D(X_s).
-$$</p>
-<p>For $K\in D(X)$, define $\Phi K\in D(X_s)$ by the fiber / cofiber sequence
-$$
+$$</span></p>
+<p>For <span class="math math-inline">$K\in D(X)$</span>, define <span class="math math-inline">$\Phi K\in D(X_s)$</span> by the fiber / cofiber sequence
+<span class="math math-display">$$
 K|_{X_s} \to R\Psi (K|_{X_\eta}) \to \Phi K.
-$$</p>
-<p>For a geometric point $x\to X_s$ we have a fiber / cofiber sequence
-$$
+$$</span></p>
+<p>For a geometric point <span class="math math-inline">$x\to X_s$</span> we have a fiber / cofiber sequence
+<span class="math math-display">$$
 K_x \to (R\Psi K)_x \to (\Phi K)_x.
-$$</p>
+$$</span></p>
 <h2>Nearby cycles over general bases</h2>
 <h3>Oriented products of topoi</h3>
 <p>This part follows <span class="link local"><a href="./ZhengNearby.html" title="Nearby Cycles over General Bases [ZhengNearby]">Zheng</a></span> which cites <span class="link local"><a href="./ILOTravauxGabber.html" title="Travaux de Gabber sur l’uniformisation locale et la cohomologie etale des schemas quasi-excellents. Seminaire a l’Ecole polytechnique 2006–2008 [ILOTravauxGabber]">ILO</a></span>, Exposé XI by Illusie.</p>
 <p>Given morphisms of <span class="link local"><a href="./意象.html" title="意象 [意象]">topoi</a></span>
-$f\colon X\to S$ and $g\colon Y\to S$, the <strong>oriented product</strong> (also called the <strong></strong><span class="link local"><a href="./松拉回.html" title="松拉回 [松拉回]">lax pullback</a></span>) is a topos $X\operatorname{\overset{\leftarrow}{\times}}_SY$ together with a diagram</p>
-<p><figure><img src="./oriented-product.svg" class="color-invert"/></figure></p>
+<span class="math math-inline">$f\colon X\to S$</span> and <span class="math math-inline">$g\colon Y\to S$</span>, the <strong>oriented product</strong> (also called the <span class="link local"><a href="./松拉回.html" title="松拉回 [松拉回]"><strong>lax pullback</strong></a></span>) is a topos <span class="math math-inline">$X\operatorname{\overset{\leftarrow}{\times}}_SY$</span> together with a diagram</p>
+<p><figure class="typst-block"><img src="./oriented-product.svg" class="color-invert"/></figure></p>
 <p>universal for these data.</p>
-<p><strong>Definition</strong>. The <strong>vanishing topos</strong> of an $S$-scheme $X\to S$ is the oriented product $X \operatorname{\overset{\leftarrow}{\times}}_S S$, where we regard schemes as topoi by the construction of étale topoi.</p>
-<p>A <span class="link local"><a href="./景.html" title="景 [景]">site</a></span> presentation of the oriented product $X\operatorname{\overset{\leftarrow}{\times}}_SY$ is as follows.</p>
+<p><strong>Definition</strong>. The <strong>vanishing topos</strong> of an <span class="math math-inline">$S$</span>-scheme <span class="math math-inline">$X\to S$</span> is the oriented product <span class="math math-inline">$X \operatorname{\overset{\leftarrow}{\times}}_S S$</span>, where we regard schemes as topoi by the construction of étale topoi.</p>
+<p>A <span class="link local"><a href="./景.html" title="景 [景]">site</a></span> presentation of the oriented product <span class="math math-inline">$X\operatorname{\overset{\leftarrow}{\times}}_SY$</span> is as follows.</p>
 <ul>
 <li>The objects are commutative diagrams</li>
 </ul>
-<p><figure><img src="./nearby-site-pre-ori-prod.svg" class="color-invert"/></figure></p>
+<p><figure class="typst-block"><img src="./nearby-site-pre-ori-prod.svg" class="color-invert"/></figure></p>
 <ul>
 <li>The following are declared covering families:
 <ul>
-<li>coverings of $U$,</li>
-<li>coverings of $V$,</li>
+<li>coverings of <span class="math math-inline">$U$</span>,</li>
+<li>coverings of <span class="math math-inline">$V$</span>,</li>
 <li>and the following kind of morphisms.</li>
 </ul>
 </li>
 </ul>
-<p><figure><img src="./nearby-covering.svg" class="color-invert"/></figure></p>
+<p><figure class="typst-block"><img src="./nearby-covering.svg" class="color-invert"/></figure></p>
 <p>An important way to think of this topos is by considering its points. Before doing this, let me recall the geometric picture.
-The <strong></strong><span class="link local"><a href="./Hensel化.html" title="Hensel 化 [Hensel化]">Henselization</a></span> of a scheme at a (geometric) point $s\to S$, denoted $S_{(s)}$, is the limit of all étale neighborhoods of $s$, a small neighborhood whose étale topos is a <span class="link local"><a href="./局部意象.html" title="局部意象 [局部意象]">local topos</a></span>, meaning that the global section is isomorphic to just a stalk.</p>
-<p><strong>Theorem</strong> (<span class="link local"><a href="./SGA4.html" title="Théorie des topos et cohomologie étale des schémas [SGA4]">SGA4</a></span> VIII.7.9). The category $\operatorname{Hom}_{\mathsf{Topos}}(\mathrm{pt},X_{\text{\'et}})$ of points of the étale topos of a scheme $X$ is equivalent to the category of geometric points of $X$ and specializations.</p>
-<p>From the above theorem, the points of $X \operatorname{\overset{\leftarrow}{\times}}_S S$ can be regarded as triples $(x,t,\mathrm{sp})$, where</p>
+The <span class="link local"><a href="./Hensel化.html" title="Hensel 化 [Hensel化]"><strong>Henselization</strong></a></span> of a scheme at a (geometric) point <span class="math math-inline">$s\to S$</span>, denoted <span class="math math-inline">$S_{(s)}$</span>, is the limit of all étale neighborhoods of <span class="math math-inline">$s$</span>, a small neighborhood whose étale topos is a <span class="link local"><a href="./局部意象.html" title="局部意象 [局部意象]">local topos</a></span>, meaning that the global section is isomorphic to just a stalk.</p>
+<p><strong>Theorem</strong> (<span class="link local"><a href="./SGA4.html" title="Théorie des topos et cohomologie étale des schémas [SGA4]">SGA4</a></span> VIII.7.9). The category <span class="math math-inline">$\operatorname{Hom}_{\mathsf{Topos}}(\mathrm{pt},X_{\text{\'et}})$</span> of points of the étale topos of a scheme <span class="math math-inline">$X$</span> is equivalent to the category of geometric points of <span class="math math-inline">$X$</span> and specializations.</p>
+<p>From the above theorem, the points of <span class="math math-inline">$X \operatorname{\overset{\leftarrow}{\times}}_S S$</span> can be regarded as triples <span class="math math-inline">$(x,t,\mathrm{sp})$</span>, where</p>
 <ul>
-<li>$x\to X$ is a geometric point of $X$,</li>
-<li>$t\to S$ is a geometric point of $S$,</li>
-<li>and $\mathrm{sp}\colon t \to S_{(f(x))}$ is a specialization, which is equivalent to an $S$-morphism $S_{(t)}\to S_{(f(x))}$ (<span class="link local"><a href="./SGA4.html" title="Théorie des topos et cohomologie étale des schémas [SGA4]">SGA4</a></span> VIII.7.4).</li>
+<li><span class="math math-inline">$x\to X$</span> is a geometric point of <span class="math math-inline">$X$</span>,</li>
+<li><span class="math math-inline">$t\to S$</span> is a geometric point of <span class="math math-inline">$S$</span>,</li>
+<li>and <span class="math math-inline">$\mathrm{sp}\colon t \to S_{(f(x))}$</span> is a specialization, which is equivalent to an <span class="math math-inline">$S$</span>-morphism <span class="math math-inline">$S_{(t)}\to S_{(f(x))}$</span> (<span class="link local"><a href="./SGA4.html" title="Théorie des topos et cohomologie étale des schémas [SGA4]">SGA4</a></span> VIII.7.4).</li>
 </ul>
-<p><strong>Example</strong> (<span class="link local"><a href="./ILOTravauxGabber.html" title="Travaux de Gabber sur l’uniformisation locale et la cohomologie etale des schemas quasi-excellents. Seminaire a l’Ecole polytechnique 2006–2008 [ILOTravauxGabber]">ILO</a></span> XI.1.12). When $f\colon X\to Y$ is a closed subscheme, $X \operatorname{\overset{\leftarrow}{\times}}_Y Y$ plays the role of a <strong>tubular neighborhood</strong> of $X$ in $Y$.</p>
+<p><strong>Example</strong> (<span class="link local"><a href="./ILOTravauxGabber.html" title="Travaux de Gabber sur l’uniformisation locale et la cohomologie etale des schemas quasi-excellents. Seminaire a l’Ecole polytechnique 2006–2008 [ILOTravauxGabber]">ILO</a></span> XI.1.12). When <span class="math math-inline">$f\colon X\to Y$</span> is a closed subscheme, <span class="math math-inline">$X \operatorname{\overset{\leftarrow}{\times}}_Y Y$</span> plays the role of a <strong>tubular neighborhood</strong> of <span class="math math-inline">$X$</span> in <span class="math math-inline">$Y$</span>.</p>
 <p>The <strong>Milnor fiber</strong> at this point is defined as
-$$
+<span class="math math-display">$$
 X_{(x)} \times_{S_{(f(x))}} t,
-$$
+$$</span>
 and the <strong>Milnor tube</strong> is
-$$
+<span class="math math-display">$$
 X_{(x)} \times_{S_{f(x)}} S_{(t)}.
-$$</p>
-<p><strong>Definition</strong>. Given an $S$-scheme $f\colon X\to S$, the geometric morphism $\Psi_f \colon X\to X\operatorname{\overset{\leftarrow}{\times}}_S S$ is determined by the diagram</p>
-<p><figure><img src="./nearby-vanishing-ori-univ.svg" class="color-invert"/></figure></p>
+$$</span></p>
+<p><strong>Definition</strong>. Given an <span class="math math-inline">$S$</span>-scheme <span class="math math-inline">$f\colon X\to S$</span>, the geometric morphism <span class="math math-inline">$\Psi_f \colon X\to X\operatorname{\overset{\leftarrow}{\times}}_S S$</span> is determined by the diagram</p>
+<p><figure class="typst-block"><img src="./nearby-vanishing-ori-univ.svg" class="color-invert"/></figure></p>
 <p>and the universal property of oriented products.</p>
-<p>We then define $\Phi_f K$ by the following fiber / cofiber sequence in $D(X \operatorname{\overset{\leftarrow}{\times}}_S S)$:
-$$
+<p>We then define <span class="math math-inline">$\Phi_f K$</span> by the following fiber / cofiber sequence in <span class="math math-inline">$D(X \operatorname{\overset{\leftarrow}{\times}}_S S)$</span>:
+<span class="math math-display">$$
 p^*K \to R\Psi_f K \to \Phi_f K.
-$$</p>
-<p><strong>Example</strong>. For $S$ the spectrum of a strictly local DVR,
-$$
+$$</span></p>
+<p><strong>Example</strong>. For <span class="math math-inline">$S$</span> the spectrum of a strictly local DVR,
+<span class="math math-display">$$
 X \operatorname{\overset{\leftarrow}{\times}}_S S = X_\eta \cup (X_s \times\eta) \cup X_s.
-$$
-Then the restriction of $R\Psi_f K$ on the three shreds are respectively
-$$
+$$</span>
+Then the restriction of <span class="math math-inline">$R\Psi_f K$</span> on the three shreds are respectively
+<span class="math math-display">$$
 K|_{X_\eta}, \,R\Psi(K|_{X_\eta}),\,K|_{X_s}.
-$$</p>
-<p><strong>Proposition</strong>. The functor $R\Psi$ recovers cohomologies of the Milnor tube:
-$$
+$$</span></p>
+<p><strong>Proposition</strong>. The functor <span class="math math-inline">$R\Psi$</span> recovers cohomologies of the Milnor tube:
+<span class="math math-display">$$
 (R\Psi F)_{(x,t)} \simeq R\Gamma(X_{(x)}\times_{S_{f(x)}}S_{(t)},F).
-$$
-Moreover, $R\Psi F$ is equipped with a Galois action.</p>
+$$</span>
+Moreover, <span class="math math-inline">$R\Psi F$</span> is equipped with a Galois action.</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>讲稿, 笔记 <a class="slug" href="./notes.html">[notes]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>临近圈, 消失圈 <a class="slug" href="./临近圈.html">[临近圈]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

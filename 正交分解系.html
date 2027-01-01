@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,108 +19,109 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
 
 <article><section class="block" data-taxon=""><details open><summary id="正交分解系"><header><h1><span class="taxon"></span>正交分解系 <a class="slug" href="./正交分解系.html">[正交分解系]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>定义</h2>
-<p><strong>命题-定义</strong>. 对于范畴 $\mathcal C$ 的<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span> (包含所有对象的子范畴) $L,R$, 若以下等价条件成立, 则称 $(L,R)$ 为<strong>正交分解系</strong> (orthogonal factorization system):</p>
-<p>$(1)$ 对任意对象 $x,y\in\mathcal C$, 映射
-$$
+<p><strong>命题-定义</strong>. 对于范畴 <span class="math math-inline">$\mathcal C$</span> 的<span class="link local"><a href="./宽子范畴.html" title="宽子范畴 [宽子范畴]">宽子范畴</a></span> (包含所有对象的子范畴) <span class="math math-inline">$L,R$</span>, 若以下等价条件成立, 则称 <span class="math math-inline">$(L,R)$</span> 为<strong>正交分解系</strong> (orthogonal factorization system):</p>
+<p><span class="math math-inline">$(1)$</span> 对任意对象 <span class="math math-inline">$x,y\in\mathcal C$</span>, 映射
+<span class="math math-display">$$
     (-\circ -)\colon \operatorname{colim}_{z\in\mathcal C^{\simeq}}\operatorname{Hom}_L(x,z)\times\operatorname{Hom}_R(z,y) \to \operatorname{Hom}(x,y)
-   $$
-为等价, 换言之任一态射都<strong>存在唯一</strong>的先 $L$ 后 $R$ 的分解.</p>
-<p>$(2)$ 映射
-$$
+   $$</span>
+为等价, 换言之任一态射都<strong>存在唯一</strong>的先 <span class="math math-inline">$L$</span> 后 <span class="math math-inline">$R$</span> 的分解.</p>
+<p><span class="math math-inline">$(2)$</span> 映射
+<span class="math math-display">$$
 	   (-\circ -)\colon \mathsf{Ar}(L)^{\simeq} \times_{\mathcal C^{\simeq}}\mathsf{Ar}(R)^{\simeq} \to \mathsf{Ar}(\mathcal C)^{\simeq}
-   $$
+   $$</span>
 为等价, 和条件 1 基本上是同一个意思.</p>
-<p>$(3)$ $L$ 的态射<span class="link local"><a href="./提升性质.html" title="提升性质 [提升性质]">左正交</a></span>于 $R$ 的态射, 并且任一态射都<strong>存在</strong>一个先 $L$ 后 $R$ 的分解 (不要求唯一).</p>
-<p>$(4)$ 函子
-$$
+<p><span class="math math-inline">$(3)$</span> <span class="math math-inline">$L$</span> 的态射<span class="link local"><a href="./提升性质.html" title="提升性质 [提升性质]">左正交</a></span>于 <span class="math math-inline">$R$</span> 的态射, 并且任一态射都<strong>存在</strong>一个先 <span class="math math-inline">$L$</span> 后 <span class="math math-inline">$R$</span> 的分解 (不要求唯一).</p>
+<p><span class="math math-inline">$(4)$</span> 函子
+<span class="math math-display">$$
 	   (-\circ -)\colon \mathsf{Ar}(L) \times_{\mathcal C}\mathsf{Ar}(R) \to \mathsf{Ar}(\mathcal C)
-$$
+$$</span>
 为等价. 注意这表明正交分解是函子性的, 这个分解由上述函子的逆给出.</p>
 <p><em>证明</em> (概要).</p>
-<p>$(1) \Leftrightarrow (2)$. 考虑拉回图
-$$
+<p><span class="math math-inline">$(1) \Leftrightarrow (2)$</span>. 考虑拉回图
+<span class="math math-display">$$
 \begin{CD}
 \!\!\!\!\!\!\!\!\!\!\!\!\!\!\!\underset{z\in\mathcal C^{\simeq}}{\operatorname{colim}}\,\operatorname{Hom}_L(x,z)\times\operatorname{Hom}_R(z,y) @&gt;&gt;&gt; \operatorname{Hom}(x,y) @&gt;&gt;&gt; \{(x,y)\} \\
 @VVV @VVV @VVV \\
 \mathsf{Ar}(L)^{\simeq} \times_{\mathcal C^{\simeq}}\mathsf{Ar}(R)^{\simeq} @&gt;&gt;&gt; \mathsf{Ar}(\mathcal C)^{\simeq} @&gt;&gt;&gt; \mathcal C^{\simeq}\times\mathcal C^{\simeq}.
 \end{CD}
-$$</p>
-<p>$(1)\Rightarrow (3)$. 设 $f\in L,g\in R$, 我们证明 $f \perp g$.
+$$</span></p>
+<p><span class="math math-inline">$(1)\Rightarrow (3)$</span>. 设 <span class="math math-inline">$f\in L,g\in R$</span>, 我们证明 <span class="math math-inline">$f \perp g$</span>.
 考虑如下交换图,
-$$
+<span class="math math-display">$$
 \begin{CD}
 \bullet @&gt;{u}&gt;&gt; \bullet \\
 @V{f}VV @VV{g}V \\
 \bullet @&gt;&gt;{v}&gt; \bullet
 \end{CD}
-$$
-其中主对角线 $gu = vf$. 考虑主对角线以及 $u,v$ 三个态射的 $(L,R)$-分解, 得到 (唯一确定的) 如下分解,</p>
-<p><figure><img src="./OFS-1.svg" class="color-invert"/></figure></p>
-<p>其中 $\ell\in L$, $r\in L$. 这证明了 $f \perp g$. 上述论证可以写成更严格的形式, 使用了 $\mathsf{Ani}$ 中余极限保持拉回的性质, 此处略去.</p>
-<p>$(3) \Rightarrow (4)$. 见 <span class="link external"><a href="https://kerodon.net/tag/04QD" title="Kerodon 04QD [https://kerodon.net/tag/04QD]">Kerodon 04QD</a></span>.</p>
-<p>$(4) \Rightarrow (2)$ 明显.</p>
+$$</span>
+其中主对角线 <span class="math math-inline">$gu = vf$</span>. 考虑主对角线以及 <span class="math math-inline">$u,v$</span> 三个态射的 <span class="math math-inline">$(L,R)$</span>-分解, 得到 (唯一确定的) 如下分解,</p>
+<p><figure class="typst-block"><img src="./OFS-1.svg" class="color-invert"/></figure></p>
+<p>其中 <span class="math math-inline">$\ell\in L$</span>, <span class="math math-inline">$r\in L$</span>. 这证明了 <span class="math math-inline">$f \perp g$</span>. 上述论证可以写成更严格的形式, 使用了 <span class="math math-inline">$\mathsf{Ani}$</span> 中余极限保持拉回的性质, 此处略去.</p>
+<p><span class="math math-inline">$(3) \Rightarrow (4)$</span>. 见 <span class="link external"><a href="https://kerodon.net/tag/04QD" title="Kerodon 04QD [https://kerodon.net/tag/04QD]">Kerodon 04QD</a></span>.</p>
+<p><span class="math math-inline">$(4) \Rightarrow (2)$</span> 明显.</p>
 <h2>性质</h2>
 <h3>收缩封闭</h3>
-<p><strong>命题</strong>. 正交分解系中的两类态射 $L,R$ 各自都关于<span class="link local"><a href="./收缩.html" title="收缩 [收缩]">收缩</a></span>封闭.</p>
-<p><em>证明</em>. 对于任一态射 $f$, 有 $f\in L$ 当且仅当 $f$ 在函子性的分解中的右边分量为同构. 而同构关于收缩封闭, 故 $L$ 关于收缩封闭. 对 $R$ 同理.</p>
+<p><strong>命题</strong>. 正交分解系中的两类态射 <span class="math math-inline">$L,R$</span> 各自都关于<span class="link local"><a href="./收缩.html" title="收缩 [收缩]">收缩</a></span>封闭.</p>
+<p><em>证明</em>. 对于任一态射 <span class="math math-inline">$f$</span>, 有 <span class="math math-inline">$f\in L$</span> 当且仅当 <span class="math math-inline">$f$</span> 在函子性的分解中的右边分量为同构. 而同构关于收缩封闭, 故 <span class="math math-inline">$L$</span> 关于收缩封闭. 对 <span class="math math-inline">$R$</span> 同理.</p>
 <h3>互为提升类</h3>
-<p><strong>命题</strong>. 记 $L,R$ 为正交分解系的两类态射, 则 $L$ 和 $R$ 互为<span class="link local"><a href="./提升性质.html" title="提升性质 [提升性质]">提升</a></span>类:
-$$
+<p><strong>命题</strong>. 记 <span class="math math-inline">$L,R$</span> 为正交分解系的两类态射, 则 <span class="math math-inline">$L$</span> 和 <span class="math math-inline">$R$</span> 互为<span class="link local"><a href="./提升性质.html" title="提升性质 [提升性质]">提升</a></span>类:
+<span class="math math-display">$$
 L = {^\perp R},\quad R = L^\perp.
-$$</p>
-<p><em>证明</em>. 对任意 $f\in {^\perp R}$, 存在 $\ell\in L$ 与 $r\in R$ 使得 $f = r\ell$. 考虑下图,
-$$
+$$</span></p>
+<p><em>证明</em>. 对任意 <span class="math math-inline">$f\in {^\perp R}$</span>, 存在 <span class="math math-inline">$\ell\in L$</span> 与 <span class="math math-inline">$r\in R$</span> 使得 <span class="math math-inline">$f = r\ell$</span>. 考虑下图,
+<span class="math math-display">$$
 \begin{CD}
 \bullet @&gt;{\ell}&gt;&gt; \bullet \\
 @V{f}VV \nearrow_i @VV{r}V \\
 \bullet @= \bullet
 \end{CD}
-$$
-由 $f\in {^\perp R}$, $r\in R$ 知存在提升 $i$; 这说明 $f$ 是 $\ell$ 的收缩 (如下图).
-$$
+$$</span>
+由 <span class="math math-inline">$f\in {^\perp R}$</span>, <span class="math math-inline">$r\in R$</span> 知存在提升 <span class="math math-inline">$i$</span>; 这说明 <span class="math math-inline">$f$</span> 是 <span class="math math-inline">$\ell$</span> 的收缩 (如下图).
+<span class="math math-display">$$
 \begin{CD}
 \bullet @= \bullet @= \bullet \\
 @V{f}VV @V{\ell}VV @VV{f}V \\
 \bullet @&gt;&gt;{i}&gt; \bullet @&gt;&gt;{r}&gt; \bullet
 \end{CD}
-$$
-最后, 由 $L$ 关于收缩封闭知 $f \in L$.</p>
+$$</span>
+最后, 由 <span class="math math-inline">$L$</span> 关于收缩封闭知 <span class="math math-inline">$f \in L$</span>.</p>
 <h3>自反性</h3>
 <p><strong>命题</strong>. 在正交分解
-$$
+<span class="math math-display">$$
 \mathsf{Ar}(\mathcal C) \to \mathsf{Ar}(L)\times_{\mathcal C}\mathsf{Ar}(R)
-$$
+$$</span>
 中,</p>
 <ul>
-<li>$\mathsf{Ar}(\mathcal C) \to \mathsf{Ar}(L)$ 是含入 $\mathsf{Ar}(L)\to\mathsf{Ar}(\mathcal C)$ 的右伴随, 伴随的余单位正是左分量 $L(f)\to f$.</li>
-<li>$\mathsf{Ar}(\mathcal C) \to \mathsf{Ar}(R)$ 是含入 $\mathsf{Ar}(R)\to\mathsf{Ar}(\mathcal C)$ 的左<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">伴随</a></span>, 伴随的单位正是右分量 $f \to R(f)$.</li>
+<li><span class="math math-inline">$\mathsf{Ar}(\mathcal C) \to \mathsf{Ar}(L)$</span> 是含入 <span class="math math-inline">$\mathsf{Ar}(L)\to\mathsf{Ar}(\mathcal C)$</span> 的右伴随, 伴随的余单位正是左分量 <span class="math math-inline">$L(f)\to f$</span>.</li>
+<li><span class="math math-inline">$\mathsf{Ar}(\mathcal C) \to \mathsf{Ar}(R)$</span> 是含入 <span class="math math-inline">$\mathsf{Ar}(R)\to\mathsf{Ar}(\mathcal C)$</span> 的左<span class="link local"><a href="./伴随.html" title="伴随 [伴随]">伴随</a></span>, 伴随的单位正是右分量 <span class="math math-inline">$f \to R(f)$</span>.</li>
 </ul>
-<p><strong>例</strong>. $n$-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span>的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>构成 $\mathsf{Ani}$ 的<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span> $\mathsf{Ani}_{\leq n} \hookrightarrow \mathsf{Ani}.$</p>
+<p><strong>例</strong>. <span class="math math-inline">$n$</span>-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span>的<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>构成 <span class="math math-inline">$\mathsf{Ani}$</span> 的<span class="link local"><a href="./自反子范畴.html" title="自反子范畴 [自反子范畴]">自反子范畴</a></span> <span class="math math-inline">$\mathsf{Ani}_{\leq n} \hookrightarrow \mathsf{Ani}.$</span></p>
 <h3>局部性</h3>
-<p><strong>命题</strong>. 对于<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal C$ 中的正交分解系 $(L,R)$, 两类态射有<span class="link local"><a href="./局部类.html" title="局部类 [局部类]">局部性</a></span>. 这就是说, 对于态射 $f\colon X\to Y$, 若存在 $Y$ 的覆盖 $\{g_i \colon Y_i\to Y\}$ 使得每个 $g_i^* f$ 都属于 $R$, 那么 $f$ 属于 $R$.</p>
-<p><em>证明</em>. 由意象的性质, 覆盖 $\{g_i \colon Y_i\to Y\}$ 的<span class="link local"><a href="./基变换.html" title="基变换 [基变换]">基变换</a></span>
-$$
+<p><strong>命题</strong>. 对于<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal C$</span> 中的正交分解系 <span class="math math-inline">$(L,R)$</span>, 两类态射有<span class="link local"><a href="./局部类.html" title="局部类 [局部类]">局部性</a></span>. 这就是说, 对于态射 <span class="math math-inline">$f\colon X\to Y$</span>, 若存在 <span class="math math-inline">$Y$</span> 的覆盖 <span class="math math-inline">$\{g_i \colon Y_i\to Y\}$</span> 使得每个 <span class="math math-inline">$g_i^* f$</span> 都属于 <span class="math math-inline">$R$</span>, 那么 <span class="math math-inline">$f$</span> 属于 <span class="math math-inline">$R$</span>.</p>
+<p><em>证明</em>. 由意象的性质, 覆盖 <span class="math math-inline">$\{g_i \colon Y_i\to Y\}$</span> 的<span class="link local"><a href="./基变换.html" title="基变换 [基变换]">基变换</a></span>
+<span class="math math-display">$$
 \mathcal C_{/Y} \to \prod_{i} \mathcal C_{/Y_i}
-$$
-为<span class="link local"><a href="./保守函子.html" title="保守函子 [保守函子]">保守函子</a></span>. 考虑态射 $f$ 的 $(L,R)$-分解 $f=rl$ ($l\in L, r\in R$). 假设每个 $g_i^*f$ 属于 $R$, 那么 $g_i^* l$ 为同构, 由保守性得 $l$ 为同构, 即 $f$ 属于 $R$. 对于 $L$ 同理. $\square$</p>
+$$</span>
+为<span class="link local"><a href="./保守函子.html" title="保守函子 [保守函子]">保守函子</a></span>. 考虑态射 <span class="math math-inline">$f$</span> 的 <span class="math math-inline">$(L,R)$</span>-分解 <span class="math math-inline">$f=rl$</span> (<span class="math math-inline">$l\in L, r\in R$</span>). 假设每个 <span class="math math-inline">$g_i^*f$</span> 属于 <span class="math math-inline">$R$</span>, 那么 <span class="math math-inline">$g_i^* l$</span> 为同构, 由保守性得 <span class="math math-inline">$l$</span> 为同构, 即 <span class="math math-inline">$f$</span> 属于 <span class="math math-inline">$R$</span>. 对于 <span class="math math-inline">$L$</span> 同理. <span class="math math-inline">$\square$</span></p>
 <h3>与双范畴 (二重范畴) 的关系</h3>
-<p>记 $\mathsf{OFS}$ 为 “带正交分解系的范畴” 的范畴, $\mathsf{DCat}$ 为双范畴 (或者叫<span class="link local"><a href="./n-重范畴.html" title="n 重范畴 [n-重范畴]">二重范畴</a></span>) 的范畴. 考虑函子
-$$
+<p>记 <span class="math math-inline">$\mathsf{OFS}$</span> 为 “带正交分解系的范畴” 的范畴, <span class="math math-inline">$\mathsf{DCat}$</span> 为双范畴 (或者叫<span class="link local"><a href="./n-重范畴.html" title="n 重范畴 [n-重范畴]">二重范畴</a></span>) 的范畴. 考虑函子
+<span class="math math-display">$$
 \operatorname{Fact}\colon \mathsf{OFS} \to \mathsf{DCat},
-$$
-将每个正交分解系视为一个二重范畴. 直观上, 二重范畴就是有两类互相独立的态射的范畴; 对于分解系 $(L,R)$, 相应的二重范畴 $\operatorname{Fact}(L,R)$ 的两类态射分别就是 $L$ 的态射 (水平态射) 和 $R$ 的态射 (竖直态射).</p>
-<p><strong>定义</strong> (分解条件, 参考 <span class="link local"><a href="./JuranFactDCat.html" title="On orthogonal factorization systems and double categories [JuranFactDCat]">Juran</a></span>). 对于二重范畴 $\mathcal C$, 视为双单纯生象 $\mathcal C \colon (\Delta\times\Delta)^{\mathrm{op}} \to \mathsf{Ani}$, 称如下等价条件为<strong>分解条件</strong>:</p>
-<p>$(1)$ 方块
-$$
+$$</span>
+将每个正交分解系视为一个二重范畴. 直观上, 二重范畴就是有两类互相独立的态射的范畴; 对于分解系 <span class="math math-inline">$(L,R)$</span>, 相应的二重范畴 <span class="math math-inline">$\operatorname{Fact}(L,R)$</span> 的两类态射分别就是 <span class="math math-inline">$L$</span> 的态射 (水平态射) 和 <span class="math math-inline">$R$</span> 的态射 (竖直态射).</p>
+<p><strong>定义</strong> (分解条件, 参考 <span class="link local"><a href="./JuranFactDCat.html" title="On orthogonal factorization systems and double categories [JuranFactDCat]">Juran</a></span>). 对于二重范畴 <span class="math math-inline">$\mathcal C$</span>, 视为双单纯生象 <span class="math math-inline">$\mathcal C \colon (\Delta\times\Delta)^{\mathrm{op}} \to \mathsf{Ani}$</span>, 称如下等价条件为<strong>分解条件</strong>:</p>
+<p><span class="math math-inline">$(1)$</span> 方块
+<span class="math math-display">$$
 \begin{array}{ccc}
 \mathcal C \Big(\begin{array}{ccc}
 *_{00} &amp; \rightarrow &amp; *_{01} \\
@@ -625,31 +135,31 @@ $$
 \downarrow &amp;  &amp; \downarrow \\
 \mathcal C(*_{10} \to *_{11}) &amp; \rightarrow &amp; \mathcal C(*_{11})
 \end{array}
-$$
-为<span class="link local"><a href="./拉回.html" title="拉回 (范畴论) [拉回]">拉回</a></span>. 其中 $\begin{array}{ccc} *_{00} &amp; \rightarrow &amp; *_{01} \\ \downarrow &amp;  &amp; \downarrow \\ *_{10} &amp; \rightarrow &amp; *_{11} \end{array}$ 表示 $\Delta\times\Delta$ 的对象 $([1],[1])$,
-$\begin{array}{c} *_{00} \\ \downarrow \\ *_{10} \end{array}$ 表示 $([1],[0])$, 等等. 故直观上这个条件是说: 任给 “左下角”
-$\begin{array}{ccc} *_{00} &amp; &amp; \\ \downarrow &amp;  &amp; \\ *_{10} &amp; \rightarrow &amp; *_{11} \end{array}$, 存在唯一的 “方块”.
+$$</span>
+为<span class="link local"><a href="./拉回.html" title="拉回 (范畴论) [拉回]">拉回</a></span>. 其中 <span class="math math-inline">$\begin{array}{ccc} *_{00} &amp; \rightarrow &amp; *_{01} \\ \downarrow &amp;  &amp; \downarrow \\ *_{10} &amp; \rightarrow &amp; *_{11} \end{array}$</span> 表示 <span class="math math-inline">$\Delta\times\Delta$</span> 的对象 <span class="math math-inline">$([1],[1])$</span>,
+<span class="math math-inline">$\begin{array}{c} *_{00} \\ \downarrow \\ *_{10} \end{array}$</span> 表示 <span class="math math-inline">$([1],[0])$</span>, 等等. 故直观上这个条件是说: 任给 “左下角”
+<span class="math math-inline">$\begin{array}{ccc} *_{00} &amp; &amp; \\ \downarrow &amp;  &amp; \\ *_{10} &amp; \rightarrow &amp; *_{11} \end{array}$</span>, 存在唯一的 “方块”.
 这个过程就是将 “错误的分解顺序” 唯一地改变为 “正确的分解顺序” 的过程.</p>
-<p>$(2)$ 函子
-$$
+<p><span class="math math-inline">$(2)$</span> 函子
+<span class="math math-display">$$
 \mathcal C(-,d_0)\colon \mathcal C(-,[1]) \to \mathcal C(-,[0])
-$$
-为<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">推前纤维化</a></span>. 我们将 $\mathcal C(-,[0])$ 中的态射想象为 “底边” $X_{10} \to X_{11}$, 将 $X_{10}$ 上的 $\mathcal C(-,[1])$ 中的对象想象为 “左边” $\begin{array}{c}X_{00}\\ \downarrow \\ X_{10}\end{array}$, 那么推前纤维化的推前给出方块 $\begin{array}{ccc} X_{00} &amp; \rightarrow &amp; X_{01} \\ \downarrow &amp;  &amp; \downarrow \\ X_{10} &amp; \rightarrow &amp; X_{11} \end{array}$.</p>
-<p>$(3)$ 函子
-$$
+$$</span>
+为<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">推前纤维化</a></span>. 我们将 <span class="math math-inline">$\mathcal C(-,[0])$</span> 中的态射想象为 “底边” <span class="math math-inline">$X_{10} \to X_{11}$</span>, 将 <span class="math math-inline">$X_{10}$</span> 上的 <span class="math math-inline">$\mathcal C(-,[1])$</span> 中的对象想象为 “左边” <span class="math math-inline">$\begin{array}{c}X_{00}\\ \downarrow \\ X_{10}\end{array}$</span>, 那么推前纤维化的推前给出方块 <span class="math math-inline">$\begin{array}{ccc} X_{00} &amp; \rightarrow &amp; X_{01} \\ \downarrow &amp;  &amp; \downarrow \\ X_{10} &amp; \rightarrow &amp; X_{11} \end{array}$</span>.</p>
+<p><span class="math math-inline">$(3)$</span> 函子
+<span class="math math-display">$$
 \mathcal C(d_1,-)\colon \mathcal C([1],-) \to \mathcal C([0],-)
-$$
+$$</span>
 为<span class="link local"><a href="./纤维范畴.html" title="纤维范畴 [纤维范畴]">拉回纤维化</a></span>.</p>
-<p><strong>命题</strong>. $\operatorname{Fact}$ 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 其本质像正是全体满足分解条件的二重范畴.</p>
+<p><strong>命题</strong>. <span class="math math-inline">$\operatorname{Fact}$</span> 为<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 其本质像正是全体满足分解条件的二重范畴.</p>
 <h3>与模态的关系</h3>
-<p>设<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal C$ 上带有正交分解系 $(L,R)$. 若 $L$ 对<span class="link local"><a href="./基变换.html" title="基变换 [基变换]">基变换</a></span>封闭 (换言之, 任意态射 $f$ 的基变换与取左类相容, $(g^*f)_L = g^* (f_L)$), 则有 $\mathcal C$ 上的一个<span class="link local"><a href="./模态.html" title="模态 [模态]">模态</a></span> (或 <span class="link local"><a href="./Lawvere--Tierney拓扑.html" title="Lawvere–Tierney 拓扑 [Lawvere--Tierney拓扑]">Lawvere–Tierney 拓扑</a></span>) ${(-)}_L\colon \mathcal C \to \mathcal C$, 对对象 $X$ 到终对象的映射 $X\to *$ 作分解得到
-$$
+<p>设<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal C$</span> 上带有正交分解系 <span class="math math-inline">$(L,R)$</span>. 若 <span class="math math-inline">$L$</span> 对<span class="link local"><a href="./基变换.html" title="基变换 [基变换]">基变换</a></span>封闭 (换言之, 任意态射 <span class="math math-inline">$f$</span> 的基变换与取左类相容, <span class="math math-inline">$(g^*f)_L = g^* (f_L)$</span>), 则有 <span class="math math-inline">$\mathcal C$</span> 上的一个<span class="link local"><a href="./模态.html" title="模态 [模态]">模态</a></span> (或 <span class="link local"><a href="./Lawvere--Tierney拓扑.html" title="Lawvere–Tierney 拓扑 [Lawvere--Tierney拓扑]">Lawvere–Tierney 拓扑</a></span>) <span class="math math-inline">${(-)}_L\colon \mathcal C \to \mathcal C$</span>, 对对象 <span class="math math-inline">$X$</span> 到终对象的映射 <span class="math math-inline">$X\to *$</span> 作分解得到
+<span class="math math-display">$$
 X \to X_L\to *.
-$$</p>
+$$</span></p>
 <p>有时这也作为<span class="link local"><a href="./模态.html" title="模态 [模态]">模态</a></span>的定义.</p>
 <h2>例</h2>
 <h3>平凡分解系</h3>
-<p>在任何范畴 $\mathcal C$ 中, $(\mathcal C^{\simeq},\mathcal C)$ 与 $(\mathcal C,\mathcal C^{\simeq})$ 均为正交分解系.</p>
+<p>在任何范畴 <span class="math math-inline">$\mathcal C$</span> 中, <span class="math math-inline">$(\mathcal C^{\simeq},\mathcal C)$</span> 与 <span class="math math-inline">$(\mathcal C,\mathcal C^{\simeq})$</span> 均为正交分解系.</p>
 <h3>满单分解</h3>
-<p>在集合范畴 $\mathsf{Set}$ 或生象的范畴 <span class="link local"><a href="./Ani.html" title="生象的范畴 [Ani]">$\mathsf{Ani}$</a></span> 中, (满射, 单射) 是一个正交分解系. 这是 <span class="link local"><a href="./连通-截断分解.html" title="(n-连通, n-截断) 分解 [连通-截断分解]">$n$-连通-$n$-截断分解</a></span>的特例 $(n=-1)$.</p>
+<p>在集合范畴 <span class="math math-inline">$\mathsf{Set}$</span> 或生象的范畴 <span class="link local"><a href="./Ani.html" title="生象的范畴 [Ani]"><span class="math math-inline">$\mathsf{Ani}$</span></a></span> 中, (满射, 单射) 是一个正交分解系. 这是 <span class="link local"><a href="./连通-截断分解.html" title="(n-连通, n-截断) 分解 [连通-截断分解]"><span class="math math-inline">$n$</span>-连通-<span class="math math-inline">$n$</span>-截断分解</a></span>的特例 <span class="math math-inline">$(n=-1)$</span>.</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>Blakers–Massey 定理 <a class="slug" href="./Blakers–Massey定理.html">[Blakers–Massey定理]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./同伦论.html" title="同伦论 [同伦论]">同伦论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>HADR - E_k 的基本概念 <a class="slug" href="./HADR-Ek.html">[HADR-Ek]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>HADR - 代数模式 <a class="slug" href="./HADR-alg-patt.html">[HADR-alg-patt]</a></h1><div class="metadata"><ul><li class="meta-item">讲稿</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>几何 (带结构的意象) <a class="slug" href="./geometry-DAGV.html">[geometry-DAGV]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>单纯百科 Simplopedia <a class="slug" href="./index.html">[index]</a></h1><div class="metadata"><ul><li class="meta-item">meta</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>n 重范畴 <a class="slug" href="./n-重范畴.html">[n-重范畴]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>范畴的分解同调 <a class="slug" href="./notes-fact.html">[notes-fact]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>分层空间与范畴 <a class="slug" href="./strat-cat.html">[strat-cat]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>代数模式 <a class="slug" href="./代数模式.html">[代数模式]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./范畴论.html" title="范畴论 [范畴论]">范畴论</a></span></li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>带元数的单子 <a class="slug" href="./带元数的单子.html">[带元数的单子]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>脉性单子 <a class="slug" href="./脉性单子.html">[脉性单子]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>(n-连通, n-截断) 分解 <a class="slug" href="./连通-截断分解.html">[连通-截断分解]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

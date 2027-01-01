@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -520,301 +30,300 @@
 <article><section class="block" data-taxon=""><details open><summary id="plus-principle"><header><h1><span class="taxon"></span>Plus Principle <a class="slug" href="./plus-principle.html">[plus-principle]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <p>来源: <span class="link external"><a href="https://wxkj99.github.io/" title="无懈可击99 [https://wxkj99.github.io/]">无懈可击99</a></span></p>
 <h2>二元覆盖</h2>
-<p>三点拓扑空间 $P = \{- , o,  +\}$ 由两个开集 $U_+ = \{o, +\}$ 和 $U_- = \{-,o\}$ 生成. 它是如下几何命题理论的分类位象:</p>
+<p>三点拓扑空间 <span class="math math-inline">$P = \{- , o,  +\}$</span> 由两个开集 <span class="math math-inline">$U_+ = \{o, +\}$</span> 和 <span class="math math-inline">$U_- = \{-,o\}$</span> 生成. 它是如下几何命题理论的分类位象:</p>
 <ul>
-<li>$u_+,u_-$</li>
-<li>$u_+ \lor u_- = \top$</li>
+<li><span class="math math-inline">$u_+,u_-$</span></li>
+<li><span class="math math-inline">$u_+ \lor u_- = \top$</span></li>
 </ul>
-<p>分类位象的性质是: 对<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal X$, 几何态射 $\mathcal X \to P$ 等同于 $\mathcal X$ 的内语言中的两个命题 $a_+,a_-$, 满足
-$$
+<p>分类位象的性质是: 对<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal X$</span>, 几何态射 <span class="math math-inline">$\mathcal X \to P$</span> 等同于 <span class="math math-inline">$\mathcal X$</span> 的内语言中的两个命题 <span class="math math-inline">$a_+,a_-$</span>, 满足
+<span class="math math-display">$$
 a_+ \lor a_- = \top.
-$$
+$$</span>
 这也可以表述为一个子集
-$$
+<span class="math math-display">$$
 \mathrm{Options}\hookrightarrow \{-,+\},
-$$
+$$</span>
 以及一个项
-$$
+<span class="math math-display">$$
 \|\mathrm{Options}\|_{-1}.
-$$</p>
+$$</span></p>
 <h2>无穷乘积</h2>
+<hr />
 <p><strong>注</strong>. 如下内容来自 AI 生成的回答, 我正在整理.</p>
 <blockquote>
 <p>下文给出一个具体构造及其完整证明路线. 它所声称的结论涉及一般 Grothendieck ∞-意象中的 Plus Principle, 故在正式引用为已确立结果前, 仍应进行独立的数学审查. 文中明确写出使用的标准外部定理及其用途.</p>
 </blockquote>
 <h2>摘要</h2>
-<p>令 $P=\{+,o,-\}$ 带有由 $\{+,o\}$ 与 $\{-,o\}$ 生成的拓扑, 并置 $X=P^{\mathbb N}$. 我们在普通的生象值层 ∞-意象 $\mathcal X=\operatorname{Shv}(X;\mathsf{Ani})$ 中定义一个带点对象 $F$. 它是由有限楔和组成的序列余极限; 每个过渡映射仅将一个分量替换为广义 Whitehead 积. 我们论证</p>
-<p>$$
+<p>令 <span class="math math-inline">$P=\{+,o,-\}$</span> 带有由 <span class="math math-inline">$\{+,o\}$</span> 与 <span class="math math-inline">$\{-,o\}$</span> 生成的拓扑, 并置 <span class="math math-inline">$X=P^{\mathbb N}$</span>. 我们在普通的生象值层 ∞-意象 <span class="math math-inline">$\mathcal X=\operatorname{Shv}(X;\mathsf{Ani})$</span> 中定义一个带点对象 <span class="math math-inline">$F$</span>. 它是由有限楔和组成的序列余极限; 每个过渡映射仅将一个分量替换为广义 Whitehead 积. 我们论证</p>
+<p><span class="math math-display">$$
 \tau_{\leq1}F\simeq1,\  \Sigma F\simeq1,\  F\not\simeq1.
-$$</p>
-<p>非平凡性由一个全局环路检测：其在有限阶段的像是每个变量只出现一次的迭代交换子. 利用自然的 James–Hopf 长度投影, 可在模 $2$ 同调中检测一个非交换字的非零系数; 紧开基上的滤余极限连续性保证这个环路进入望远镜后仍不消失.</p>
+$$</span></p>
+<p>非平凡性由一个全局环路检测：其在有限阶段的像是每个变量只出现一次的迭代交换子. 利用自然的 James–Hopf 长度投影, 可在模 <span class="math math-inline">$2$</span> 同调中检测一个非交换字的非零系数; 紧开基上的滤余极限连续性保证这个环路进入望远镜后仍不消失.</p>
 <h2>1. 记号与问题</h2>
-<p>$\mathsf{Ani}$ 表示生象的 ∞-范畴, $1$ 表示终对象; 在带点对象范畴中, $\vee,\wedge,\Sigma,\Omega$ 分别表示楔和、smash product、约化纬悬与圈对象. 带点映射 $S^0\to A$ 等价于 $A$ 的一个全局点. 由于全局截面函子是右伴随, 它保持有限极限; 特别地, $\Gamma_X\Omega Z\simeq\Omega\Gamma_XZ$, 故 $\pi_0\Gamma_X\Omega Z\cong\pi_1\Gamma_XZ$.</p>
-<p>Plus Principle 在此采用如下表述：若一个带点对象 $A$ 满足</p>
-<p>$$
+<p><span class="math math-inline">$\mathsf{Ani}$</span> 表示生象的 ∞-范畴, <span class="math math-inline">$1$</span> 表示终对象; 在带点对象范畴中, <span class="math math-inline">$\vee,\wedge,\Sigma,\Omega$</span> 分别表示楔和、smash product、约化纬悬与圈对象. 带点映射 <span class="math math-inline">$S^0\to A$</span> 等价于 <span class="math math-inline">$A$</span> 的一个全局点. 由于全局截面函子是右伴随, 它保持有限极限; 特别地, <span class="math math-inline">$\Gamma_X\Omega Z\simeq\Omega\Gamma_XZ$</span>, 故 <span class="math math-inline">$\pi_0\Gamma_X\Omega Z\cong\pi_1\Gamma_XZ$</span>.</p>
+<p>Plus Principle 在此采用如下表述：若一个带点对象 <span class="math math-inline">$A$</span> 满足</p>
+<p><span class="math math-display">$$
 \tau_{\leq1}A\simeq1,\  \Sigma A\simeq1,
-$$</p>
-<p>是否必有 $A\simeq1$？第一个条件是<strong>内部单连通</strong>, 第二个条件是<strong>纬悬可缩</strong>. 我们将直接构造一个满足前两个条件但具有非零全局环路的对象.</p>
-<p>我们始终工作于普通的 $\mathsf{Ani}$-值层范畴 $\operatorname{Shv}(-;\mathsf{Ani})$, 不在定义或构造余极限后进行超完备化.</p>
+$$</span></p>
+<p>是否必有 <span class="math math-inline">$A\simeq1$</span>？第一个条件是<strong>内部单连通</strong>, 第二个条件是<strong>纬悬可缩</strong>. 我们将直接构造一个满足前两个条件但具有非零全局环路的对象.</p>
+<p>我们始终工作于普通的 <span class="math math-inline">$\mathsf{Ani}$</span>-值层范畴 <span class="math math-inline">$\operatorname{Shv}(-;\mathsf{Ani})$</span>, 不在定义或构造余极限后进行超完备化.</p>
 <h2>2. 基本层与有限坐标计算</h2>
 <p>考虑拓扑空间
-$$
+<span class="math math-display">$$
 P=\{+,o,-\},\ 
 \operatorname{Open}(P)=\{\varnothing,\{o\},\{o,+\},\{o,-\},P\}.
-$$</p>
-<p>记 $U_+=\{o,+\}$、$U_-=\{o,-\}$. 那么 $P$ 上的生象值层等价于图表</p>
-<p>$$
+$$</span></p>
+<p>记 <span class="math math-inline">$U_+=\{o,+\}$</span>、<span class="math math-inline">$U_-=\{o,-\}$</span>. 那么 <span class="math math-inline">$P$</span> 上的生象值层等价于图表</p>
+<p><span class="math math-display">$$
 E_+\longrightarrow E_o\longleftarrow E_-,
-$$</p>
+$$</span></p>
 <p>且全局截面由拉回计算：</p>
-<p>$$
+<p><span class="math math-display">$$
 \Gamma_PE\simeq E_+\times_{E_o}E_-.
-$$</p>
-<p>特别地, 有限积 $P^m$ 上的层可由各点最小开邻域所构成的有限图表描述, 其有限极限、余极限、纬悬和压缩积均逐点计算.</p>
+$$</span></p>
+<p>特别地, 有限积 <span class="math math-inline">$P^m$</span> 上的层可由各点最小开邻域所构成的有限图表描述, 其有限极限、余极限、纬悬和压缩积均逐点计算.</p>
 <p>定义带点层</p>
-<p>$$
+<p><span class="math math-display">$$
 L=\bigl(*\longrightarrow S^1\longleftarrow *\bigr),
-$$</p>
-<p>箭头取基点映射. 每个点值都连通, 所以 $L$ 内部连通; 另一方面</p>
-<p>$$
+$$</span></p>
+<p>箭头取基点映射. 每个点值都连通, 所以 <span class="math math-inline">$L$</span> 内部连通; 另一方面</p>
+<p><span class="math math-display">$$
 \Gamma_PL\simeq *\times_{S^1}*\simeq\Omega S^1 = \mathbb Z.
-$$</p>
-<p>固定代表 $1\in\mathbb Z$ 的带点映射
-$$
+$$</span></p>
+<p>固定代表 <span class="math math-inline">$1\in\mathbb Z$</span> 的带点映射
+<span class="math math-display">$$
 \alpha:\operatorname{const}S^0\to L.
-$$</p>
+$$</span></p>
 <p>置
-$$
+<span class="math math-display">$$
 X=P^{\mathbb N},\ 
 \mathcal X=\operatorname{Shv}(X;\mathsf{Ani}),
-$$</p>
-<p>并沿第 $i$ 个坐标投影 $P^{\mathbb{N}} \to P$ 拉回 $L$ 与 $\alpha$, 分别记为 $L_i$ 和 $\alpha_i:\operatorname{const}S^0\to L_i$.</p>
+$$</span></p>
+<p>并沿第 <span class="math math-inline">$i$</span> 个坐标投影 <span class="math math-inline">$P^{\mathbb{N}} \to P$</span> 拉回 <span class="math math-inline">$L$</span> 与 <span class="math math-inline">$\alpha$</span>, 分别记为 <span class="math math-inline">$L_i$</span> 和 <span class="math math-inline">$\alpha_i:\operatorname{const}S^0\to L_i$</span>.</p>
 <h3>引理 2.1（有限坐标不改变全局截面）</h3>
-<p>设 $J\subset\mathbb N$ 有限, $p_J:X\to P^J$ 为坐标投影, $E$ 为 $P^J$ 上的生象值层, 则</p>
-<p>$$
+<p>设 <span class="math math-inline">$J\subset\mathbb N$</span> 有限, <span class="math math-inline">$p_J:X\to P^J$</span> 为坐标投影, <span class="math math-inline">$E$</span> 为 <span class="math math-inline">$P^J$</span> 上的生象值层, 则</p>
+<p><span class="math math-display">$$
 \Gamma_X(p_J^*E)\simeq\Gamma_{P^J}E.
-$$</p>
-<p><strong>证明.</strong> 我们证明更一般的命题. 设 $f:Y\to Z$ 为开映射, 且 $f$ 的每条纤维不可约
-(等价地, 对任意开集 $B,C\subseteq Y$ 有 $f(B\cap C)=fB\cap fC$). 则对 $Z$ 上任意层 $E$
-与开集 $U\subseteq Y$ 有</p>
-<p>$$
+$$</span></p>
+<p><strong>证明.</strong> 我们证明更一般的命题. 设 <span class="math math-inline">$f:Y\to Z$</span> 为开映射, 且 <span class="math math-inline">$f$</span> 的每条纤维不可约
+(等价地, 对任意开集 <span class="math math-inline">$B,C\subseteq Y$</span> 有 <span class="math math-inline">$f(B\cap C)=fB\cap fC$</span>). 则对 <span class="math math-inline">$Z$</span> 上任意层 <span class="math math-inline">$E$</span>
+与开集 <span class="math math-inline">$U\subseteq Y$</span> 有</p>
+<p><span class="math math-display">$$
 (f^*E)(U)\simeq E(fU);
-$$</p>
-<p>若 $f$ 还是满射, 则 $\Gamma_Yf^*E\simeq\Gamma_ZE$.</p>
-<p>事实上, 因 $f$ 开, 故逆像预层为</p>
-<p>$$
+$$</span></p>
+<p>若 <span class="math math-inline">$f$</span> 还是满射, 则 <span class="math math-inline">$\Gamma_Yf^*E\simeq\Gamma_ZE$</span>.</p>
+<p>事实上, 因 <span class="math math-inline">$f$</span> 开, 故逆像预层为</p>
+<p><span class="math math-display">$$
 (f^{\mathrm{pre},*}E)(U)=\operatorname*{colim}_{fU\subseteq V}E(V)\simeq E(fU).
-$$</p>
-<p>再设 $U=\bigcup_\alpha U_\alpha$ 为开覆盖. 由假设, $f$ 保持开集的有限交, 于是预层 $E$ 的层条件和 $E\circ f$ 的层条件等价; 当 $E$ 是层时 $E\circ f$ 也是层.</p>
-<p>现取 $f=p_J$. 坐标投影是开映射, 且 $p_J^{-1}(z)\cong P^{\mathbb N\setminus J}$. 由于 $o$ 属于 $P$ 的每个非空开集, 纤维的每个非空开集都含有全 $o$ 点, 故纤维内任意两个非空开集相交. 结论得证.</p>
-<p><strong>说明.</strong> 上述一般事实还给出 $(p_J)_*p_J^*\simeq\mathrm{id}$, 即 $p_J^*$ 全忠实, 几何态射
-$\mathcal X\to\operatorname{Shv}(P^J;\mathsf{Ani})$ 连通. 不可约性不能减弱为连通性: 若纤维取 $S^1$,
-常值预层在 $S^1$ 上有不连通的开集, 因而不是层, 层化不再平凡.</p>
+$$</span></p>
+<p>再设 <span class="math math-inline">$U=\bigcup_\alpha U_\alpha$</span> 为开覆盖. 由假设, <span class="math math-inline">$f$</span> 保持开集的有限交, 于是预层 <span class="math math-inline">$E$</span> 的层条件和 <span class="math math-inline">$E\circ f$</span> 的层条件等价; 当 <span class="math math-inline">$E$</span> 是层时 <span class="math math-inline">$E\circ f$</span> 也是层.</p>
+<p>现取 <span class="math math-inline">$f=p_J$</span>. 坐标投影是开映射, 且 <span class="math math-inline">$p_J^{-1}(z)\cong P^{\mathbb N\setminus J}$</span>. 由于 <span class="math math-inline">$o$</span> 属于 <span class="math math-inline">$P$</span> 的每个非空开集, 纤维的每个非空开集都含有全 <span class="math math-inline">$o$</span> 点, 故纤维内任意两个非空开集相交. 结论得证.</p>
+<p><strong>说明.</strong> 上述一般事实还给出 <span class="math math-inline">$(p_J)_*p_J^*\simeq\mathrm{id}$</span>, 即 <span class="math math-inline">$p_J^*$</span> 全忠实, 几何态射
+<span class="math math-inline">$\mathcal X\to\operatorname{Shv}(P^J;\mathsf{Ani})$</span> 连通. 不可约性不能减弱为连通性: 若纤维取 <span class="math math-inline">$S^1$</span>,
+常值预层在 <span class="math math-inline">$S^1$</span> 上有不连通的开集, 因而不是层, 层化不再平凡.</p>
 <h3>引理 2.2（独立坐标上的球面生成元）</h3>
-<p>设 $i_1,\ldots,i_m$ 两两不同, 并令</p>
-<p>$$
+<p>设 <span class="math math-inline">$i_1,\ldots,i_m$</span> 两两不同, 并令</p>
+<p><span class="math math-display">$$
 D=L_{i_1}\wedge\cdots\wedge L_{i_m},
-$$
-下图展示了 $m=2$ 的情形:
-$$
+$$</span>
+下图展示了 <span class="math math-inline">$m=2$</span> 的情形:
+<span class="math math-display">$$
 D=
-\begin{pmatrix}</p>
-<ul>
-<li>&amp; \rightarrow &amp; * &amp; \leftarrow &amp; * \
-\downarrow &amp;  &amp; \downarrow &amp;  &amp; \downarrow \</li>
-<li>&amp; \rightarrow &amp; S^2 &amp; \leftarrow &amp; * \
-\uparrow &amp;  &amp; \uparrow &amp;  &amp; \uparrow \</li>
-<li>&amp; \rightarrow &amp; * &amp; \leftarrow &amp; *
+\begin{pmatrix}
+* &amp; \rightarrow &amp; * &amp; \leftarrow &amp; * \\
+\downarrow &amp;  &amp; \downarrow &amp;  &amp; \downarrow \\
+* &amp; \rightarrow &amp; S^2 &amp; \leftarrow &amp; * \\
+\uparrow &amp;  &amp; \uparrow &amp;  &amp; \uparrow \\
+* &amp; \rightarrow &amp; * &amp; \leftarrow &amp; *
 \end{pmatrix}.
-$$
-注意由极限的 Fubini 原理, 图表 $D$ 的极限可写为 $m$ 重极限 $\Omega^m S^m$. 由引理 2.1, $\Gamma_X$ 可在 $P^m$ 上计算. 那么
-$$
+$$</span>
+注意由极限的 Fubini 原理, 图表 <span class="math math-inline">$D$</span> 的极限可写为 <span class="math math-inline">$m$</span> 重极限 <span class="math math-inline">$\Omega^m S^m$</span>. 由引理 2.1, <span class="math math-inline">$\Gamma_X$</span> 可在 <span class="math math-inline">$P^m$</span> 上计算. 那么
+<span class="math math-display">$$
 \Gamma_XD\simeq\Omega^mS^m,\ 
 \Gamma_X\Omega\Sigma D\simeq\Omega^{m+1}S^{m+1}.
-$$</li>
-</ul>
+$$</span></p>
 <p>再令
-$$
+<span class="math math-display">$$
 \beta=\alpha_{i_1}\wedge\cdots\wedge\alpha_{i_m}:S^0\to D.
-$$
-容易看到 $\beta$ 在 $\pi_0\Gamma_XD = \mathbb Z$ 中对应 $\pm1$; 其经单位 $D\to\Omega\Sigma D$ 的像也对应整数生成元.</p>
+$$</span>
+容易看到 <span class="math math-inline">$\beta$</span> 在 <span class="math math-inline">$\pi_0\Gamma_XD = \mathbb Z$</span> 中对应 <span class="math math-inline">$\pm1$</span>; 其经单位 <span class="math math-inline">$D\to\Omega\Sigma D$</span> 的像也对应整数生成元.</p>
 <p>(以上核查完毕.)</p>
 <hr />
 <h2>3. Whitehead 映射与望远镜</h2>
-<p>对带点对象 $U,V$, 其纬悬—圈单位诱导两条映射</p>
-<p>$$
+<p>对带点对象 <span class="math math-inline">$U,V$</span>, 其纬悬—圈单位诱导两条映射</p>
+<p><span class="math math-display">$$
 U,V\longrightarrow\Omega(\Sigma U\vee\Sigma V).
-$$</p>
+$$</span></p>
 <p>取这两条映射的 Samelson 交换子并作伴随, 定义广义 <span class="link local"><a href="./Whitehead乘积.html" title="Whitehead 乘积 [Whitehead乘积]">Whitehead 映射</a></span></p>
-<p>$$
+<p><span class="math math-display">$$
 \omega_{U,V}:\Sigma(U\wedge V)\longrightarrow\Sigma U\vee\Sigma V.
-$$</p>
+$$</span></p>
 <h3>引理 3.1（纬悬消去）</h3>
-<p>对于任意带点 $U,V$, 有 $\Sigma\omega_{U,V}\simeq0$.</p>
-<p><em>证明.</em> 令 $j:\Sigma U\vee\Sigma V\to\Sigma U\times\Sigma V$ 为规范映射. 两条来自不同乘积分量的圈生象映射互相交换, 所以 $j\omega_{U,V}\simeq0$. 另一方面, 规范映射 $\Sigma j$ 有左逆：利用纬悬的 pinch map 以及到两个因子的投影, 可由 $\Sigma(\Sigma U\times\Sigma V)$ 构造到 $\Sigma^2U\vee\Sigma^2V$ 的回缩. 因此 $\Sigma\omega_{U,V}\simeq0$. $\square$</p>
-<p>对 $k\geq1$ 定义</p>
-<p>$$
+<p>对于任意带点 <span class="math math-inline">$U,V$</span>, 有 <span class="math math-inline">$\Sigma\omega_{U,V}\simeq0$</span>.</p>
+<p><em>证明.</em> 令 <span class="math math-inline">$j:\Sigma U\vee\Sigma V\to\Sigma U\times\Sigma V$</span> 为规范映射. 两条来自不同乘积分量的圈生象映射互相交换, 所以 <span class="math math-inline">$j\omega_{U,V}\simeq0$</span>. 另一方面, 规范映射 <span class="math math-inline">$\Sigma j$</span> 有左逆：利用纬悬的 pinch map 以及到两个因子的投影, 可由 <span class="math math-inline">$\Sigma(\Sigma U\times\Sigma V)$</span> 构造到 <span class="math math-inline">$\Sigma^2U\vee\Sigma^2V$</span> 的回缩. 因此 <span class="math math-inline">$\Sigma\omega_{U,V}\simeq0$</span>. <span class="math math-inline">$\square$</span></p>
+<p>对 <span class="math math-inline">$k\geq1$</span> 定义</p>
+<p><span class="math math-display">$$
 \boxed{W_k=\bigvee_{i=1}^k\Sigma L_i.}
-$$</p>
-<p>给出 $g_k:W_k\to W_{k+1}$. 唯一地写</p>
-<p>$$
+$$</span></p>
+<p>给出 <span class="math math-inline">$g_k:W_k\to W_{k+1}$</span>. 唯一地写</p>
+<p><span class="math math-display">$$
 k=2^n+j-1,\  1\leq j\leq2^n,
-$$</p>
-<p>其中 $n\geq0$. 对每个 $i\ne j$, $g_k$ 在第 $i$ 个楔和分量上是进入目标同名分量的规范包含. 对第 $j$ 个分量, 定义其限制为</p>
-<p>$$
+$$</span></p>
+<p>其中 <span class="math math-inline">$n\geq0$</span>. 对每个 <span class="math math-inline">$i\ne j$</span>, <span class="math math-inline">$g_k$</span> 在第 <span class="math math-inline">$i$</span> 个楔和分量上是进入目标同名分量的规范包含. 对第 <span class="math math-inline">$j$</span> 个分量, 定义其限制为</p>
+<p><span class="math math-display">$$
 \Sigma L_j
 \xrightarrow{\ \Sigma(\mathrm{id}\wedge\alpha_{k+1})\ }
 \Sigma(L_j\wedge L_{k+1})
 \xrightarrow{\ \omega_{L_j,L_{k+1}}\ }
 \Sigma L_j\vee\Sigma L_{k+1}
 \longrightarrow W_{k+1}.
-$$</p>
-<p>这里第一个箭头使用 $\Sigma L_j\simeq\Sigma(L_j\wedge S^0)$. 最后定义<strong>Whitehead 积望远镜</strong></p>
-<p>$$
+$$</span></p>
+<p>这里第一个箭头使用 <span class="math math-inline">$\Sigma L_j\simeq\Sigma(L_j\wedge S^0)$</span>. 最后定义<strong>Whitehead 积望远镜</strong></p>
+<p><span class="math math-display">$$
 \boxed{F=\operatorname*{colim}_{k\geq1}(W_k,g_k)\in\mathcal X_*.}
-$$</p>
+$$</span></p>
 <p>定义只使用纬悬、有限楔和、smash product、Whitehead 映射和序列余极限.</p>
 <h3>引理 3.2（整轮纬悬为零）</h3>
-<p>对每个 $m=2^n$, 复合 $G_m=g_{2m-1}\circ\cdots\circ g_m:W_m\to W_{2m}$ 满足 $\Sigma G_m\simeq0$.</p>
-<p><em>证明.</em> 在 $k=m+j-1$ 时恰好处理第 $j$ 个旧分量, 并引入第 $m+j$ 个新分量. 整轮结束后, $G_m$ 在第 $j$ 个分量上的限制正是</p>
-<p>$$
+<p>对每个 <span class="math math-inline">$m=2^n$</span>, 复合 <span class="math math-inline">$G_m=g_{2m-1}\circ\cdots\circ g_m:W_m\to W_{2m}$</span> 满足 <span class="math math-inline">$\Sigma G_m\simeq0$</span>.</p>
+<p><em>证明.</em> 在 <span class="math math-inline">$k=m+j-1$</span> 时恰好处理第 <span class="math math-inline">$j$</span> 个旧分量, 并引入第 <span class="math math-inline">$m+j$</span> 个新分量. 整轮结束后, <span class="math math-inline">$G_m$</span> 在第 <span class="math math-inline">$j$</span> 个分量上的限制正是</p>
+<p><span class="math math-display">$$
 \Sigma L_j\to\Sigma(L_j\wedge L_{m+j})
 \xrightarrow{\omega}\Sigma L_j\vee\Sigma L_{m+j}\to W_{2m}.
-$$</p>
-<p>其纬悬由引理 3.1 为零. 有限楔和的映射由各分量决定, 故 $\Sigma G_m\simeq0$. $\square$</p>
+$$</span></p>
+<p>其纬悬由引理 3.1 为零. 有限楔和的映射由各分量决定, 故 <span class="math math-inline">$\Sigma G_m\simeq0$</span>. <span class="math math-inline">$\square$</span></p>
 <h2>4. 连通性与纬悬</h2>
 <h3>命题 4.1</h3>
-<p>$$
+<p><span class="math math-display">$$
 \tau_{\leq1}F\simeq1,\  \Sigma F\simeq1.
-$$</p>
-<p><em>证明.</em> 每个 $W_k$ 仅依赖有限坐标; 在 $P^k$ 的各个点, 它是若干 $S^2$ 的楔和（也可能是点）. 所以 $W_k$ 内部单连通, 即 $\tau_{\leq1}W_k\simeq1$. 截断保持余极限, 故</p>
-<p>$$
+$$</span></p>
+<p><em>证明.</em> 每个 <span class="math math-inline">$W_k$</span> 仅依赖有限坐标; 在 <span class="math math-inline">$P^k$</span> 的各个点, 它是若干 <span class="math math-inline">$S^2$</span> 的楔和（也可能是点）. 所以 <span class="math math-inline">$W_k$</span> 内部单连通, 即 <span class="math math-inline">$\tau_{\leq1}W_k\simeq1$</span>. 截断保持余极限, 故</p>
+<p><span class="math math-display">$$
 \tau_{\leq1}F\simeq\operatorname*{colim}_k\tau_{\leq1}W_k\simeq1.
-$$</p>
-<p>由共尾性, $F$ 亦是沿 $W_1\to W_2\to W_4\to W_8\to\cdots$ 的余极限. 纬悬与余极限交换, 而此子列的各个纬悬过渡映射由引理 3.2 零伦. 带点 ∞-范畴中, 过渡映射均零伦的序列的余极限为零对象：例如映入任意带点对象后得到一列过渡映射零伦的逆系统, 其同伦极限可缩. 因而 $\Sigma F\simeq1$. $\square$</p>
+$$</span></p>
+<p>由共尾性, <span class="math math-inline">$F$</span> 亦是沿 <span class="math math-inline">$W_1\to W_2\to W_4\to W_8\to\cdots$</span> 的余极限. 纬悬与余极限交换, 而此子列的各个纬悬过渡映射由引理 3.2 零伦. 带点 ∞-范畴中, 过渡映射均零伦的序列的余极限为零对象：例如映入任意带点对象后得到一列过渡映射零伦的逆系统, 其同伦极限可缩. 因而 <span class="math math-inline">$\Sigma F\simeq1$</span>. <span class="math math-inline">$\square$</span></p>
 <h2>5. 多线性 Samelson 词的非平凡性</h2>
-<p>对于某个 $m\geq1$, 取两两不同的 $i_1,\ldots,i_m$ 并置</p>
-<p>$$
+<p>对于某个 <span class="math math-inline">$m\geq1$</span>, 取两两不同的 <span class="math math-inline">$i_1,\ldots,i_m$</span> 并置</p>
+<p><span class="math math-display">$$
 M_s=L_{i_s},\quad
 A=M_1\vee\cdots\vee M_m,\quad
 D=M_1\wedge\cdots\wedge M_m.
-$$</p>
-<p>记 $b_s\in\pi_1\Gamma_X\Sigma A$ 为由 $\Sigma\alpha_{i_s}$ 给出的全局环路. 所谓<strong>多线性迭代交换子</strong>, 是对 $b_1,\ldots,b_m$ 作任意二叉括号运算 $[\ ,\ ]$ 得到的元素, 且每个 $b_s$ 恰出现一次.</p>
+$$</span></p>
+<p>记 <span class="math math-inline">$b_s\in\pi_1\Gamma_X\Sigma A$</span> 为由 <span class="math math-inline">$\Sigma\alpha_{i_s}$</span> 给出的全局环路. 所谓<strong>多线性迭代交换子</strong>, 是对 <span class="math math-inline">$b_1,\ldots,b_m$</span> 作任意二叉括号运算 <span class="math math-inline">$[\ ,\ ]$</span> 得到的元素, 且每个 <span class="math math-inline">$b_s$</span> 恰出现一次.</p>
 <h3>引理 5.1（多线性词检测）</h3>
-<p>任意这样的迭代交换子在 $\pi_1\Gamma_X\Sigma A$ 中均非单位元.</p>
-<p><em>证明.</em> 对给定的括号表达式, 按其叶子从左到右的次序重新编号 $M_1,\ldots,M_m$; 这不影响论断. 由 $M_s\to A\xrightarrow\eta\Omega\Sigma A$ 递归取 Samelson 交换子, 得到</p>
-<p>$$
+<p>任意这样的迭代交换子在 <span class="math math-inline">$\pi_1\Gamma_X\Sigma A$</span> 中均非单位元.</p>
+<p><em>证明.</em> 对给定的括号表达式, 按其叶子从左到右的次序重新编号 <span class="math math-inline">$M_1,\ldots,M_m$</span>; 这不影响论断. 由 <span class="math math-inline">$M_s\to A\xrightarrow\eta\Omega\Sigma A$</span> 递归取 Samelson 交换子, 得到</p>
+<p><span class="math math-display">$$
 \kappa:D\longrightarrow\Omega\Sigma A.
-$$</p>
-<p>在全局截面上, $\kappa$ 将 $\alpha_{i_1}\wedge\cdots\wedge\alpha_{i_m}$ 送到待检测的迭代交换子.</p>
-<p>**构造检测映射. ** 对带点连通对象 $A$, 标准自然 James 分裂给出</p>
-<p>$$
+$$</span></p>
+<p>在全局截面上, <span class="math math-inline">$\kappa$</span> 将 <span class="math math-inline">$\alpha_{i_1}\wedge\cdots\wedge\alpha_{i_m}$</span> 送到待检测的迭代交换子.</p>
+<p><strong>构造检测映射. </strong> 对带点连通对象 <span class="math math-inline">$A$</span>, 标准自然 James 分裂给出</p>
+<p><span class="math math-display">$$
 \Sigma\Omega\Sigma A\simeq\bigvee_{r\geq1}\Sigma A^{\wedge r}.
 \tag{5.1}
-$$</p>
-<p>取与 James 滤过兼容的标准分裂. 先投影到长度 $m$, 再利用压缩积对楔和的分配律, 投影到有序下标 $(1,2,\ldots,m)$ 对应的分量：</p>
-<p>$$
+$$</span></p>
+<p>取与 James 滤过兼容的标准分裂. 先投影到长度 <span class="math math-inline">$m$</span>, 再利用压缩积对楔和的分配律, 投影到有序下标 <span class="math math-inline">$(1,2,\ldots,m)$</span> 对应的分量：</p>
+<p><span class="math math-display">$$
 \Sigma\Omega\Sigma A
 \longrightarrow\Sigma A^{\wedge m}
 \longrightarrow\Sigma D.
-$$</p>
+$$</span></p>
 <p>其伴随为一个自然带点映射</p>
-<p>$$
+<p><span class="math math-display">$$
 h:\Omega\Sigma A\longrightarrow\Omega\Sigma D.
-$$</p>
-<p>所需 James 分裂在 ∞-意象 中适用于带点连通对象; 此处也可先在有限生象 $P^m$ 的每个图表点应用普通生象的自然分裂, 再拉回到 $X$ [2,3].</p>
-<p><strong>中央点上的同调计算.</strong> 在 $P^m$ 的全 $o$ 点, 有</p>
-<p>$$
+$$</span></p>
+<p>所需 James 分裂在 ∞-意象 中适用于带点连通对象; 此处也可先在有限生象 <span class="math math-inline">$P^m$</span> 的每个图表点应用普通生象的自然分裂, 再拉回到 <span class="math math-inline">$X$</span> [2,3].</p>
+<p><strong>中央点上的同调计算.</strong> 在 <span class="math math-inline">$P^m$</span> 的全 <span class="math math-inline">$o$</span> 点, 有</p>
+<p><span class="math math-display">$$
 A_o\simeq\bigvee_{s=1}^m S^1,\quad
 D_o\simeq S^m,\quad
 \Omega\Sigma A_o\simeq\Omega\Bigl(\bigvee_{s=1}^mS^2\Bigr).
-$$</p>
-<p>设 $x_s\in H_1(\Omega\Sigma A_o;\mathbb F_2)$ 为第 $s$ 个纬悬单位的同调类. Bott–Samelson 计算给出</p>
-<p>$$
+$$</span></p>
+<p>设 <span class="math math-inline">$x_s\in H_1(\Omega\Sigma A_o;\mathbb F_2)$</span> 为第 <span class="math math-inline">$s$</span> 个纬悬单位的同调类. Bott–Samelson 计算给出</p>
+<p><span class="math math-display">$$
 H_*(\Omega\Sigma A_o;\mathbb F_2)
 \cong\mathbb F_2\langle x_1,\ldots,x_m\rangle.
-$$</p>
-<p>Samelson 括号在 Hurewicz 同态下成为分次 Pontryagin 交换子; 模 $2$ 时按 $[u,v]\mapsto uv+vu$ 展开. 因此 $\kappa_o:S^m\to\Omega\Sigma A_o$ 的底维同调类, 是具有指定二叉括号形式的非交换多项式. <strong>有序字 $x_1x_2\cdots x_m$ 的系数恰为 $1$</strong>：在每一处分叉都取左块随后接右块给出此字; 任何一次对调两个互不相交的块都不能再得到这个字.</p>
-<p>式 (5.1) 的标准长度投影在该维同调中提取长度 $m$ 的张量词, 随后有序分量投影提取上述系数. 因此复合</p>
-<p>$$
+$$</span></p>
+<p>Samelson 括号在 Hurewicz 同态下成为分次 Pontryagin 交换子; 模 <span class="math math-inline">$2$</span> 时按 <span class="math math-inline">$[u,v]\mapsto uv+vu$</span> 展开. 因此 <span class="math math-inline">$\kappa_o:S^m\to\Omega\Sigma A_o$</span> 的底维同调类, 是具有指定二叉括号形式的非交换多项式. <strong>有序字 <span class="math math-inline">$x_1x_2\cdots x_m$</span> 的系数恰为 <span class="math math-inline">$1$</span></strong>：在每一处分叉都取左块随后接右块给出此字; 任何一次对调两个互不相交的块都不能再得到这个字.</p>
+<p>式 (5.1) 的标准长度投影在该维同调中提取长度 <span class="math math-inline">$m$</span> 的张量词, 随后有序分量投影提取上述系数. 因此复合</p>
+<p><span class="math math-display">$$
 q=(h\kappa)_o:S^m\longrightarrow\Omega S^{m+1}
-$$</p>
-<p>在 $H_m(-;\mathbb F_2)$ 上非零. 由于</p>
-<p>$$
+$$</span></p>
+<p>在 <span class="math math-inline">$H_m(-;\mathbb F_2)$</span> 上非零. 由于</p>
+<p><span class="math math-display">$$
 \pi_m\Omega S^{m+1}\cong\pi_{m+1}S^{m+1}\cong\mathbb Z,
-$$</p>
-<p>且底维 Hurewicz 映射为同构, $q$ 代表一个奇数 $d\in\mathbb Z$, 特别是 $d\ne0$.</p>
-<p><strong>回到全局截面.</strong> $D$ 与 $\Omega\Sigma D$ 的有限图表都只在全 $o$ 点非平凡. 故两者之间的自然变换 $h\kappa$ 由中央点的映射 $q$ 决定; 逐坐标取拉回表明其全局截面映射对应于</p>
-<p>$$
+$$</span></p>
+<p>且底维 Hurewicz 映射为同构, <span class="math math-inline">$q$</span> 代表一个奇数 <span class="math math-inline">$d\in\mathbb Z$</span>, 特别是 <span class="math math-inline">$d\ne0$</span>.</p>
+<p><strong>回到全局截面.</strong> <span class="math math-inline">$D$</span> 与 <span class="math math-inline">$\Omega\Sigma D$</span> 的有限图表都只在全 <span class="math math-inline">$o$</span> 点非平凡. 故两者之间的自然变换 <span class="math math-inline">$h\kappa$</span> 由中央点的映射 <span class="math math-inline">$q$</span> 决定; 逐坐标取拉回表明其全局截面映射对应于</p>
+<p><span class="math math-display">$$
 \Omega^m q:\Omega^mS^m\longrightarrow\Omega^{m+1}S^{m+1}.
-$$</p>
-<p>由引理 2.2, $\alpha_{i_1}\wedge\cdots\wedge\alpha_{i_m}$ 在 $\pi_0\Gamma_XD\cong\mathbb Z$ 中是生成元; 其在 $\pi_0\Gamma_X\Omega\Sigma D\cong\mathbb Z$ 中的像是 $\pm d\ne0$. 所以它先经 $\kappa$ 所得的元素也非零. 这个元素正是待检测的迭代交换子. $\square$</p>
-<p><strong>说明.</strong> 检测映射 $h$ 不要求为环路生象乘法同态; 它是带点映射, 足以在路径分支上区分所需元素与基点.</p>
+$$</span></p>
+<p>由引理 2.2, <span class="math math-inline">$\alpha_{i_1}\wedge\cdots\wedge\alpha_{i_m}$</span> 在 <span class="math math-inline">$\pi_0\Gamma_XD\cong\mathbb Z$</span> 中是生成元; 其在 <span class="math math-inline">$\pi_0\Gamma_X\Omega\Sigma D\cong\mathbb Z$</span> 中的像是 <span class="math math-inline">$\pm d\ne0$</span>. 所以它先经 <span class="math math-inline">$\kappa$</span> 所得的元素也非零. 这个元素正是待检测的迭代交换子. <span class="math math-inline">$\square$</span></p>
+<p><strong>说明.</strong> 检测映射 <span class="math math-inline">$h$</span> 不要求为环路生象乘法同态; 它是带点映射, 足以在路径分支上区分所需元素与基点.</p>
 <h2>6. 全局截面连续性与最后的非平凡性</h2>
 <h3>引理 6.1（滤余极限连续性）</h3>
-<p>对 $\mathcal X=\operatorname{Shv}(P^{\mathbb N};\mathsf{Ani})$ 中任意滤图表 $(E_\lambda)$, 有</p>
-<p>$$
+<p>对 <span class="math math-inline">$\mathcal X=\operatorname{Shv}(P^{\mathbb N};\mathsf{Ani})$</span> 中任意滤图表 <span class="math math-inline">$(E_\lambda)$</span>, 有</p>
+<p><span class="math math-display">$$
 \Gamma_X\!\left(\operatorname*{colim}_\lambda E_\lambda\right)
 \simeq\operatorname*{colim}_\lambda\Gamma_XE_\lambda.
-$$</p>
-<p><em>证明.</em> $X$ 的有限坐标柱状开集构成一个对有限交、有限并封闭的紧开基, 且 $X$ 本身为紧开集. 这使 $X$ 成为 coherent 拓扑空间. 对这种空间, 普通生象值层可在紧开集基上表述：$E(\varnothing)\simeq*$, 且任意紧开 $U,V$ 满足</p>
-<p>$$
+$$</span></p>
+<p><em>证明.</em> <span class="math math-inline">$X$</span> 的有限坐标柱状开集构成一个对有限交、有限并封闭的紧开基, 且 <span class="math math-inline">$X$</span> 本身为紧开集. 这使 <span class="math math-inline">$X$</span> 成为 coherent 拓扑空间. 对这种空间, 普通生象值层可在紧开集基上表述：<span class="math math-inline">$E(\varnothing)\simeq*$</span>, 且任意紧开 <span class="math math-inline">$U,V$</span> 满足</p>
+<p><span class="math math-display">$$
 E(U\cup V)\simeq E(U)\times_{E(U\cap V)}E(V).
-$$</p>
-<p>由于生象中的滤余极限与有限同伦极限交换, 在紧开基上逐值取滤余极限仍满足上述层条件. 因此普通层范畴的滤余极限在紧开基上逐值计算. 特别地, 对紧开集 $X$ 取值便得到所需等价. 这也是 HTT 命题 6.5.4.4 证明中使用的连续性结论 [1]. $\square$</p>
-<p>对每个 $k$, 由 $\Sigma\alpha_i:S^1\to\Sigma L_i$ 及楔和包含, 定义</p>
-<p>$$
+$$</span></p>
+<p>由于生象中的滤余极限与有限同伦极限交换, 在紧开基上逐值取滤余极限仍满足上述层条件. 因此普通层范畴的滤余极限在紧开基上逐值计算. 特别地, 对紧开集 <span class="math math-inline">$X$</span> 取值便得到所需等价. 这也是 HTT 命题 6.5.4.4 证明中使用的连续性结论 [1]. <span class="math math-inline">$\square$</span></p>
+<p>对每个 <span class="math math-inline">$k$</span>, 由 <span class="math math-inline">$\Sigma\alpha_i:S^1\to\Sigma L_i$</span> 及楔和包含, 定义</p>
+<p><span class="math math-display">$$
 a_i^{(k)}\in\pi_1\Gamma_XW_k,\  1\leq i\leq k.
-$$</p>
-<p>根据 Whitehead 映射的定义, 若 $k=2^n+j-1$, 则 $(g_k)_*$ 满足</p>
-<p>$$
+$$</span></p>
+<p>根据 Whitehead 映射的定义, 若 <span class="math math-inline">$k=2^n+j-1$</span>, 则 <span class="math math-inline">$(g_k)_*$</span> 满足</p>
+<p><span class="math math-display">$$
 a_j^{(k)}\longmapsto
 [a_j^{(k+1)},a_{k+1}^{(k+1)}],
 \ 
 a_i^{(k)}\longmapsto a_i^{(k+1)}\quad(i\ne j).
 \tag{6.1}
-$$</p>
-<p>令 $t_k\in\pi_1\Gamma_XW_k$ 是第一阶段 $a_1^{(1)}$ 在第 $k$ 阶段的像. 由 (6.1) 归纳可知, $t_k$ 是 $a_1^{(k)},\ldots,a_k^{(k)}$ 的多线性迭代交换子, 各字母恰好出现一次. 例如</p>
-<p>$$
+$$</span></p>
+<p>令 <span class="math math-inline">$t_k\in\pi_1\Gamma_XW_k$</span> 是第一阶段 <span class="math math-inline">$a_1^{(1)}$</span> 在第 <span class="math math-inline">$k$</span> 阶段的像. 由 (6.1) 归纳可知, <span class="math math-inline">$t_k$</span> 是 <span class="math math-inline">$a_1^{(k)},\ldots,a_k^{(k)}$</span> 的多线性迭代交换子, 各字母恰好出现一次. 例如</p>
+<p><span class="math math-display">$$
 \begin{aligned}
 t_1&amp;=a_1,\\
 t_2&amp;=[a_1,a_2],\\
 t_3&amp;=[[a_1,a_3],a_2],\\
 t_4&amp;=[[a_1,a_3],[a_2,a_4]].
 \end{aligned}
-$$</p>
-<p>（各式中的 $a_i$ 均指当前阶段的同名生成元. ）由引理 5.1,</p>
-<p>$$
+$$</span></p>
+<p>（各式中的 <span class="math math-inline">$a_i$</span> 均指当前阶段的同名生成元. ）由引理 5.1,</p>
+<p><span class="math math-display">$$
 \boxed{t_k\ne1\quad\text{对所有 }k\geq1.}
-$$</p>
-<p>引理 6.1 给出 $\Gamma_XF\simeq\operatorname*{colim}_k\Gamma_XW_k$. 又因为 $S^1$ 是生象范畴中的紧对象, $\pi_1$ 与滤余极限交换, 故</p>
-<p>$$
+$$</span></p>
+<p>引理 6.1 给出 <span class="math math-inline">$\Gamma_XF\simeq\operatorname*{colim}_k\Gamma_XW_k$</span>. 又因为 <span class="math math-inline">$S^1$</span> 是生象范畴中的紧对象, <span class="math math-inline">$\pi_1$</span> 与滤余极限交换, 故</p>
+<p><span class="math math-display">$$
 \pi_1\Gamma_XF\cong
 \operatorname*{colim}_k\pi_1\Gamma_XW_k.
-$$</p>
-<p>群的滤余极限中, 一个元素等于单位元, 当且仅当它在某个有限后续阶段已经成为单位元. 上式和 $t_k\ne1$ 表明 $a_1^{(1)}$ 的像在 $\pi_1\Gamma_XF$ 中非零. 因此</p>
-<p>$$
+$$</span></p>
+<p>群的滤余极限中, 一个元素等于单位元, 当且仅当它在某个有限后续阶段已经成为单位元. 上式和 <span class="math math-inline">$t_k\ne1$</span> 表明 <span class="math math-inline">$a_1^{(1)}$</span> 的像在 <span class="math math-inline">$\pi_1\Gamma_XF$</span> 中非零. 因此</p>
+<p><span class="math math-display">$$
 \boxed{\pi_1\Gamma_XF\ne1,\  F\not\simeq1.}
-$$</p>
+$$</span></p>
 <p>结合命题 4.1, 得到主结论.</p>
 <h3>主定理（本文构造所声称的结论）</h3>
 <p>在普通层 ∞-意象</p>
-<p>$$
+<p><span class="math math-display">$$
 \mathcal X=\operatorname{Shv}(P^{\mathbb N};\mathsf{Ani})
-$$</p>
+$$</span></p>
 <p>中, 由第 3 节的过渡映射构成的带点望远镜</p>
-<p>$$
+<p><span class="math math-display">$$
 F=\operatorname*{colim}_{k\geq1}
 \left(\bigvee_{i=1}^{k}\Sigma L_i,g_k\right)
-$$</p>
+$$</span></p>
 <p>满足</p>
-<p>$$
+<p><span class="math math-display">$$
 \boxed{\tau_{\leq1}F\simeq1,\ \Sigma F\simeq1,\  F\not\simeq1.}
-$$</p>
-<p>若上述检测与连续性论证经独立审核成立, 该对象便给出 Plus Principle 在一般 Grothendieck ∞-意象 中的反例. $\blacksquare$</p>
+$$</span></p>
+<p>若上述检测与连续性论证经独立审核成立, 该对象便给出 Plus Principle 在一般 Grothendieck ∞-意象 中的反例. <span class="math math-inline">$\blacksquare$</span></p>
 <h2>7. 依赖的标准事实与适用范围</h2>
 <p>这份证明使用的主要标准输入是：带点连通对象的<strong>自然 James 分裂</strong>、在楔和圆上的 <strong>Bott–Samelson 张量代数同调计算</strong>（包括 Samelson 积的 Hurewicz 交换子公式）, 以及 <strong>coherent 拓扑空间的普通生象值层在紧开集上逐值计算滤余极限</strong>. Whitehead 映射的纬悬消去、有限 Alexandrov 空间上的拉回和球面底维 Hurewicz 同构则为经典计算.</p>
-<p>上述余极限必须形成于普通 $\operatorname{Shv}(X;\mathsf{Ani})$, 而不能在取余极限的同时改为超完备层范畴：超完备化后的全局截面一般不保滤余极限. 无限三点生象乘积正是 Lurie 所给此种现象的标准例子 [1, Counterexample 6.5.4.5].</p>
+<p>上述余极限必须形成于普通 <span class="math math-inline">$\operatorname{Shv}(X;\mathsf{Ani})$</span>, 而不能在取余极限的同时改为超完备层范畴：超完备化后的全局截面一般不保滤余极限. 无限三点生象乘积正是 Lurie 所给此种现象的标准例子 [1, Counterexample 6.5.4.5].</p>
 <h2>参考文献</h2>
 <ol>
 <li>Jacob Lurie, <em>Higher Topos Theory</em>, Princeton University Press, 2009, Proposition 6.5.4.4 and Counterexample 6.5.4.5. https://www.math.ias.edu/~lurie/papers/HTT.pdf</li>

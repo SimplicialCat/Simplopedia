@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,87 +19,88 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
 
 <article><section class="block" data-taxon=""><details open><summary id="力迫法"><header><h1><span class="taxon"></span>力迫法 <a class="slug" href="./力迫法.html">[力迫法]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></summary>
 <h2>观念</h2>
-<p>设有完备 <span class="link local"><a href="./Boole代数.html" title="Boole 代数 [Boole代数]">Boole 代数</a></span> $\mathbb B$, 以及一个赋予某种命题逻辑句子真值的映射
-$$
+<p>设有完备 <span class="link local"><a href="./Boole代数.html" title="Boole 代数 [Boole代数]">Boole 代数</a></span> <span class="math math-inline">$\mathbb B$</span>, 以及一个赋予某种命题逻辑句子真值的映射
+<span class="math math-display">$$
 [\![-]\!]\colon \mathrm{Sen} \to \mathbb{B},
-$$
-考虑元素 $p\in \mathbb B\setminus \{\bot\}$, 称为<strong>条件</strong>;</p>
+$$</span>
+考虑元素 <span class="math math-inline">$p\in \mathbb B\setminus \{\bot\}$</span>, 称为<strong>条件</strong>;</p>
 <ul>
 <li>在偏序关系下越小的条件就越强;</li>
-<li>对于 $q\leq p$, 称 $q$ 为 $p$ 的<strong>扩展</strong>;</li>
-<li>最大元 $\top$ 是空条件.</li>
+<li>对于 <span class="math math-inline">$q\leq p$</span>, 称 <span class="math math-inline">$q$</span> 为 <span class="math math-inline">$p$</span> 的<strong>扩展</strong>;</li>
+<li>最大元 <span class="math math-inline">$\top$</span> 是空条件.</li>
 </ul>
-<p>对任意句子 $\varphi\in\mathrm{Sen}$, 若
-$$
+<p>对任意句子 <span class="math math-inline">$\varphi\in\mathrm{Sen}$</span>, 若
+<span class="math math-display">$$
 p \leq [\![\varphi]\!]
-$$
-称 $p$ <strong>力迫</strong> (force) $\varphi$, 记为 $p \Vdash \varphi$.</p>
+$$</span>
+称 <span class="math math-inline">$p$</span> <strong>力迫</strong> (force) <span class="math math-inline">$\varphi$</span>, 记为 <span class="math math-inline">$p \Vdash \varphi$</span>.</p>
 <p>那么有如下性质:</p>
 <ul>
-<li>$p \Vdash (\varphi \land \psi)$ 当且仅当 $p \Vdash \varphi$ 且 $p \Vdash \psi$;</li>
-<li>$p \Vdash (\varphi \lor \psi)$ 当且仅当对任意 $q\leq p$ 存在 $r\leq q$, 使得 $r\Vdash\varphi$ 或 $r\Vdash\psi$;</li>
-<li>$p \Vdash (\varphi \to \psi)$ 当且仅当对任意 $q\leq p$, 都有 $q\Vdash\varphi$ 蕴涵 $q\Vdash\psi$;</li>
-<li>$p\Vdash\top$ 永远成立; $p\Vdash\bot$ 永远不成立.</li>
+<li><span class="math math-inline">$p \Vdash (\varphi \land \psi)$</span> 当且仅当 <span class="math math-inline">$p \Vdash \varphi$</span> 且 <span class="math math-inline">$p \Vdash \psi$</span>;</li>
+<li><span class="math math-inline">$p \Vdash (\varphi \lor \psi)$</span> 当且仅当对任意 <span class="math math-inline">$q\leq p$</span> 存在 <span class="math math-inline">$r\leq q$</span>, 使得 <span class="math math-inline">$r\Vdash\varphi$</span> 或 <span class="math math-inline">$r\Vdash\psi$</span>;</li>
+<li><span class="math math-inline">$p \Vdash (\varphi \to \psi)$</span> 当且仅当对任意 <span class="math math-inline">$q\leq p$</span>, 都有 <span class="math math-inline">$q\Vdash\varphi$</span> 蕴涵 <span class="math math-inline">$q\Vdash\psi$</span>;</li>
+<li><span class="math math-inline">$p\Vdash\top$</span> 永远成立; <span class="math math-inline">$p\Vdash\bot$</span> 永远不成立.</li>
 </ul>
 <h2>例</h2>
 <h3>Cohen 与连续统假设</h3>
-<p>连续统假设说的是在 $\aleph_0$ 与 $2^{\aleph_0}$ 之间不存在一个基数. Cohen 用力迫法构造了一个 ZFC 的模型不满足连续统假设, 从而证明连续统假设独立于 ZFC.</p>
-<p>我们称 $2^{\omega}$ 的元素为实数.</p>
+<p>连续统假设说的是在 <span class="math math-inline">$\aleph_0$</span> 与 <span class="math math-inline">$2^{\aleph_0}$</span> 之间不存在一个基数. Cohen 用力迫法构造了一个 ZFC 的模型不满足连续统假设, 从而证明连续统假设独立于 ZFC.</p>
+<p>我们称 <span class="math math-inline">$2^{\omega}$</span> 的元素为实数.</p>
 <p>这个构造的关键可以理解为: 构造任意多两两不同的实数.</p>
-<p>设 $V$ 是 <span class="link local"><a href="./ZFC.html" title="ZFC [ZFC]">ZFC</a></span> 的一个模型. 待定一个完备 Boole 代数 $\mathbb B$. 递归定义 $V^{\mathbb B}$ (它将是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathsf{Sh}(\mathbb B)$ 中 ZFC 的模型):</p>
+<p>设 <span class="math math-inline">$V$</span> 是 <span class="link local"><a href="./ZFC.html" title="ZFC [ZFC]">ZFC</a></span> 的一个模型. 待定一个完备 Boole 代数 <span class="math math-inline">$\mathbb B$</span>. 递归定义 <span class="math math-inline">$V^{\mathbb B}$</span> (它将是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathsf{Sh}(\mathbb B)$</span> 中 ZFC 的模型):</p>
 <ul>
-<li>$V^{\mathbb B}$ 中的一个元素就是 $V^{\mathbb B}$ 的子集到 $\mathbb B$ 的一个映射.</li>
+<li><span class="math math-inline">$V^{\mathbb B}$</span> 中的一个元素就是 <span class="math math-inline">$V^{\mathbb B}$</span> 的子集到 <span class="math math-inline">$\mathbb B$</span> 的一个映射.</li>
 </ul>
-<p>直观上, $V^{\mathbb B}$ 的一个元素 $U\to \mathbb B$ 是一个 “每个元素在一定条件下属于 $U$” 的集合. 一个元素映射到 $\top$ 说明它确定属于这个集合; 映射到 $p$ 说明它在条件 $p$ 之下属于这个集合.</p>
-<p>对于 $V$ 的元素 $v$ 递归定义 $\check{v}\in V^{\mathbb B}$, 从而 $V$ 典范地嵌入 $V^{\mathbb B}$:
-$$
+<p>直观上, <span class="math math-inline">$V^{\mathbb B}$</span> 的一个元素 <span class="math math-inline">$U\to \mathbb B$</span> 是一个 “每个元素在一定条件下属于 <span class="math math-inline">$U$</span>” 的集合. 一个元素映射到 <span class="math math-inline">$\top$</span> 说明它确定属于这个集合; 映射到 <span class="math math-inline">$p$</span> 说明它在条件 <span class="math math-inline">$p$</span> 之下属于这个集合.</p>
+<p>对于 <span class="math math-inline">$V$</span> 的元素 <span class="math math-inline">$v$</span> 递归定义 <span class="math math-inline">$\check{v}\in V^{\mathbb B}$</span>, 从而 <span class="math math-inline">$V$</span> 典范地嵌入 <span class="math math-inline">$V^{\mathbb B}$</span>:
+<span class="math math-display">$$
 \check{v} = \{(\check{w},\top)\mid w\in v\}.
-$$
-这也可理解为<span class="link local"><a href="./常值层.html" title="常值层 [常值层]">常值层</a></span>函子 $\Delta\colon \mathsf{Set} \to \mathsf{Sh}(\mathbb B)$ 对 $V$ 的作用.</p>
-<p>我们可以定义一个赋予 <span class="link local"><a href="./ZFC.html" title="ZFC [ZFC]">ZFC</a></span> 的句子在 $\mathbb B$ 中的值的映射
-$$
+$$</span>
+这也可理解为<span class="link local"><a href="./常值层.html" title="常值层 [常值层]">常值层</a></span>函子 <span class="math math-inline">$\Delta\colon \mathsf{Set} \to \mathsf{Sh}(\mathbb B)$</span> 对 <span class="math math-inline">$V$</span> 的作用.</p>
+<p>我们可以定义一个赋予 <span class="link local"><a href="./ZFC.html" title="ZFC [ZFC]">ZFC</a></span> 的句子在 <span class="math math-inline">$\mathbb B$</span> 中的值的映射
+<span class="math math-display">$$
 [\![-]\!]\colon \mathrm{Sen}(\mathrm{ZFC}) \to \mathbb B,
-$$</p>
+$$</span></p>
 <ul>
-<li>$[\![ u\in v ]\!] := \bigvee_{w} (v(w) \land [\![ u = w ]\!])$;</li>
-<li>$[\![ u = v ]\!] := \bigwedge_{w} (v(w) \Rightarrow [\![ w \in u ]\!])\land ( u(w)\Rightarrow [\![ w\in v ]\!])$;</li>
+<li><span class="math math-inline">$[\![ u\in v ]\!] := \bigvee_{w} (v(w) \land [\![ u = w ]\!])$</span>;</li>
+<li><span class="math math-inline">$[\![ u = v ]\!] := \bigwedge_{w} (v(w) \Rightarrow [\![ w \in u ]\!])\land ( u(w)\Rightarrow [\![ w\in v ]\!])$</span>;</li>
 <li>…</li>
 </ul>
-<p>令 $\mathbb P = \operatorname{Fn}(\omega,2)$ 为 $\omega$ 的有限子集到 $2=\{\bot,\top\}$ 的映射构成的集合, 直观上一个部分映射含有的信息越多, 其在偏序中越小. 令 $\mathbb B = \operatorname{RO}(2^{\omega})$, 那么有稠密嵌入
-$$
+<p>令 <span class="math math-inline">$\mathbb P = \operatorname{Fn}(\omega,2)$</span> 为 <span class="math math-inline">$\omega$</span> 的有限子集到 <span class="math math-inline">$2=\{\bot,\top\}$</span> 的映射构成的集合, 直观上一个部分映射含有的信息越多, 其在偏序中越小. 令 <span class="math math-inline">$\mathbb B = \operatorname{RO}(2^{\omega})$</span>, 那么有稠密嵌入
+<span class="math math-display">$$
 \mathbb P\to \mathbb B \setminus \{\bot\},
 p\mapsto (\downarrow p);
-$$
-换言之, $\mathbb B$ 是 $\mathbb P$ 的 Boole 完备化.</p>
+$$</span>
+换言之, <span class="math math-inline">$\mathbb B$</span> 是 <span class="math math-inline">$\mathbb P$</span> 的 Boole 完备化.</p>
 <p>令实数
-$$
+<span class="math math-display">$$
 c := \{(\check{n},b_n)\colon n\in\omega\}\in V^{\mathbb B},
-$$
+$$</span>
 其中
-$$
+<span class="math math-display">$$
 b_n := \{x\in 2^\omega\colon x(n) = 1\}.
-$$</p>
+$$</span></p>
 <p>那么
-$$
+<span class="math math-display">$$
 [\![ \check{n} \in c]\!] = b_n,
-$$</p>
-<p>对于 $p\in\mathbb P$,</p>
+$$</span></p>
+<p>对于 <span class="math math-inline">$p\in\mathbb P$</span>,</p>
 <ul>
-<li>$p \Vdash (\check{n}\in c)$ 当且仅当 $(\downarrow p)\leq b_n$, 即 $p\in b_n$, 即 $p(n) = 1$.</li>
-<li>$p \Vdash (\check{n}\notin c)$ 当且仅当 $p(n) = 0$.</li>
+<li><span class="math math-inline">$p \Vdash (\check{n}\in c)$</span> 当且仅当 <span class="math math-inline">$(\downarrow p)\leq b_n$</span>, 即 <span class="math math-inline">$p\in b_n$</span>, 即 <span class="math math-inline">$p(n) = 1$</span>.</li>
+<li><span class="math math-inline">$p \Vdash (\check{n}\notin c)$</span> 当且仅当 <span class="math math-inline">$p(n) = 0$</span>.</li>
 </ul>
-<p>在上面将 $\omega$ 改成 $\kappa\times\omega$, 那么就有一族 $\kappa$ 个对象 $c_\alpha$, $b_{n,\alpha}$ ($\alpha &lt; \kappa$). 我们发现 $c_\alpha$ 是两两不同的实数. 具体地, 对任意条件 $p$, 总可以加入更多条件得到 $q \leq p$, 使得
-$$
+<p>在上面将 <span class="math math-inline">$\omega$</span> 改成 <span class="math math-inline">$\kappa\times\omega$</span>, 那么就有一族 <span class="math math-inline">$\kappa$</span> 个对象 <span class="math math-inline">$c_\alpha$</span>, <span class="math math-inline">$b_{n,\alpha}$</span> (<span class="math math-inline">$\alpha &lt; \kappa$</span>). 我们发现 <span class="math math-inline">$c_\alpha$</span> 是两两不同的实数. 具体地, 对任意条件 <span class="math math-inline">$p$</span>, 总可以加入更多条件得到 <span class="math math-inline">$q \leq p$</span>, 使得
+<span class="math math-display">$$
 q \Vdash c_\alpha \neq c_\beta.
-$$</p>
-<p>取 $\kappa$ 为一个巨大的基数, 例如 $\omega_2$, 就得到了巨多的实数.</p>
+$$</span></p>
+<p>取 <span class="math math-inline">$\kappa$</span> 为一个巨大的基数, 例如 <span class="math math-inline">$\omega_2$</span>, 就得到了巨多的实数.</p>
 </details></section><footer></footer></article></div></body></html>

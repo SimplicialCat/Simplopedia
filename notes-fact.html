@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -527,99 +37,99 @@
 <h3>1.1 分层空间</h3>
 <p>本文的 “分层空间” 特指一类具有良好微分拓扑行为的分层空间, 它是光滑流形在分层空间理论中的推广; 它的每一层为光滑流形, 层与层相接处还有额外的相容性. 我们不详细解释定义, 只陈述其性质:</p>
 <ul>
-<li>分层空间被形如 $\mathbb{R}^i \times \mathbb{R}_{\geq 0}^j \times C(Z)$ 的基本开集 (又叫<strong>奇点类型</strong>) 覆盖, 其中 $Z$ 是更低维的分层空间;</li>
-<li>分层空间的态射 $f\colon C(X)\to C(Y)$ (锥点为单独一层, 锥点打到锥点) 给出链环之间的 “切映射” $Df \colon X \to Y$.</li>
-<li>事实上 (后面将介绍), 分层空间的 $(\infty,1)$-范畴 $\mathsf{Strat}$ 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 $\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$ <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 $X\to Y$ 等同于其出路范畴之间的函子 $\mathrm{Exit}(X)\to\mathrm{Exit}(Y)$.</li>
+<li>分层空间被形如 <span class="math math-inline">$\mathbb{R}^i \times \mathbb{R}_{\geq 0}^j \times C(Z)$</span> 的基本开集 (又叫<strong>奇点类型</strong>) 覆盖, 其中 <span class="math math-inline">$Z$</span> 是更低维的分层空间;</li>
+<li>分层空间的态射 <span class="math math-inline">$f\colon C(X)\to C(Y)$</span> (锥点为单独一层, 锥点打到锥点) 给出链环之间的 “切映射” <span class="math math-inline">$Df \colon X \to Y$</span>.</li>
+<li>事实上 (后面将介绍), 分层空间的 <span class="math math-inline">$(\infty,1)$</span>-范畴 <span class="math math-inline">$\mathsf{Strat}$</span> 通过<span class="link local"><a href="./出路范畴.html" title="出路范畴 [出路范畴]">出路范畴</a></span>函子 <span class="math math-inline">$\mathrm{Exit}\colon \mathsf{Strat}\to\mathsf{Cat}$</span> <span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实</a></span>地嵌入范畴的范畴, 从而分层空间的态射 <span class="math math-inline">$X\to Y$</span> 等同于其出路范畴之间的函子 <span class="math math-inline">$\mathrm{Exit}(X)\to\mathrm{Exit}(Y)$</span>.</li>
 </ul>
-<p>光滑流形的 $(1,1)$-范畴是分层空间范畴的全子范畴
-$$
+<p>光滑流形的 <span class="math math-inline">$(1,1)$</span>-范畴是分层空间范畴的全子范畴
+<span class="math math-display">$$
 \mathsf{Mfd}\hookrightarrow\mathsf{Strat}.
-$$</p>
+$$</span></p>
 <p>分层空间有几类重要的态射:</p>
 <ul>
 <li><strong>开嵌入</strong>来自拓扑空间的开嵌入;</li>
 <li><strong>加细</strong>在拓扑空间上为同胚, 只是可能加入新的分层;</li>
 <li><strong>纤维丛</strong>要求在某个开覆盖的每片上为乘积;</li>
-<li><strong>可构造丛</strong> (constructible bundle) 是一个归纳定义的概念, 对于态射 $f\colon X\to Y$, 要求对 $Y$ 的每一层 $Y_q$,
+<li><strong>可构造丛</strong> (constructible bundle) 是一个归纳定义的概念, 对于态射 <span class="math math-inline">$f\colon X\to Y$</span>, 要求对 <span class="math math-inline">$Y$</span> 的每一层 <span class="math math-inline">$Y_q$</span>,
 <ul>
-<li>$f^{-1}Y_q \to Y_q$ 为纤维丛,</li>
-<li>$\operatorname{Link}_{f^{-1}Y_q}(X)\to f^{-1}Y_q\times_{Y_q}\operatorname{Link}(Y)$ 为可构造丛.</li>
+<li><span class="math math-inline">$f^{-1}Y_q \to Y_q$</span> 为纤维丛,</li>
+<li><span class="math math-inline">$\operatorname{Link}_{f^{-1}Y_q}(X)\to f^{-1}Y_q\times_{Y_q}\operatorname{Link}(Y)$</span> 为可构造丛.</li>
 </ul>
 </li>
 <li><strong>紧合可构造丛</strong>是满足紧集的逆像为紧集的可构造丛.</li>
 </ul>
 <p>回忆, <span class="link local"><a href="./单纯形范畴.html" title="单纯形范畴 [单纯形范畴]">单纯形</a></span>可通过至少两种不同方式实现为<span class="link local"><a href="./分层.html" title="分层 [分层]">分层空间</a></span>, 即有两个函子
-$$
+<span class="math math-display">$$
 \Delta\to \mathsf{Strat},
-$$
+$$</span>
 关于这些函子, 各文献记号不一. 本文约定如下记号:</p>
 <ul>
-<li>$\Delta^n$ 表示带标准分层结构的迭代<span class="link local"><a href="./锥(拓扑学).html" title="锥 (拓扑学) [锥(拓扑学)]">闭锥</a></span>, $\Delta^n := \overline{C}(\Delta^{n-1})$, 对任意 $0\leq i\leq n$, $\Delta^n$ 有且仅有一个 $i$ 维分层;</li>
-<li>$\Delta^n_{\mathrm{ext}}$ 表示带<strong>平凡</strong>分层结构, 且无限延伸的 $n$ 维 “扩展单形” $\{x_0 + \cdots + x_n = 1\}$.</li>
+<li><span class="math math-inline">$\Delta^n$</span> 表示带标准分层结构的迭代<span class="link local"><a href="./锥(拓扑学).html" title="锥 (拓扑学) [锥(拓扑学)]">闭锥</a></span>, <span class="math math-inline">$\Delta^n := \overline{C}(\Delta^{n-1})$</span>, 对任意 <span class="math math-inline">$0\leq i\leq n$</span>, <span class="math math-inline">$\Delta^n$</span> 有且仅有一个 <span class="math math-inline">$i$</span> 维分层;</li>
+<li><span class="math math-inline">$\Delta^n_{\mathrm{ext}}$</span> 表示带<strong>平凡</strong>分层结构, 且无限延伸的 <span class="math math-inline">$n$</span> 维 “扩展单形” <span class="math math-inline">$\{x_0 + \cdots + x_n = 1\}$</span>.</li>
 </ul>
-<p>分层空间的范畴 $\mathsf{Strat}$ 一开始是 $(1,1)$-范畴, 但实际上它可<span class="link local"><a href="./充实范畴.html" title="充实范畴 [充实范畴]">充实</a></span>于<span class="link local"><a href="./Ani.html" title="生象的范畴 [Ani]">生象</a></span>, 即构成 $(\infty,1)$-范畴. 它可由如下的 Kan 复形充实结构 $\underline{\operatorname{Hom}}_{\mathsf{Strat}}$ 定义:
-$$
+<p>分层空间的范畴 <span class="math math-inline">$\mathsf{Strat}$</span> 一开始是 <span class="math math-inline">$(1,1)$</span>-范畴, 但实际上它可<span class="link local"><a href="./充实范畴.html" title="充实范畴 [充实范畴]">充实</a></span>于<span class="link local"><a href="./Ani.html" title="生象的范畴 [Ani]">生象</a></span>, 即构成 <span class="math math-inline">$(\infty,1)$</span>-范畴. 它可由如下的 Kan 复形充实结构 <span class="math math-inline">$\underline{\operatorname{Hom}}_{\mathsf{Strat}}$</span> 定义:
+<span class="math math-display">$$
 \underline{\operatorname{Hom}}_{\mathsf{Strat}}(X,Y)[n] :=\operatorname{Hom}_{\mathsf{Strat}_{/\Delta^n_{\mathrm{ext}}}}(X\times\Delta^n_{\mathrm{ext}}, Y\times\Delta^n_{\mathrm{ext}}).
-$$
-它还有一个性质: $(\infty,1)$-范畴版本的 $\mathsf{Strat}$ 是 $(1,1)$-范畴版本关于所有投影 $X\times\mathbb{R}\to X$ 的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>. 后文中我们将<strong>永远使用 $(\infty,1)$-范畴版本</strong> (用 $\operatorname{Hom}_{\mathsf{Strat}}$ 表示态射生象), 所以无需区分记号.</p>
+$$</span>
+它还有一个性质: <span class="math math-inline">$(\infty,1)$</span>-范畴版本的 <span class="math math-inline">$\mathsf{Strat}$</span> 是 <span class="math math-inline">$(1,1)$</span>-范畴版本关于所有投影 <span class="math math-inline">$X\times\mathbb{R}\to X$</span> 的<span class="link local"><a href="./局部化(范畴论).html" title="局部化 (范畴论) [局部化(范畴论)]">局部化</a></span>. 后文中我们将<strong>永远使用 <span class="math math-inline">$(\infty,1)$</span>-范畴版本</strong> (用 <span class="math math-inline">$\operatorname{Hom}_{\mathsf{Strat}}$</span> 表示态射生象), 所以无需区分记号.</p>
 <h3>1.2 出路范畴</h3>
 <p><strong>命题</strong>.
 “出路范畴” 函子
-$$
+<span class="math math-display">$$
 \mathrm{Exit}\colon \mathsf{Strat}\hookrightarrow \mathsf{sAni},\, X\mapsto ([n]\mapsto\operatorname{Hom}_{\mathsf{Strat}}(\Delta^n, X))
-$$
-是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 $\mathsf{Cat}\hookrightarrow\mathsf{sAni}$ 中.</p>
+$$</span>
+是<span class="link local"><a href="./全忠实函子.html" title="全忠实函子 [全忠实函子]">全忠实函子</a></span>, 且其像落在范畴 (即<span class="link local"><a href="./范畴对象.html" title="范畴对象 (完备 Segal 对象) [范畴对象]">完备 Segal 生象</a></span>) 的范畴 <span class="math math-inline">$\mathsf{Cat}\hookrightarrow\mathsf{sAni}$</span> 中.</p>
 <h3>1.3 条纹层</h3>
-<p>回忆 $\mathsf{Strat}$ 有如下的余极限, 称为<strong>特殊余极限</strong>:</p>
+<p>回忆 <span class="math math-inline">$\mathsf{Strat}$</span> 有如下的余极限, 称为<strong>特殊余极限</strong>:</p>
 <ul>
 <li>开覆盖;</li>
 <li>爆破 (又叫锥局部性, 详见<span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">上一集</a></span>);</li>
 <li>迭代锥 (又叫接续性, 详见<span class="link local"><a href="./strat-cat.html" title="分层空间与范畴 [strat-cat]">上一集</a></span>);</li>
 <li><span class="link local"><a href="./泛等性.html" title="泛等性 [泛等性]">泛等性</a></span></li>
 </ul>
-<p>$$
+<p><span class="math math-display">$$
 \begin{array}{ccc}
 \Delta^{ \{0 &lt; 2\}} + \Delta^{ \{1 &lt; 3\}} &amp; \rightarrow &amp; \Delta^{\{0 &lt; 1 &lt; 2 &lt; 3\}} \\
 \downarrow &amp;  &amp; \downarrow \\
 {*} + {*} &amp; \rightarrow &amp; {*}.
 \end{array}
-$$</p>
-<p>由出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$, 我们又可将范畴变为 $\mathsf{Strat}$ 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
+$$</span></p>
+<p>由出路范畴函子 <span class="math math-inline">$\mathrm{Exit}\colon \mathsf{Strat} \hookrightarrow \mathsf{Cat}$</span>, 我们又可将范畴变为 <span class="math math-inline">$\mathsf{Strat}$</span> 上的预层. 我们甚至可以写出判断这样一个预层何时来自范畴的条件.</p>
 <p><strong>定义</strong>. <strong>条纹层</strong> (striation sheaf) 的范畴
-$$
+<span class="math math-display">$$
 \mathsf{Stri}\hookrightarrow \mathsf{Psh}(\mathsf{Strat})
-$$
-是 $\mathsf{Strat}$ 上将前述 “特殊余极限” 变为极限图的预层构成的全子范畴.</p>
-<p>当然, 条纹层不构成意象; 事实上这个 “层条件” 不构成 Grothendieck 拓扑. (毕竟 $\mathsf{Stri} \simeq \mathsf{Cat}$ 而 $\mathsf{Cat}$ 不是 $(\infty,1)$-意象.)</p>
-<p><strong>定理</strong>. 出路范畴函子 $\mathrm{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$ 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 $\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$ 将 $\mathsf{Cat}$ 等同于全子范畴 $\mathsf{Stri}$.</p>
-<p>下面我们将定义几个 $\mathsf{Strat}$ 上的条纹层, 可视为分层空间上几种结构的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>. 在此之前引入一种一般性的构造.</p>
+$$</span>
+是 <span class="math math-inline">$\mathsf{Strat}$</span> 上将前述 “特殊余极限” 变为极限图的预层构成的全子范畴.</p>
+<p>当然, 条纹层不构成意象; 事实上这个 “层条件” 不构成 Grothendieck 拓扑. (毕竟 <span class="math math-inline">$\mathsf{Stri} \simeq \mathsf{Cat}$</span> 而 <span class="math math-inline">$\mathsf{Cat}$</span> 不是 <span class="math math-inline">$(\infty,1)$</span>-意象.)</p>
+<p><strong>定理</strong>. 出路范畴函子 <span class="math math-inline">$\mathrm{Exit}\colon \mathsf{Strat}\to \mathsf{Cat}$</span> 对应的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>函子 <span class="math math-inline">$\mathsf{Cat}\to\mathsf{Psh}(\mathsf{Strat})$</span> 将 <span class="math math-inline">$\mathsf{Cat}$</span> 等同于全子范畴 <span class="math math-inline">$\mathsf{Stri}$</span>.</p>
+<p>下面我们将定义几个 <span class="math math-inline">$\mathsf{Strat}$</span> 上的条纹层, 可视为分层空间上几种结构的<span class="link local"><a href="./分类空间.html" title="分类空间 [分类空间]">分类空间</a></span>. 在此之前引入一种一般性的构造.</p>
 <p><strong>定义</strong>. 我们定义如下条纹层, 从而定义相应的范畴:</p>
 <ul>
-<li>$\mathsf{Bun}$ 分类可构造丛;</li>
-<li>$\mathsf{cBun}$ 分类紧合可构造丛;</li>
-<li>$\mathsf{Exit}$ 分类带一个截面的可构造丛.</li>
+<li><span class="math math-inline">$\mathsf{Bun}$</span> 分类可构造丛;</li>
+<li><span class="math math-inline">$\mathsf{cBun}$</span> 分类紧合可构造丛;</li>
+<li><span class="math math-inline">$\mathsf{Exit}$</span> 分类带一个截面的可构造丛.</li>
 </ul>
-<p>直观上, 两个范畴 $\mathsf{Bun}$, $\mathsf{Exit}$ 可描述如下:</p>
+<p>直观上, 两个范畴 <span class="math math-inline">$\mathsf{Bun}$</span>, <span class="math math-inline">$\mathsf{Exit}$</span> 可描述如下:</p>
 <ul>
-<li>$\mathsf{Bun}$ 的对象是分层空间, 态射是 $\Delta^1$ 上的可构造丛 (注意, 态射不仅是分层空间之间的态射, 还包含了 “配边”, 更一般地, $\mathsf{Bun}$ 的 $K$-点是分层空间的 $K$ 参数化的 “配边”;</li>
-<li>$\mathsf{Exit}$ 的对象是分层空间带一个指定的点, 态射是 $\Delta^1$ 上的可构造丛带一个截面;</li>
+<li><span class="math math-inline">$\mathsf{Bun}$</span> 的对象是分层空间, 态射是 <span class="math math-inline">$\Delta^1$</span> 上的可构造丛 (注意, 态射不仅是分层空间之间的态射, 还包含了 “配边”, 更一般地, <span class="math math-inline">$\mathsf{Bun}$</span> 的 <span class="math math-inline">$K$</span>-点是分层空间的 <span class="math math-inline">$K$</span> 参数化的 “配边”;</li>
+<li><span class="math math-inline">$\mathsf{Exit}$</span> 的对象是分层空间带一个指定的点, 态射是 <span class="math math-inline">$\Delta^1$</span> 上的可构造丛带一个截面;</li>
 </ul>
-<p><strong>命题</strong>. 每个可构造丛 $X\to K$ 给出函子 $\mathrm{Exit}(K) \to\mathsf{Bun}$ 以及 $\mathrm{Exit}(X)\to\mathsf{Exit}$; 有拉回图
-$$
+<p><strong>命题</strong>. 每个可构造丛 <span class="math math-inline">$X\to K$</span> 给出函子 <span class="math math-inline">$\mathrm{Exit}(K) \to\mathsf{Bun}$</span> 以及 <span class="math math-inline">$\mathrm{Exit}(X)\to\mathsf{Exit}$</span>; 有拉回图
+<span class="math math-display">$$
 \begin{array}{ccc}
 \mathrm{Exit}(X) &amp; \rightarrow &amp; \mathsf{Exit} \\
 \downarrow &amp;  &amp; \downarrow \\
 \mathrm{Exit}(K) &amp; \rightarrow &amp; \mathsf{Bun}.
 \end{array}
-$$</p>
-<p>特别地, $K = {*}$ 时, 我们知道 $\mathrm{Exit}(X)$ 就是 $\mathsf{Exit}\to\mathsf{Bun}$ 在对象 $X\in\mathsf{Bun}$ 处的纤维.</p>
+$$</span></p>
+<p>特别地, <span class="math math-inline">$K = {*}$</span> 时, 我们知道 <span class="math math-inline">$\mathrm{Exit}(X)$</span> 就是 <span class="math math-inline">$\mathsf{Exit}\to\mathsf{Bun}$</span> 在对象 <span class="math math-inline">$X\in\mathsf{Bun}$</span> 处的纤维.</p>
 <h3>1.4 几类态射</h3>
-<p>我们定义 $\mathsf{Bun}$ 中的几类特殊的态射.</p>
-<p>下列是两种构造 $\mathsf{Bun}$ 中的态射 (即 $\Delta^1$ 上的可构造丛) 的方式:</p>
+<p>我们定义 <span class="math math-inline">$\mathsf{Bun}$</span> 中的几类特殊的态射.</p>
+<p>下列是两种构造 <span class="math math-inline">$\mathsf{Bun}$</span> 中的态射 (即 <span class="math math-inline">$\Delta^1$</span> 上的可构造丛) 的方式:</p>
 <p>一是紧合可构造映射的<strong>反向映射柱</strong> (reverse mapping cylinder)
-$$
+<span class="math math-display">$$
 \mathsf{Cylr}(X\to Y) := Y \sqcup_{X\times\{0\}} (X\times [0,1]);
-$$</p>
+$$</span></p>
 <ul>
 <li><strong>惰性映射</strong>是指紧合可构造单射的反向映射柱;</li>
 </ul>
@@ -629,9 +139,9 @@ $$</p>
 </ul>
 <img src="/assets/Bun-creation.svg" alt="" width="120" style="display:block; margin:auto;">
 <p>二是<strong>开映射柱</strong> (open mapping cylinder)
-$$
+<span class="math math-display">$$
 \mathsf{Cylo}(X\to Y) := (X \times [0,1])\sqcup_{X\times\left(0,1\right]}Y\times\left(0,1\right];
-$$</p>
+$$</span></p>
 <ul>
 <li><strong>开嵌入</strong>是底层拓扑空间上为开嵌入, 且继承子空间分层结构的映射的开映射柱;</li>
 </ul>
@@ -645,145 +155,145 @@ $$</p>
 <li><strong>活性映射</strong>是最小的包含创生, 细化与开嵌入的映射类.</li>
 </ul>
 <p>这里 “惰性” 和 “活性” 的概念与<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>有关, 且与<span class="link local"><a href="./notes-manifold-diagrams.html" title="高阶范畴的流形图示 [notes-manifold-diagrams]">流形图的笔记</a></span>)中的用法非常相似.</p>
-<p><strong>命题</strong>. 惰性映射与活性映射构成 $\mathsf{Bun}$ 的<span class="link local"><a href="./正交分解系.html" title="正交分解系 [正交分解系]">分解系统</a></span>; 任何映射都能分解为先一个惰性映射后一个活性映射. (这里的分解顺序与我们在<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>页面的约定相反, 但与 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 相同; 这只是由于范畴 $\mathsf{Bun}$ 中态射方向的约定.)</p>
+<p><strong>命题</strong>. 惰性映射与活性映射构成 <span class="math math-inline">$\mathsf{Bun}$</span> 的<span class="link local"><a href="./正交分解系.html" title="正交分解系 [正交分解系]">分解系统</a></span>; 任何映射都能分解为先一个惰性映射后一个活性映射. (这里的分解顺序与我们在<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>页面的约定相反, 但与 <span class="link local"><a href="./ChuHaugsengAlgPat.html" title="Homotopy-coherent algebra via Segal conditions [ChuHaugsengAlgPat]">Chu–Haugseng</a></span> 相同; 这只是由于范畴 <span class="math math-inline">$\mathsf{Bun}$</span> 中态射方向的约定.)</p>
 <h2>2 切结构</h2>
 <h3>2.1 切丛</h3>
-<p>记 $\mathsf{Vect}^{\mathrm{inj}}$ 为实线性空间, 线性单射以及线性单射中的同伦构成的 $(\infty,1)$-范畴. 其中 $\operatorname{Hom}(\mathbb{R}^i,\mathbb{R}^j)\simeq\mathrm{O}(j) / \mathrm{O}(j-i)$.</p>
+<p>记 <span class="math math-inline">$\mathsf{Vect}^{\mathrm{inj}}$</span> 为实线性空间, 线性单射以及线性单射中的同伦构成的 <span class="math math-inline">$(\infty,1)$</span>-范畴. 其中 <span class="math math-inline">$\operatorname{Hom}(\mathbb{R}^i,\mathbb{R}^j)\simeq\mathrm{O}(j) / \mathrm{O}(j-i)$</span>.</p>
 <p>每个分层空间都给出一个函子
-$$
+<span class="math math-display">$$
 T_X\colon \mathrm{Exit}(X) \to \mathsf{Vect}^{\mathrm{inj}},
-$$
-称为其<strong>切丛</strong>. 事实上该构造关于 $X$ 有很好的函子性, 以至于可以写成 “万有出路范畴” 出发的函子
-$$
+$$</span>
+称为其<strong>切丛</strong>. 事实上该构造关于 <span class="math math-inline">$X$</span> 有很好的函子性, 以至于可以写成 “万有出路范畴” 出发的函子
+<span class="math math-display">$$
 T\colon \mathsf{Exit} \to \mathsf{Vect}^{\mathrm{inj}}.
-$$</p>
+$$</span></p>
 <h3>2.2 标架</h3>
 <p><strong>定义</strong>. 一种<strong>切结构</strong>是一个函子
-$$
+<span class="math math-display">$$
 \mathcal B \to \mathsf{Vect}^{\mathrm{inj}}.
-$$
-我们常将其简记为 $\mathcal B$.</p>
-<p><strong>定义</strong>. 设 $X$ 为分层空间, $\mathcal B$ 为切结构. 定义 $X$ 上的 $\mathcal B$-结构为提升
-$$
+$$</span>
+我们常将其简记为 <span class="math math-inline">$\mathcal B$</span>.</p>
+<p><strong>定义</strong>. 设 <span class="math math-inline">$X$</span> 为分层空间, <span class="math math-inline">$\mathcal B$</span> 为切结构. 定义 <span class="math math-inline">$X$</span> 上的 <span class="math math-inline">$\mathcal B$</span>-结构为提升
+<span class="math math-display">$$
 \begin{array}{ccc}
  &amp;  &amp; \mathcal B \\
  &amp; \nearrow &amp; \downarrow \\
 \mathrm{Exit}(X) &amp; \underset{T_X}{\rightarrow} &amp; \mathsf{Vect}^{\mathrm{inj}}.
 \end{array}
-$$
-定义 $\mathcal B$-分层空间的范畴为
-$$
+$$</span>
+定义 <span class="math math-inline">$\mathcal B$</span>-分层空间的范畴为
+<span class="math math-display">$$
 \mathsf{Bun}^{\mathcal B} = \pi_* T^* \mathcal B \to \mathsf{Bun},
-$$
-其中 $\pi_*$ 表示沿 $\pi \colon \mathsf{Exit}\to\mathsf{Bun}$ 的<span class="link local"><a href="./依值积.html" title="依值积 [依值积]">依值积</a></span>.</p>
+$$</span>
+其中 <span class="math math-inline">$\pi_*$</span> 表示沿 <span class="math math-inline">$\pi \colon \mathsf{Exit}\to\mathsf{Bun}$</span> 的<span class="link local"><a href="./依值积.html" title="依值积 [依值积]">依值积</a></span>.</p>
 <p><strong>定义</strong>. <strong>变标架切结构</strong> (vari-framing) 是函子
-$$
+<span class="math math-display">$$
 \mathrm{vfr}\colon \mathbb{N}\to\mathsf{Vect}^{\mathrm{inj}},\,i\mapsto\mathbb{R}^i.
-$$
+$$</span>
 这里 “变” (vari-) 意指跨分层时切丛维数改变.
-另外, 对于自然数 $n$, 定义 $n$-变标架切结构为其限制
-$$
+另外, 对于自然数 <span class="math math-inline">$n$</span>, 定义 <span class="math math-inline">$n$</span>-变标架切结构为其限制
+<span class="math math-display">$$
 \mathrm{vfr}_n\colon [n]\to\mathsf{Vect}^{\mathrm{inj}},\,i\mapsto\mathbb{R}^i.
-$$</p>
-<p><strong>例</strong>. 考虑闭圆盘 $D^n$, 其边界划分为两个 $n-1$ 维圆盘, 递归向下. 它上面有一个 $n$-变标架切结构. 这可以理解为从 $*$ 反复作纬悬 $X\mapsto SX$ 得到.</p>
-<p><strong>定义</strong>. 变标架分层 $n$-流形的范畴为
-$$
+$$</span></p>
+<p><strong>例</strong>. 考虑闭圆盘 <span class="math math-inline">$D^n$</span>, 其边界划分为两个 <span class="math math-inline">$n-1$</span> 维圆盘, 递归向下. 它上面有一个 <span class="math math-inline">$n$</span>-变标架切结构. 这可以理解为从 <span class="math math-inline">$*$</span> 反复作纬悬 <span class="math math-inline">$X\mapsto SX$</span> 得到.</p>
+<p><strong>定义</strong>. 变标架分层 <span class="math math-inline">$n$</span>-流形的范畴为
+<span class="math math-display">$$
 \mathsf{Mfd}_n^{\mathrm{vfr}} := \mathsf{Bun}^{\mathrm{vfr}_n}.
-$$</p>
+$$</span></p>
 <h4>稳固切结构</h4>
-<p><strong>定义</strong>. <strong>稳固切结构</strong> (solid tangential structure) 是预层 $(\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}} \to \mathsf{Ani}$ (的<span class="link local"><a href="./直化.html" title="直化 [直化]">反直化</a></span>) 给出的切结构.</p>
-<p>我们知道不是所有函子 $\mathcal B\to\mathsf{Vect}^{\mathrm{inj}}$ 都来自预层的反直化, 不是所有切结构都是稳固切结构. 但一般的切结构可以自由地变为一个稳固切结构.</p>
-<p>以下仅考虑 $\mathcal B$ 为生象的情形. 定义 $\mathrm{s}(\mathcal B)\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}} \to \mathsf{Ani}$,
-$$
+<p><strong>定义</strong>. <strong>稳固切结构</strong> (solid tangential structure) 是预层 <span class="math math-inline">$(\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}} \to \mathsf{Ani}$</span> (的<span class="link local"><a href="./直化.html" title="直化 [直化]">反直化</a></span>) 给出的切结构.</p>
+<p>我们知道不是所有函子 <span class="math math-inline">$\mathcal B\to\mathsf{Vect}^{\mathrm{inj}}$</span> 都来自预层的反直化, 不是所有切结构都是稳固切结构. 但一般的切结构可以自由地变为一个稳固切结构.</p>
+<p>以下仅考虑 <span class="math math-inline">$\mathcal B$</span> 为生象的情形. 定义 <span class="math math-inline">$\mathrm{s}(\mathcal B)\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}} \to \mathsf{Ani}$</span>,
+<span class="math math-display">$$
 \mathrm{s}(\mathcal B) (V) = \{V\hookrightarrow p(b)\},
-$$
-其中 $p$ 表示函子 $\mathcal B\to\mathsf{Vect}^{\mathrm{inj}}$, $b\in\mathcal B$.
+$$</span>
+其中 <span class="math math-inline">$p$</span> 表示函子 <span class="math math-inline">$\mathcal B\to\mathsf{Vect}^{\mathrm{inj}}$</span>, <span class="math math-inline">$b\in\mathcal B$</span>.
 上式也可以写成
-$$
+<span class="math math-display">$$
 \mathrm{s}(\mathcal B) (V) = \{(V\hookrightarrow W, b\in p^{-1}(W))\}.
-$$</p>
-<p><strong>例</strong>. 定向结构 $\mathrm{or} := (\bigsqcup_n \mathbf{B}\mathrm{SO}(n) \to \mathsf{Vect}^{\simeq}\to\mathsf{Vect}^{\mathrm{inj}})$ 给出的稳固切结构为 $\mathrm{sor}\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$,</p>
-<p>$$
+$$</span></p>
+<p><strong>例</strong>. 定向结构 <span class="math math-inline">$\mathrm{or} := (\bigsqcup_n \mathbf{B}\mathrm{SO}(n) \to \mathsf{Vect}^{\simeq}\to\mathsf{Vect}^{\mathrm{inj}})$</span> 给出的稳固切结构为 <span class="math math-inline">$\mathrm{sor}\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$</span>,</p>
+<p><span class="math math-display">$$
 \mathrm{sor}(V) = \{(V\hookrightarrow W, \alpha\in\mathrm{or}(W))\}.
-$$</p>
-<p><strong>例</strong> (流形结构). 对固定的 $n$, 函子 $\mathbf{B}\mathrm{O}(n)\to\mathsf{Vect}^{\mathrm{inj}}$ 给出的稳固切结构称为 $n$-<strong>流形结构</strong> $\mathrm{mfd}_n\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$:</p>
-<p>$$
+$$</span></p>
+<p><strong>例</strong> (流形结构). 对固定的 <span class="math math-inline">$n$</span>, 函子 <span class="math math-inline">$\mathbf{B}\mathrm{O}(n)\to\mathsf{Vect}^{\mathrm{inj}}$</span> 给出的稳固切结构称为 <span class="math math-inline">$n$</span>-<strong>流形结构</strong> <span class="math math-inline">$\mathrm{mfd}_n\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$</span>:</p>
+<p><span class="math math-display">$$
   \mathrm{mfd}_n (V) = \{(V\hookrightarrow W, \operatorname{dim}W = n)\}.
-$$</p>
-<p>若分层空间 $X$ 带有 $n$-流形结构, 则其各层维数不超过 $n$, 并且存在 $X$ 上的 $n$ 阶向量丛 $\eta$ (来自函子 $\mathsf{Exit}(X)\to\mathbf{B}\mathrm{O}(n)$) 与可构造丛的嵌入
-$$
+$$</span></p>
+<p>若分层空间 <span class="math math-inline">$X$</span> 带有 <span class="math math-inline">$n$</span>-流形结构, 则其各层维数不超过 <span class="math math-inline">$n$</span>, 并且存在 <span class="math math-inline">$X$</span> 上的 <span class="math math-inline">$n$</span> 阶向量丛 <span class="math math-inline">$\eta$</span> (来自函子 <span class="math math-inline">$\mathsf{Exit}(X)\to\mathbf{B}\mathrm{O}(n)$</span>) 与可构造丛的嵌入
+<span class="math math-display">$$
 T_X\hookrightarrow\eta;
-$$
-直观上 $X$ 可以 “微小加厚” 成 $n$ 维流形. 例如下图中的十字形具有 $2$-流形结构.</p>
+$$</span>
+直观上 <span class="math math-inline">$X$</span> 可以 “微小加厚” 成 <span class="math math-inline">$n$</span> 维流形. 例如下图中的十字形具有 <span class="math math-inline">$2$</span>-流形结构.</p>
 <img src="/assets/stratified-manifold-structure-thickening.svg" alt="" width="400" style="display:block; margin:auto;">
-<p>称带有 $n$-流形结构的分层空间为<strong>分层 $n$-流形</strong> (stratified $n$-manifold).</p>
-<p><strong>例</strong> (稳固标架结构). 对固定的 $n$, 函子 $1\overset{\mathbb R^n}{\to}\mathsf{Vect}^{\mathrm{inj}}$ 给出的稳固切结构称为<strong>稳固 $n$-标架</strong> (solid $n$-framing) $\mathrm{sfr}_n\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$:</p>
-<p>$$
+<p>称带有 <span class="math math-inline">$n$</span>-流形结构的分层空间为<strong>分层 <span class="math math-inline">$n$</span>-流形</strong> (stratified <span class="math math-inline">$n$</span>-manifold).</p>
+<p><strong>例</strong> (稳固标架结构). 对固定的 <span class="math math-inline">$n$</span>, 函子 <span class="math math-inline">$1\overset{\mathbb R^n}{\to}\mathsf{Vect}^{\mathrm{inj}}$</span> 给出的稳固切结构称为<strong>稳固 <span class="math math-inline">$n$</span>-标架</strong> (solid <span class="math math-inline">$n$</span>-framing) <span class="math math-inline">$\mathrm{sfr}_n\colon (\mathsf{Vect}^{\mathrm{inj}})^{\mathrm{op}}\to\mathsf{Ani}$</span>:</p>
+<p><span class="math math-display">$$
   \mathrm{sfr}_n (V) = \{V\hookrightarrow \mathbb R^n\}.
-$$</p>
-<p>对于给定的分层 $n$-流形 $(X,T_X\hookrightarrow\eta)$, 其上的稳固 $n$-标架结构相当于 $\eta$ 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 $T_X\hookrightarrow\eta$ 的平凡化 (也即两个函子 $\mathrm{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$ 自然同构), 这是一个更强的要求.</p>
-<p>一般而言, 稳固 $n$-标架既不能确保存在变标架, 也不能确保其唯一.</p>
+$$</span></p>
+<p>对于给定的分层 <span class="math math-inline">$n$</span>-流形 <span class="math math-inline">$(X,T_X\hookrightarrow\eta)$</span>, 其上的稳固 <span class="math math-inline">$n$</span>-标架结构相当于 <span class="math math-inline">$\eta$</span> 的平凡化. 相比之下, 其上的<strong>变标架</strong>要求的是态射 <span class="math math-inline">$T_X\hookrightarrow\eta$</span> 的平凡化 (也即两个函子 <span class="math math-inline">$\mathrm{Exit}(X)\to\mathsf{Ar}(\mathsf{Vect}^{\mathrm{inj}})$</span> 自然同构), 这是一个更强的要求.</p>
+<p>一般而言, 稳固 <span class="math math-inline">$n$</span>-标架既不能确保存在变标架, 也不能确保其唯一.</p>
 <h4>稳固切结构与变标架的关系</h4>
 <h2>3 圆盘</h2>
 <h3>3.5</h3>
 <p>定义全子范畴
-$$
+<span class="math math-display">$$
 \mathsf{cDisk}_n^{\mathrm{vfr}}\hookrightarrow\mathsf{cMfd}_n^{\mathrm{vfr}},
-$$
+$$</span>
 其对象简单地说就是由有限个圆盘粘起来的图案. 具体地说它的对象类是包含如下对象的最小类:</p>
 <ul>
-<li>$\varnothing$, $*$;</li>
+<li><span class="math math-inline">$\varnothing$</span>, <span class="math math-inline">$*$</span>;</li>
 <li>沿一个公共闭子分层的粘合;</li>
 <li>todo</li>
 </ul>
 <p><strong>例</strong>.</p>
 <img src="/assets/strat-disk-example-S1.svg" alt="" width="350" style="display:block; margin:auto;">
 <ul>
-<li>$S^1$ 带有平凡分层结构, 不属于 $\mathsf{cDisk}_1^{\mathrm{vfr}}$;</li>
-<li>$S^1$ 带有一个 $0$ 维分层点和一个 $1$ 维分层 $S^1\setminus\{*\}$, 仍然不属于 $\mathsf{cDisk}_1^{\mathrm{vfr}}$;</li>
-<li>$S^1$ 带有两个 $0$ 维分层点和两个 $1$ 维圆弧, 就属于 $\mathsf{cDisk}_1^{\mathrm{vfr}}$.</li>
+<li><span class="math math-inline">$S^1$</span> 带有平凡分层结构, 不属于 <span class="math math-inline">$\mathsf{cDisk}_1^{\mathrm{vfr}}$</span>;</li>
+<li><span class="math math-inline">$S^1$</span> 带有一个 <span class="math math-inline">$0$</span> 维分层点和一个 <span class="math math-inline">$1$</span> 维分层 <span class="math math-inline">$S^1\setminus\{*\}$</span>, 仍然不属于 <span class="math math-inline">$\mathsf{cDisk}_1^{\mathrm{vfr}}$</span>;</li>
+<li><span class="math math-inline">$S^1$</span> 带有两个 <span class="math math-inline">$0$</span> 维分层点和两个 <span class="math math-inline">$1$</span> 维圆弧, 就属于 <span class="math math-inline">$\mathsf{cDisk}_1^{\mathrm{vfr}}$</span>.</li>
 </ul>
 <p><strong>例</strong>.</p>
 <ul>
-<li>$S^2$ 带有平凡分层结构时, 甚至不属于 $\mathsf{cMfd}_2^{\mathrm{vfr}}$ ($TS^2$ 不是平凡丛);</li>
-<li>$S^2$ 带有一个 $0$ 维分层点和一个 $2$ 维分层 $S^2\setminus\{*\}$, 属于 $\mathsf{cMfd}_2^{\mathrm{vfr}}$ 但不属于 $\mathsf{cDisk}_2^{\mathrm{vfr}}$;</li>
+<li><span class="math math-inline">$S^2$</span> 带有平凡分层结构时, 甚至不属于 <span class="math math-inline">$\mathsf{cMfd}_2^{\mathrm{vfr}}$</span> (<span class="math math-inline">$TS^2$</span> 不是平凡丛);</li>
+<li><span class="math math-inline">$S^2$</span> 带有一个 <span class="math math-inline">$0$</span> 维分层点和一个 <span class="math math-inline">$2$</span> 维分层 <span class="math math-inline">$S^2\setminus\{*\}$</span>, 属于 <span class="math math-inline">$\mathsf{cMfd}_2^{\mathrm{vfr}}$</span> 但不属于 <span class="math math-inline">$\mathsf{cDisk}_2^{\mathrm{vfr}}$</span>;</li>
 </ul>
 <h3>3.8 胞腔几何实现</h3>
 <p>定义函子
-$$
+<span class="math math-display">$$
 \langle - \rangle \colon \Delta^{\mathrm{op}} \to \mathsf{cDisk}_1^{\mathrm{vfr}},
-$$</p>
+$$</span></p>
 <ul>
-<li>$\langle [0] \rangle$ 是点 $D^0$,</li>
-<li>$\langle [1] \rangle$ 是线段 $D^1$,</li>
-<li>$\Delta$ 中的惰性映射 (区间含入) 对应惰性映射,</li>
-<li>$\Delta$ 中的活性映射 (保端点映射) 对应活性映射.</li>
+<li><span class="math math-inline">$\langle [0] \rangle$</span> 是点 <span class="math math-inline">$D^0$</span>,</li>
+<li><span class="math math-inline">$\langle [1] \rangle$</span> 是线段 <span class="math math-inline">$D^1$</span>,</li>
+<li><span class="math math-inline">$\Delta$</span> 中的惰性映射 (区间含入) 对应惰性映射,</li>
+<li><span class="math math-inline">$\Delta$</span> 中的活性映射 (保端点映射) 对应活性映射.</li>
 </ul>
 <p>然后归纳地定义<strong>胞腔几何实现</strong> (<span class="link local"><a href="./AyalaFrancisRozenblyumI.html" title="Factorization homology I: higher categories [AyalaFrancisRozenblyumI]">AFR</a></span> 定义 3.53)
-$$
+<span class="math math-display">$$
 \langle - \rangle \colon \Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}.
-$$</p>
+$$</span></p>
 <img src="/assets/cellular-realization.svg" alt="450" width="300" style="display:block; margin:auto;">
 <p>注意这个函子不是全忠实的 (见作者的勘误), 也不是本质满的.</p>
 <h2>4 分解同调</h2>
 <h3>4.2</h3>
-<p><strong>引理</strong>. 函子 $\Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}$ 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>
-$$
+<p><strong>引理</strong>. 函子 <span class="math math-inline">$\Theta_n^{\mathrm{op}} \to \mathsf{cDisk}_n^{\mathrm{vfr}}$</span> 的<span class="link local"><a href="./脉.html" title="脉 [脉]">脉</a></span>
+<span class="math math-display">$$
 \mathfrak C \colon (\mathsf{cDisk}_n^{\mathrm{vfr}})^{\mathrm{op}} \to \widehat {\Theta}_n
-$$
-落在全子范畴 $\mathsf{Cat}_{(\infty,n)}$ 中.</p>
+$$</span>
+落在全子范畴 <span class="math math-inline">$\mathsf{Cat}_{(\infty,n)}$</span> 中.</p>
 <h3>4.3</h3>
 <p><strong>定义</strong> (4.13). 分解同调为函子
-$$
+<span class="math math-display">$$
 \int\colon \mathsf{Cat}_{(\infty ,n)}\to\mathsf{Fun}(\mathsf{cDisk}_n^{\mathrm{vfr}},\mathsf{Ani})\hookrightarrow\mathsf{Fun}(\mathsf{cMfd}_n^{\mathrm{vfr}},\mathsf{Ani}),
-$$
+$$</span>
 其中</p>
 <ul>
-<li>第一步为沿 $\Theta_n^{\mathrm{op}}\hookrightarrow \mathsf{cDisk}_n^{\mathrm{vfr}}$ 的右 Kan 扩张;</li>
-<li>第二步为沿 $\mathsf{cDisk}_n^{\mathrm{vfr}} \hookrightarrow \mathsf{cMfd}_n^{\mathrm{vfr}}$ 的左 Kan 扩张.</li>
+<li>第一步为沿 <span class="math math-inline">$\Theta_n^{\mathrm{op}}\hookrightarrow \mathsf{cDisk}_n^{\mathrm{vfr}}$</span> 的右 Kan 扩张;</li>
+<li>第二步为沿 <span class="math math-inline">$\mathsf{cDisk}_n^{\mathrm{vfr}} \hookrightarrow \mathsf{cMfd}_n^{\mathrm{vfr}}$</span> 的左 Kan 扩张.</li>
 </ul>
-<p>具体地, 对于 $(\infty,n)$-范畴 $\mathcal C$ 与标架分层流形 $M$, 分解同调可写为
-$$
+<p>具体地, 对于 <span class="math math-inline">$(\infty,n)$</span>-范畴 <span class="math math-inline">$\mathcal C$</span> 与标架分层流形 <span class="math math-inline">$M$</span>, 分解同调可写为
+<span class="math math-display">$$
 \int_M \mathcal C = \operatorname{colim}_{D\to M}\operatorname{Hom}_{\mathsf{Cat}_{(\infty,n)}}(\mathfrak C(D),\mathcal C).
-$$</p>
+$$</span></p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>流形与高阶范畴 <a class="slug" href="./mfd-cat.html">[mfd-cat]</a></h1><div class="metadata"><ul><li class="meta-item">合集</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>配边假设 (AF) <a class="slug" href="./notes-AF-cob.html">[notes-AF-cob]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>缠结假设 (1 维) <a class="slug" href="./notes-tang-1.html">[notes-tang-1]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>缠结假设 (分层流形版本) <a class="slug" href="./notes-tang-V.html">[notes-tang-V]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>分层空间与范畴 <a class="slug" href="./strat-cat.html">[strat-cat]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

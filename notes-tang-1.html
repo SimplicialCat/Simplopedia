@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -526,96 +36,96 @@
 <li><span class="link local"><a href="./notes-fact.html" title="范畴的分解同调 [notes-fact]">范畴的分解同调</a></span></li>
 </ul>
 <h2>引言</h2>
-<p>一维<span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>说的是: 标架缠结的 $(\infty,1)$-范畴 $\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)$ 是一个对象自由生成的刚性 $\mathbb E_n$-幺半 $(\infty,1)$-范畴. 这里 “一维” 指的是</p>
+<p>一维<span class="link local"><a href="./缠结假设.html" title="缠结假设 [缠结假设]">缠结假设</a></span>说的是: 标架缠结的 <span class="math math-inline">$(\infty,1)$</span>-范畴 <span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)$</span> 是一个对象自由生成的刚性 <span class="math math-inline">$\mathbb E_n$</span>-幺半 <span class="math math-inline">$(\infty,1)$</span>-范畴. 这里 “一维” 指的是</p>
 <ul>
-<li>范畴的不可逆态射阶数为 $1$;</li>
-<li>缠结的最高维数为 $1$.</li>
+<li>范畴的不可逆态射阶数为 <span class="math math-inline">$1$</span>;</li>
+<li>缠结的最高维数为 <span class="math math-inline">$1$</span>.</li>
 </ul>
-<p>这个命题在<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半范畴</a></span>即 $\mathbb E_2$-幺半范畴的特例可以覆盖已知的 Jones 多项式和 Reshetikhin–Turaev 等纽结不变量. 由辫幺半范畴中 $\mathcal C$ 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> $V$, 可构造标架链环的不变量
-$$
+<p>这个命题在<span class="link local"><a href="./辫幺半范畴.html" title="辫幺半范畴 [辫幺半范畴]">辫幺半范畴</a></span>即 <span class="math math-inline">$\mathbb E_2$</span>-幺半范畴的特例可以覆盖已知的 Jones 多项式和 Reshetikhin–Turaev 等纽结不变量. 由辫幺半范畴中 <span class="math math-inline">$\mathcal C$</span> 的<span class="link local"><a href="./可对偶对象.html" title="对偶 [可对偶对象]">可对偶对象</a></span> <span class="math math-inline">$V$</span>, 可构造标架链环的不变量
+<span class="math math-display">$$
 \{\text{标架链环}\} = \operatorname{Hom}_{\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)}(\varnothing,\varnothing)\overset{Z_V}{\to}\operatorname{Hom}_{\mathcal C} (1,1).
-$$
-当 $\mathcal C$ 是所谓量子群表示范畴时, 就得到 Johns–Conway 不变量.</p>
-<p>取 $n\to\infty$ 时的余极限, 可得一维<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>:
-$$
+$$</span>
+当 <span class="math math-inline">$\mathcal C$</span> 是所谓量子群表示范畴时, 就得到 Johns–Conway 不变量.</p>
+<p>取 <span class="math math-inline">$n\to\infty$</span> 时的余极限, 可得一维<span class="link local"><a href="./配边假设.html" title="配边假设 [配边假设]">配边假设</a></span>:
+<span class="math math-display">$$
 \mathsf{Bord}_1^{\mathrm{fr}} = \operatorname{colim}\mathsf{Bord}_1^{\mathrm{fr}}(\mathbb{R}^n)
-$$
+$$</span>
 是一个对象自由生成的刚性对称幺半范畴.</p>
 <h2>1 标架缠结的拓扑模空间</h2>
-<h2>2 用 $\mathsf{Bun}$ 定义缠结 $(\infty,1)$-范畴</h2>
-<h3>2.1 $\mathcal D_{[k]}^{\mathrm{sfr}}$ 与 $\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</h3>
+<h2>2 用 <span class="math math-inline">$\mathsf{Bun}$</span> 定义缠结 <span class="math math-inline">$(\infty,1)$</span>-范畴</h2>
+<h3>2.1 <span class="math math-inline">$\mathcal D_{[k]}^{\mathrm{sfr}}$</span> 与 <span class="math math-inline">$\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</span></h3>
 <p><strong>定义</strong>.</p>
 <ul>
-<li>$\mathcal D_{[k]}^{\mathrm{sfr}}$ 是 $\mathsf{Mfd}_k^{\mathrm{sfr}}$ 中由 (带稳固 $k$-标架的) $\mathbb{R}^k$ 的有限无交并构成的全子范畴.</li>
-<li>$\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$ 是 $\mathsf{Mfd}_n^{\mathrm{sfr}}$ 的子范畴, 其对象为带稳固 $n$-标架的 $[n-1,n]$-流形, 且满足
+<li><span class="math math-inline">$\mathcal D_{[k]}^{\mathrm{sfr}}$</span> 是 <span class="math math-inline">$\mathsf{Mfd}_k^{\mathrm{sfr}}$</span> 中由 (带稳固 <span class="math math-inline">$k$</span>-标架的) <span class="math math-inline">$\mathbb{R}^k$</span> 的有限无交并构成的全子范畴.</li>
+<li><span class="math math-inline">$\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</span> 是 <span class="math math-inline">$\mathsf{Mfd}_n^{\mathrm{sfr}}$</span> 的子范畴, 其对象为带稳固 <span class="math math-inline">$n$</span>-标架的 <span class="math math-inline">$[n-1,n]$</span>-流形, 且满足
 <ul>
-<li>每层微分同胚于 $\mathbb{R}^{n-1}$ 或 $\mathbb{R}^n$;</li>
+<li>每层微分同胚于 <span class="math math-inline">$\mathbb{R}^{n-1}$</span> 或 <span class="math math-inline">$\mathbb{R}^n$</span>;</li>
 <li>每层的闭包微分同胚于某个闭圆盘的开子空间.</li>
 </ul>
 </li>
 </ul>
-<p>对于标架 $n$-流形中嵌入的由点和线段构成的图, 其 Poincaré 对偶即给出 $\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$ 的对象. 下图是 $\mathcal D_{[2,3]}^{\mathrm{sfr}}$ 的一个对象, 它是 $\mathbb{R}^3$ 中一个嵌入图的开邻域, 带有继承自 $\mathbb{R}^3$ 的稳固标架.</p>
+<p>对于标架 <span class="math math-inline">$n$</span>-流形中嵌入的由点和线段构成的图, 其 Poincaré 对偶即给出 <span class="math math-inline">$\mathcal D_{[n-1,n]}^{\mathrm{sfr}}$</span> 的对象. 下图是 <span class="math math-inline">$\mathcal D_{[2,3]}^{\mathrm{sfr}}$</span> 的一个对象, 它是 <span class="math math-inline">$\mathbb{R}^3$</span> 中一个嵌入图的开邻域, 带有继承自 <span class="math math-inline">$\mathbb{R}^3$</span> 的稳固标架.</p>
 <img src="/assets/D-sfr-2-3.svg" alt="" width="450" style="display:block; margin:auto;">
 <p>回忆上集定义的胞腔实现
-$$
+<span class="math math-display">$$
 \langle - \rangle\colon \Delta^{\mathrm{op}} \to\mathcal D_1^{\mathrm{sfr}}.
-$$
-记 $[p]$ 的胞腔实现为 $\mathbb D[p]$, 它是一条线段带有若干分层点, 包含两端共 $p+1$ 个分层点.</p>
-<p>我们简要提示一下读者为什么这里有一个 $\mathrm{op}$. 如下是 $\Delta$ 中的一个态射 $[3]\to [2]$ 对应的 $\mathcal D_1^{\mathrm{sfr}}$ 中的态射的图示.</p>
+$$</span>
+记 <span class="math math-inline">$[p]$</span> 的胞腔实现为 <span class="math math-inline">$\mathbb D[p]$</span>, 它是一条线段带有若干分层点, 包含两端共 <span class="math math-inline">$p+1$</span> 个分层点.</p>
+<p>我们简要提示一下读者为什么这里有一个 <span class="math math-inline">$\mathrm{op}$</span>. 如下是 <span class="math math-inline">$\Delta$</span> 中的一个态射 <span class="math math-inline">$[3]\to [2]$</span> 对应的 <span class="math math-inline">$\mathcal D_1^{\mathrm{sfr}}$</span> 中的态射的图示.</p>
 <img src="/assets/cellular-realization-2.svg" alt="" width="150" style="display:block; margin:auto;">
 <p>考虑函子
-$$
+<span class="math math-display">$$
     \rho\colon \mathcal{D}_{[n-1]}^{\mathrm{sfr}}\times\Delta^{\mathrm{op}}
     \xrightarrow{\mathrm{id}\times\langle-\rangle} \mathcal{D}_{[n-1]}^{\mathrm{sfr}}\times\mathcal D_1^{\mathrm{sfr}}
     \to\mathcal D_n^{\mathrm{sfr}}.
-$$</p>
-<p>回忆 (见 <span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">AF 之前的文章</a></span>) $\mathsf{cShv}(\mathcal D)$ 表示 $\mathsf{Fun}(\mathcal D,\mathsf{Ani})$ 的一个全子范畴, 由 “闭层” (将闭覆盖变为极限的函子) 构成.</p>
+$$</span></p>
+<p>回忆 (见 <span class="link local"><a href="./AyalaFrancisCob.html" title="The cobordism hypothesis [AyalaFrancisCob]">AF 之前的文章</a></span>) <span class="math math-inline">$\mathsf{cShv}(\mathcal D)$</span> 表示 <span class="math math-inline">$\mathsf{Fun}(\mathcal D,\mathsf{Ani})$</span> 的一个全子范畴, 由 “闭层” (将闭覆盖变为极限的函子) 构成.</p>
 <p>如下是一个很有<span class="link local"><a href="./代数模式.html" title="代数模式 [代数模式]">代数模式</a></span>风味的命题, 其证明看上去就是代数模式的比较.</p>
 <p><strong>命题</strong> (2.8).
-$$
+<span class="math math-display">$$
 \mathsf{cShv}(\mathcal D_n^{\mathrm{sfr}}) \simeq \mathsf{Alg}_{\mathbb E_n}.
-$$</p>
-<p>回忆 $\mathsf{fCat} := \mathsf{Seg}_{\Delta}(\mathsf{Ani})$ 表示 Segal 生象 (又称<span class="link local"><a href="./旗标范畴.html" title="旗标范畴 [旗标范畴]">旗标范畴</a></span>, flagged category). 泛等完备化 $(-)^{\land}_{\mathrm{unv}}$ 将其反射回范畴的范畴.</p>
-<p>通过前述函子 $\rho$ 拉回有
-$$
+$$</span></p>
+<p>回忆 <span class="math math-inline">$\mathsf{fCat} := \mathsf{Seg}_{\Delta}(\mathsf{Ani})$</span> 表示 Segal 生象 (又称<span class="link local"><a href="./旗标范畴.html" title="旗标范畴 [旗标范畴]">旗标范畴</a></span>, flagged category). 泛等完备化 <span class="math math-inline">$(-)^{\land}_{\mathrm{unv}}$</span> 将其反射回范畴的范畴.</p>
+<p>通过前述函子 <span class="math math-inline">$\rho$</span> 拉回有
+<span class="math math-display">$$
     \rho^*\colon \mathsf{cShv}(\mathcal D_{[n-1,n]})^{\mathrm{sfr}}
     \to \mathsf{Alg}_{\mathbb E_{n-1}}(\mathsf{fCat})
     \xrightarrow{(-)^{\land}_{\mathrm{unv}}}\mathsf{Alg}_{\mathbb E_{n-1}}(\mathsf{Cat}).
-$$</p>
-<p><strong>引理</strong>. 上述函子落在<span class="link local"><a href="./刚性幺半范畴.html" title="刚性幺半范畴 [刚性幺半范畴]">刚性</a></span> $\mathbb E_{n-1}$-幺半范畴中.</p>
+$$</span></p>
+<p><strong>引理</strong>. 上述函子落在<span class="link local"><a href="./刚性幺半范畴.html" title="刚性幺半范畴 [刚性幺半范畴]">刚性</a></span> <span class="math math-inline">$\mathbb E_{n-1}$</span>-幺半范畴中.</p>
 <h3>2.3 缠结范畴</h3>
-<p><strong>定义</strong>. 缠结范畴 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 作为 $\mathbb E_{n-1}$-幺半范畴由如下函子定义:
-$$
+<p><strong>定义</strong>. 缠结范畴 <span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$</span> 作为 <span class="math math-inline">$\mathbb E_{n-1}$</span>-幺半范畴由如下函子定义:
+<span class="math math-display">$$
 \mathcal D_{[n-1]}^{\mathrm{sfr}}\times\Delta^{\mathrm{op}}\overset{\rho}{\to}\mathcal D_{[n-1,n]}^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^{n-1},-)}\mathsf{Ani}.
-$$</p>
+$$</span></p>
 <p>直观:</p>
 <ul>
-<li>$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的对象的生象 (未经泛等完备化) 是 $\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1})$.</li>
+<li><span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$</span> 的对象的生象 (未经泛等完备化) 是 <span class="math math-inline">$\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1})$</span>.</li>
 </ul>
-<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$ 的一个对象 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1$) 的例子, 它是由两个态射复合给出的, 我们只画出了两个 $\Delta^1$ 上的丛而没有画出复合所用的 $\Delta^2$.</p>
+<p>如下是 <span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$</span> 的一个对象 (即 <span class="math math-inline">$\mathsf{Mfd}_2^{\mathrm{sfr}}$</span> 中的一个态射 <span class="math math-inline">$\mathbb{R}^1\to\mathbb{R}^1$</span>) 的例子, 它是由两个态射复合给出的, 我们只画出了两个 <span class="math math-inline">$\Delta^1$</span> 上的丛而没有画出复合所用的 <span class="math math-inline">$\Delta^2$</span>.</p>
 <img src="/assets/Bord-1-fr-E1-obj.svg" alt="" width="200" style="display:block; margin:auto;">
 <ul>
-<li>$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 的态射的生象是 $\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1}\times \mathbb D [1])$.</li>
+<li><span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$</span> 的态射的生象是 <span class="math math-inline">$\operatorname{Hom}_{\mathsf{Mfd}_n^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1}\times \mathbb D [1])$</span>.</li>
 </ul>
-<p>如下是 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$ 的一个态射 (即 $\mathsf{Mfd}_2^{\mathrm{sfr}}$ 中的一个态射 $\mathbb{R}^1\to\mathbb{R}^1\times\mathbb D [1]$) 的例子. 它是由两个态射复合给出的.</p>
+<p>如下是 <span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{1}}$</span> 的一个态射 (即 <span class="math math-inline">$\mathsf{Mfd}_2^{\mathrm{sfr}}$</span> 中的一个态射 <span class="math math-inline">$\mathbb{R}^1\to\mathbb{R}^1\times\mathbb D [1]$</span>) 的例子. 它是由两个态射复合给出的.</p>
 <img src="/assets/Bord-1-fr-E1-mor.svg" alt="" width="420" style="display:block; margin:auto;">
-<p>这体现了如下的一般现象 $(M = \mathbb{R}^1)$.</p>
-<p><strong>命题</strong> (Lemma 2.22 后的评注). $\mathsf{Mfd}_{[n-1,n]}^{\mathrm{sfr}}$ 的每个态射 $M \to X$ 都具有唯一分解
-$$
+<p>这体现了如下的一般现象 <span class="math math-inline">$(M = \mathbb{R}^1)$</span>.</p>
+<p><strong>命题</strong> (Lemma 2.22 后的评注). <span class="math math-inline">$\mathsf{Mfd}_{[n-1,n]}^{\mathrm{sfr}}$</span> 的每个态射 <span class="math math-inline">$M \to X$</span> 都具有唯一分解
+<span class="math math-display">$$
 M \to E \to X,
-$$
-其中 $M\to E$ 为闭-创生映射 (紧合可构造丛的反向映射柱), $E\to X$ 为分层开嵌入.</p>
-<p>考虑一个特殊情况, $\mathbb{R}^{n-1}$ 到 $n$ 维带边流形 $X$ 的态射具有唯一分解
-$$
+$$</span>
+其中 <span class="math math-inline">$M\to E$</span> 为闭-创生映射 (紧合可构造丛的反向映射柱), <span class="math math-inline">$E\to X$</span> 为分层开嵌入.</p>
+<p>考虑一个特殊情况, <span class="math math-inline">$\mathbb{R}^{n-1}$</span> 到 <span class="math math-inline">$n$</span> 维带边流形 <span class="math math-inline">$X$</span> 的态射具有唯一分解
+<span class="math math-display">$$
 \mathbb{R}^{n-1} \to E \to X,
-$$
-其中由闭-创生映射的定义, 第一个态射来自一个紧合纤维丛 $E\to \mathbb{R}^{n-1}$; 记 $W$ 为其在 $0$ 处的纤维, 那么它是 $1$ 维紧带边流形. 这个 $1$ 维流形 $W$ 就是我们想象中的缠结, 进一步取 $X = \mathbb{R}^{n-1}\times\mathbb D[p]$ (直观: $n$ 维长方体, 其中一个维度被切为 $p$ 段), 就得到
-$$
+$$</span>
+其中由闭-创生映射的定义, 第一个态射来自一个紧合纤维丛 <span class="math math-inline">$E\to \mathbb{R}^{n-1}$</span>; 记 <span class="math math-inline">$W$</span> 为其在 <span class="math math-inline">$0$</span> 处的纤维, 那么它是 <span class="math math-inline">$1$</span> 维紧带边流形. 这个 <span class="math math-inline">$1$</span> 维流形 <span class="math math-inline">$W$</span> 就是我们想象中的缠结, 进一步取 <span class="math math-inline">$X = \mathbb{R}^{n-1}\times\mathbb D[p]$</span> (直观: <span class="math math-inline">$n$</span> 维长方体, 其中一个维度被切为 <span class="math math-inline">$p$</span> 段), 就得到
+<span class="math math-display">$$
 \operatorname{Hom}_{\mathcal D_{[n-1,n]}^{\mathrm{sfr}}}(\mathbb{R}^{n-1},\mathbb{R}^{n-1}\times\mathbb D[p])\simeq \operatorname{Tang}_1^{\mathrm{fr}}(\mathbb{R}^{n-1}\times\mathbb D[p]),
-$$
-说明了缠结范畴 $\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 中的 $1$-态射的直观为 $1$ 维标架缠结.</p>
-<p><strong>定义</strong> (2.25). $\mathbf{B}^{n-1}\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$ 作为带基点 $n$-范畴由如下函子定义:
-$$
+$$</span>
+说明了缠结范畴 <span class="math math-inline">$\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$</span> 中的 <span class="math math-inline">$1$</span>-态射的直观为 <span class="math math-inline">$1$</span> 维标架缠结.</p>
+<p><strong>定义</strong> (2.25). <span class="math math-inline">$\mathbf{B}^{n-1}\mathsf{Bord}_1^{\mathrm{fr},\mathbb E_{n-1}}$</span> 作为带基点 <span class="math math-inline">$n$</span>-范畴由如下函子定义:
+<span class="math math-display">$$
 \Theta_n^{\mathrm{op}} \overset{\langle-\rangle}{\to}\mathsf{Mfd}_n^{\mathrm{sfr}}\xrightarrow{\operatorname{Hom}(\mathbb{R}^{n-1},-)}\mathsf{Ani}.
-$$</p>
+$$</span></p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>流形与高阶范畴 <a class="slug" href="./mfd-cat.html">[mfd-cat]</a></h1><div class="metadata"><ul><li class="meta-item">合集</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>范畴的分解同调 <a class="slug" href="./notes-fact.html">[notes-fact]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>缠结假设 (分层流形版本) <a class="slug" href="./notes-tang-V.html">[notes-tang-V]</a></h1><div class="metadata"><ul><li class="meta-item">笔记</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>

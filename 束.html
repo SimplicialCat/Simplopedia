@@ -6,498 +6,7 @@
 
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.7.9/dist/twikoo.min.js"></script>
-<script src="./assets/twikoo-init.js"></script><link rel="stylesheet" href="./assets/fonts.css"><template id="inline-section">
-  <section class="inline block" data-taxon="">
-    <details open="">
-      <summary>
-        <header>
-          <h1>
-            <span class="taxon"></span>
-            <div id="title"></div>
-          </h1>
-        </header>
-      </summary>
-      <div id="content"></div>
-    </details>
-  </section>
-</template>
-
-<script>
-  function inlineSection(template, section, taxon, title) {
-    taxon = taxon || section.getAttribute("taxon") || null;
-    title = title || section.getAttribute("title") || "";
-
-    const clone = template.content.cloneNode(true);
-    clone.querySelector("section").dataset.taxon = taxon;
-    clone.querySelector(".taxon").textContent = taxon ? `${taxon}. ` : "";
-    clone.querySelector("#title").replaceWith(title);
-    clone.querySelector("#content").replaceWith(...section.childNodes);
-
-    if (section.hasAttribute("close")) {
-      clone.querySelector("details").removeAttribute("open");
-    }
-    
-    section.replaceWith(clone);
-  }
-
-  const tagTaxonTable = {
-    "exegesis": "Exegesis",
-    "definition": "Definition",
-    "proposition": "Proposition",
-    "remark": "Remark",
-    "conjecture": "Conjecture",
-    "postulate": "Postulate",
-    "claim": "Claim",
-    "observation": "Observation",
-    "fact": "Fact",
-    "hypothesis": "Hypothesis",
-    "axiom": "Axiom",
-    "lemma": "Lemma",
-    "theorem": "Theorem",
-    "corollary": "Corollary",
-    "example": "Example", 
-    "proof": "Proof",
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const template = document.getElementById("inline-section");
-
-    [...document.getElementsByTagName("block")].forEach(section => inlineSection(template, section));
-
-    Object.entries(tagTaxonTable).forEach(([tag, taxon]) => {
-      [...document.getElementsByTagName(tag)].forEach(section => inlineSection(template, section, taxon));
-    });
-  });
-</script><script>
-  function toggleDetailsOpen() {
-    const details = document.querySelector("#toc>div>details");
-    if (!details) return;
-
-    if (window.matchMedia("(max-width: 1000px)").matches) {
-      details.removeAttribute("open");
-    } else {
-      details.setAttribute("open", "");
-    }
-  }
-
-  document.addEventListener("DOMContentLoaded", toggleDetailsOpen);
-  window.addEventListener("resize", toggleDetailsOpen);
-</script><style>
-  theme-option {
-    display: inline-block;
-  }
-
-  theme-option>input {
-    display: none;
-  }
-
-  theme-option>label {
-    color: var(--slug-color);
-  }
-
-  theme-option>label:hover {
-    background-color: var(--hover-color-link);
-  }
-
-  theme-option:has(input:checked)>label {
-    color: var(--link-color);
-  }
-
-  theme-option>label::before {
-    content: "[";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option>label::after {
-    content: "]";
-    color: rgba(0, 0, 0, 0);
-  }
-
-  theme-option:has(input:checked)>label::before {
-    color: var(--link-color);
-  }
-
-  theme-option:has(input:checked)>label::after {
-    color: var(--link-color);
-  }
-</style>
-
-<template id="theme-option-template">
-  <input type="radio" name="theme" />
-  <label></label>
-</template>
-
-<script>
-  const THEME_KEY = `kodama-theme`;
-
-  function storeSelectedTheme(name) {
-    localStorage.setItem(THEME_KEY, name);
-  }
-
-  function getCurrentTheme() {
-    return localStorage.getItem(THEME_KEY) || window.primaryTheme;
-  }
-
-  function selectTheme(themeName) {
-    storeSelectedTheme(themeName);
-    requestAnimationFrame(applyDynamicColorInvert);
-  }
-
-  function applyFavorTheme() {
-    const favoredTheme = getCurrentTheme();
-    if (favoredTheme) {
-      const selector = `input[type='radio'][id='${favoredTheme}']`;
-      const favoredOption = window.themeOptions.querySelector(selector);
-
-      if (favoredOption) {
-        favoredOption.checked = true;
-      } else if (window.primaryOption) {
-        // Fallback to primary theme, if the favored theme is not found
-        // e.g., when the theme options have changed, and the stored theme is no longer available.
-        window.primaryOption.checked = true;
-      }
-    }
-    applyDynamicColorInvert();
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    window.themeOptions = document.getElementById("theme-options");
-    const templateContent = document.getElementById("theme-option-template").content;
-
-    customElements.define(
-      "theme-option",
-      class extends HTMLElement {
-        constructor() {
-          super();
-
-          const node = templateContent.cloneNode(true);
-          const themeName = this.getAttribute("name");
-
-          const input = node.querySelector("input");
-          input.setAttribute("id", themeName);
-          input.setAttribute("value", themeName);
-
-          const label = node.querySelector("label");
-          label.setAttribute("for", themeName);
-          label.addEventListener("click", () => selectTheme(themeName));
-
-          while (this.firstChild) {
-            label.appendChild(this.firstChild);
-          }
-          this.appendChild(node);
-        }
-      },
-    );
-
-    window.primaryOption = window.themeOptions.querySelector("input[type='radio']");
-    window.primaryTheme = primaryOption?.value;
-
-    applyFavorTheme();
-  });
-</script>
-
-<script>
-  const clamp = (value) => Math.max(0, Math.min(255, value));
-
-  const multiply = ([r, g, b], matrix) => {
-    const nr = clamp(r * matrix[0] + g * matrix[1] + b * matrix[2]);
-    const ng = clamp(r * matrix[3] + g * matrix[4] + b * matrix[5]);
-    const nb = clamp(r * matrix[6] + g * matrix[7] + b * matrix[8]);
-    return [nr, ng, nb];
-  };
-
-  const hueRotate = ([r, g, b], angle = 0) => {
-    const rad = (angle / 180) * Math.PI;
-    const sin = Math.sin(rad);
-    const cos = Math.cos(rad);
-    const matrix = [
-      0.213 + cos * 0.787 - sin * 0.213,
-      0.715 - cos * 0.715 - sin * 0.715,
-      0.072 - cos * 0.072 + sin * 0.928,
-      0.213 - cos * 0.213 + sin * 0.143,
-      0.715 + cos * 0.285 + sin * 0.140,
-      0.072 - cos * 0.072 - sin * 0.283,
-      0.213 - cos * 0.213 - sin * 0.787,
-      0.715 - cos * 0.715 + sin * 0.715,
-      0.072 + cos * 0.928 + sin * 0.072,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const grayscale = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.2126 + 0.7874 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 + 0.2848 * (1 - value),
-      0.0722 - 0.0722 * (1 - value),
-      0.2126 - 0.2126 * (1 - value),
-      0.7152 - 0.7152 * (1 - value),
-      0.0722 + 0.9278 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const sepia = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.393 + 0.607 * (1 - value),
-      0.769 - 0.769 * (1 - value),
-      0.189 - 0.189 * (1 - value),
-      0.349 - 0.349 * (1 - value),
-      0.686 + 0.314 * (1 - value),
-      0.168 - 0.168 * (1 - value),
-      0.272 - 0.272 * (1 - value),
-      0.534 - 0.534 * (1 - value),
-      0.131 + 0.869 * (1 - value),
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const saturate = ([r, g, b], value = 1) => {
-    const matrix = [
-      0.213 + 0.787 * value,
-      0.715 - 0.715 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 + 0.285 * value,
-      0.072 - 0.072 * value,
-      0.213 - 0.213 * value,
-      0.715 - 0.715 * value,
-      0.072 + 0.928 * value,
-    ];
-    return multiply([r, g, b], matrix);
-  };
-
-  const linear = ([r, g, b], slope = 1, intercept = 0) => {
-    const scale = 255;
-    return [
-      clamp(r * slope + intercept * scale),
-      clamp(g * slope + intercept * scale),
-      clamp(b * slope + intercept * scale),
-    ];
-  };
-
-  const brightness = (rgb, value = 1) => linear(rgb, value);
-  const contrast = (rgb, value = 1) => linear(rgb, value, -0.5 * value + 0.5);
-
-  const invert = ([r, g, b], value = 1) => {
-    const nr = (value + r / 255 * (1 - 2 * value)) * 255;
-    const ng = (value + g / 255 * (1 - 2 * value)) * 255;
-    const nb = (value + b / 255 * (1 - 2 * value)) * 255;
-    return [clamp(nr), clamp(ng), clamp(nb)];
-  };
-
-  // Code taken from https://stackoverflow.com/a/9493060/2688027, licensed under CC BY-SA.
-  const rgbToHsl = (r, g, b) => {
-    r /= 255; g /= 255; b /= 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    let h, s, l = (max + min) / 2;
-    if (max === min) {
-      h = s = 0;
-    } else {
-      const d = max - min;
-      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-      switch (max) {
-        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-        case g: h = (b - r) / d + 2; break;
-        case b: h = (r - g) / d + 4; break;
-      }
-      h /= 6;
-    }
-    return { h: h * 100, s: s * 100, l: l * 100 };
-  };
-
-  const applyFilters = (rgb, [inv, sep, sat, hue, bri, con]) => {
-    let color = [...rgb];
-    color = invert(color, inv / 100);
-    color = sepia(color, sep / 100);
-    color = saturate(color, sat / 100);
-    color = hueRotate(color, hue * 3.6);
-    color = brightness(color, bri / 100);
-    color = contrast(color, con / 100);
-    return color;
-  };
-
-  const lossFn = (targetRgb, filters) => {
-    const resultRgb = applyFilters([0, 0, 0], filters);
-    const targetHsl = rgbToHsl(...targetRgb);
-    const resultHsl = rgbToHsl(...resultRgb);
-    return (
-      Math.abs(resultRgb[0] - targetRgb[0]) +
-      Math.abs(resultRgb[1] - targetRgb[1]) +
-      Math.abs(resultRgb[2] - targetRgb[2]) +
-      Math.abs(resultHsl.h - targetHsl.h) +
-      Math.abs(resultHsl.s - targetHsl.s) +
-      Math.abs(resultHsl.l - targetHsl.l)
-    );
-  };
-
-  const fix = (value, idx) => {
-    let max = 100;
-    if (idx === 2) max = 7500;                  // saturate
-    else if (idx === 4 || idx === 5) max = 200; // brightness, contrast
-    if (idx === 3) { // hue-rotate
-      if (value > max) return value % max;
-      if (value < 0) return max + (value % max);
-      return value;
-    }
-    return Math.max(0, Math.min(max, value));
-  };
-
-  const spsa = (targetRgb, A, a, c, initial, iters) => {
-    const alpha = 1;
-    const gamma = 1 / 6;
-    let values = [...initial];
-    let best = [...values];
-    let bestLoss = Infinity;
-
-    for (let k = 0; k < iters; k++) {
-      const ck = c / Math.pow(k + 1, gamma);
-      const deltas = Array(6).fill().map(() => (Math.random() > 0.5 ? 1 : -1));
-      const highArgs = values.map((v, i) => v + ck * deltas[i]);
-      const lowArgs = values.map((v, i) => v - ck * deltas[i]);
-      const lossDiff = lossFn(targetRgb, highArgs) - lossFn(targetRgb, lowArgs);
-
-      values = values.map((v, i) => {
-        const g = (lossDiff / (2 * ck)) * deltas[i];
-        const ak = a[i] / Math.pow(A + k + 1, alpha);
-        return fix(v - ak * g, i);
-      });
-
-      const loss = lossFn(targetRgb, values);
-      if (loss < bestLoss) {
-        best = [...values];
-        bestLoss = loss;
-      }
-    }
-    return { values: best, loss: bestLoss };
-  };
-
-  // Threshold for acceptable color loss. This value determines when the SPSA algorithm stops early.
-  // A loss below this value is considered visually indistinguishable for most use cases.
-  // The value 25 was determined empirically to balance performance and color accuracy.
-  const ACCEPTABLE_COLOR_LOSS = 25;
-
-  const solveWide = (targetRgb) => {
-    const A = 5;
-    const c = 15;
-    const a = [60, 180, 18000, 600, 1.2, 1.2];
-    let best = { loss: Infinity, values: null };
-    for (let i = 0; best.loss > ACCEPTABLE_COLOR_LOSS && i < 3; i++) {
-      const initial = [50, 20, 3750, 50, 100, 100];
-      const result = spsa(targetRgb, A, a, c, initial, 1000);
-      if (result.loss < best.loss) best = result;
-    }
-    return best;
-  };
-
-  const solveNarrow = (targetRgb, wideResult) => {
-    const A = wideResult.loss;
-    const c = 2;
-    const A1 = A + 1;
-    const a = [0.25 * A1, 0.25 * A1, A1, 0.25 * A1, 0.2 * A1, 0.2 * A1];
-    return spsa(targetRgb, A, a, c, wideResult.values, 500);
-  };
-
-  const cssFilterString = (filters) => {
-    const [inv, sep, sat, hue, bri, con] = filters.map(Math.round);
-    const hueDeg = Math.round(hue * 3.6);
-    return `filter: invert(${inv}%) sepia(${sep}%) saturate(${sat}%) hue-rotate(${hueDeg}deg) brightness(${bri}%) contrast(${con}%);`;
-  };
-
-  const solveColor = (targetRgb) => {
-    const wide = solveWide(targetRgb);
-    const narrow = solveNarrow(targetRgb, wide);
-    return {
-      values: narrow.values,
-      loss: narrow.loss,
-      filter: cssFilterString(narrow.values),
-    };
-  };
-
-  // Reuse a single canvas / context to avoid memory leaks
-  const colorParseCanvas = document.createElement('canvas');
-  colorParseCanvas.width = 1;
-  colorParseCanvas.height = 1;
-  const colorParseContext = colorParseCanvas.getContext('2d');
-
-  const toRGBArray = (cssColor) => {
-    colorParseContext.fillStyle = cssColor;
-    colorParseContext.fillRect(0, 0, 1, 1);
-
-    // The `getImageData().data` returns a Uint8ClampedArray with 4 values per pixel (RGBA). 
-    // also see: https://developer.mozilla.org/zh-CN/docs/Web/API/ImageData/data
-    const rgba = colorParseContext.getImageData(0, 0, 1, 1).data;
-    return Array.from(rgba.slice(0, 3));
-  };
-
-  const DYNAMIC_STYLE_ID = 'dynamic-color-invert-style';
-  const SOLVED_COLOR_KEY = "solved-";
-
-  function memorizedSolvedFilter(color) {
-    const colorKey = SOLVED_COLOR_KEY + color;
-    const storedFilterOption = localStorage.getItem(colorKey);
-    if (storedFilterOption) {
-      return storedFilterOption;
-    } else {
-      const filter = solveColor(color).filter;
-      localStorage.setItem(colorKey, filter);
-      return filter;
-    }
-  }
-
-  function applyDynamicColorInvert() {
-    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color');
-    if (textColor && textColor.length > 0) {
-      const rgb = toRGBArray(textColor);
-      const filter = memorizedSolvedFilter(rgb);
-
-      const existingStyle = document.getElementById(DYNAMIC_STYLE_ID);
-      if (existingStyle) {
-        existingStyle.textContent = `.color-invert {${filter}}`;
-      } else {
-        const style = document.createElement('style');
-        style.id = DYNAMIC_STYLE_ID;
-        style.textContent = `.color-invert {${filter}}`;
-        document.head.appendChild(style);
-      }
-    }
-  }
-</script><script>
-  (() => {
-    const url = "/kodama.json";
-    const interval = 1000; // 1 second
-
-    let lastModified = null;
-
-    async function check() {
-      try {
-        const res = await fetch(url + "?t=" + Date.now(), {
-          method: "HEAD",
-          cache: "no-store",
-        });
-
-        const lm = res.headers.get("last-modified");
-
-        if (lastModified && lm && lm !== lastModified) {
-          location.reload();
-          return;
-        }
-
-        lastModified = lm || lastModified;
-      } catch (e) {
-        // Ignore
-        console.warn("Reload check failed:", e);
-      }
-
-      setTimeout(check, interval);
-    }
-
-    check();
-  })();
-</script><!-- Also see: https://katex.org/docs/autorender -->
+<script src="./assets/twikoo-init.js"></script><template id="theme-option-template"><input type="radio" name="theme" /><label></label></template><script src="./main.js"></script><!-- Also see: https://katex.org/docs/autorender -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.css" integrity="sha384-2dNi/m6JtSiviznrOIZ5fTiZ5As0In2QwkuXSgoqcQtCNplvJAbt+jveeN+8en73" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/katex.min.js" integrity="sha384-TTF8eEsEKInX2meLzP5V1z/npGYIElXYGksx93f0qBZHu6IL3PdzVB8objytx+TR" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.5/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -510,9 +19,10 @@
   #grid-wrapper { grid-template-columns: var(--article-max-width) var(--toc-max-width); }
   nav#toc { max-width: max-content; }
 }
-</style><link rel="stylesheet" href="./assets/site.css">
+</style><link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/site.css?v=4">
 
 <script src="./assets/local-search.js" defer></script>
+<script src="./assets/map-link.js?v=4" defer></script>
 </head><body><header class="header"><nav class="nav"><div class="logo"><span class="cursor-pointer" onclick="window.location.href='./index.html'" title="单纯百科 Simplopedia">« 单纯百科 Simplopedia</span></div></nav></header><div id="grid-wrapper" style="grid-template-areas: 'article toc';" data-base-url="./"><nav id="toc" class="sticky-nav mobile-sticky-nav"><div id="theme-options"><link rel="stylesheet" href="./assets/furina.css">
 
 <theme-option name="furina" style="display: none;">furina</theme-option></div></nav>
@@ -521,75 +31,75 @@
 <p>束 (gerbe) 是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span>中的一种特殊的对象, 仅包含某一个阶数的非平凡同伦信息.</p>
 <h2>定义</h2>
 <h3>抽象定义</h3>
-<p>束就是<span class="link local"><a href="./∞-意象.html" title="∞-意象 [∞-意象]">意象</a></span>中的 $1$-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span> $0$-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象.</p>
-<p>一般地, 定义 $n$-<strong>束</strong>为 $n$-截断 $(n-1)$-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象.</p>
-<p>使用<span class="link local"><a href="./相对.html" title="相对观点 [相对]">相对观点</a></span>, 对于态射 $Y\to X$, 若其在 $X$ 上的<span class="link local"><a href="./俯意象.html" title="俯意象 [俯意象]">俯意象</a></span>中为 $n$-束, 我们也可称之为 $X$ 上的 $n$-束.</p>
+<p>束就是<span class="link local"><a href="./∞-意象.html" title="∞-意象 [∞-意象]">意象</a></span>中的 <span class="math math-inline">$1$</span>-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span> <span class="math math-inline">$0$</span>-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象.</p>
+<p>一般地, 定义 <span class="math math-inline">$n$</span>-<strong>束</strong>为 <span class="math math-inline">$n$</span>-截断 <span class="math math-inline">$(n-1)$</span>-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象.</p>
+<p>使用<span class="link local"><a href="./相对.html" title="相对观点 [相对]">相对观点</a></span>, 对于态射 <span class="math math-inline">$Y\to X$</span>, 若其在 <span class="math math-inline">$X$</span> 上的<span class="link local"><a href="./俯意象.html" title="俯意象 [俯意象]">俯意象</a></span>中为 <span class="math math-inline">$n$</span>-束, 我们也可称之为 <span class="math math-inline">$X$</span> 上的 <span class="math math-inline">$n$</span>-束.</p>
 <p>一般的束没有 (<span class="link local"><a href="./整体截面.html" title="整体截面 [整体截面]">整体</a></span>的) <strong>点</strong>.
-由定义, <strong>带点</strong>的 $n$-束等同于 $n$ 阶 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span>, 又称为<strong>平凡</strong> $n$-束 (trivial $n$-gerbe).</p>
+由定义, <strong>带点</strong>的 <span class="math math-inline">$n$</span>-束等同于 <span class="math math-inline">$n$</span> 阶 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span>, 又称为<strong>平凡</strong> <span class="math math-inline">$n$</span>-束 (trivial <span class="math math-inline">$n$</span>-gerbe).</p>
 <h3>通过景定义</h3>
-<p><span class="link local"><a href="./景.html" title="景 [景]">景</a></span> $(\mathcal C,J)$ 上的<strong>束</strong> (gerbe) 是 $1$-群胚取值的<span class="link local"><a href="./景上的层.html" title="景上的层 [景上的层]">层</a></span> $F \colon \mathcal C\to\mathsf{Ani}_{\leq 1}$, 满足</p>
+<p><span class="link local"><a href="./景.html" title="景 [景]">景</a></span> <span class="math math-inline">$(\mathcal C,J)$</span> 上的<strong>束</strong> (gerbe) 是 <span class="math math-inline">$1$</span>-群胚取值的<span class="link local"><a href="./景上的层.html" title="景上的层 [景上的层]">层</a></span> <span class="math math-inline">$F \colon \mathcal C\to\mathsf{Ani}_{\leq 1}$</span>, 满足</p>
 <ul>
-<li>($(-1)$-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通性</a></span>) $F$ 局部非空, 即存在终对象的覆盖 $(U_i)$, 使得 $F(U_i)$ 非空;</li>
-<li>($0$-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通性</a></span>) 对任意 $U\in\mathcal C$, 任意两个元素 $x,y\in F(U)$ 局部同构, 即存在 $U$ 的覆盖使得 $x,y$ 在其上的限制 (拉回) 同构.</li>
+<li>(<span class="math math-inline">$(-1)$</span>-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通性</a></span>) <span class="math math-inline">$F$</span> 局部非空, 即存在终对象的覆盖 <span class="math math-inline">$(U_i)$</span>, 使得 <span class="math math-inline">$F(U_i)$</span> 非空;</li>
+<li>(<span class="math math-inline">$0$</span>-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通性</a></span>) 对任意 <span class="math math-inline">$U\in\mathcal C$</span>, 任意两个元素 <span class="math math-inline">$x,y\in F(U)$</span> 局部同构, 即存在 <span class="math math-inline">$U$</span> 的覆盖使得 <span class="math math-inline">$x,y$</span> 在其上的限制 (拉回) 同构.</li>
 </ul>
 <h2>性质</h2>
-<p>设 $F$ 为 $n$-束, $x,y\colon * \to F$ 为两个点. 考虑拉回
-$$
+<p>设 <span class="math math-inline">$F$</span> 为 <span class="math math-inline">$n$</span>-束, <span class="math math-inline">$x,y\colon * \to F$</span> 为两个点. 考虑拉回
+<span class="math math-display">$$
 \begin{array}
     {ccc}
     *\times_F * &amp; \to &amp; * \\
     \downarrow &amp; &amp; \downarrow {\scriptsize{x}}\!\!\! \\
     * &amp; \underset{y}{\to} &amp; F,
 \end{array}
-$$
-那么 $*\times_F *$ 为 $(n-1)$-束.</p>
+$$</span>
+那么 <span class="math math-inline">$*\times_F *$</span> 为 <span class="math math-inline">$(n-1)$</span>-束.</p>
 <h3>由群控制的束</h3>
 <p>类似于 Eilenberg–MacLane 空间由一个 (Abel) 群控制, 束有时也可由群控制.</p>
-<p>$n=1$ 情形.</p>
-<p><strong>定义</strong>. 设 $G$ 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal{C}$ 中的 $0$-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span><span class="link local"><a href="./群.html" title="群 [群]">群</a></span>, 定义由 $G$ <strong>控制</strong>的 $1$-束是一个 $1$-束带有如下结构:</p>
+<p><span class="math math-inline">$n=1$</span> 情形.</p>
+<p><strong>定义</strong>. 设 <span class="math math-inline">$G$</span> 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal{C}$</span> 中的 <span class="math math-inline">$0$</span>-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span><span class="link local"><a href="./群.html" title="群 [群]">群</a></span>, 定义由 <span class="math math-inline">$G$</span> <strong>控制</strong>的 <span class="math math-inline">$1$</span>-束是一个 <span class="math math-inline">$1$</span>-束带有如下结构:</p>
 <ul>
-<li>(抽象表述) $F$ 的 $1$ 阶整体<span class="link local"><a href="./同伦群.html" title="同伦群 [同伦群]">同伦群</a></span>与 $G$ 的同构 $\pi_1(F)\simeq G_F := G\times F$;</li>
-<li>(传统表述, 对于<span class="link local"><a href="./景.html" title="景 [景]">景</a></span> $(\mathcal C,J)$ 上的<span class="link local"><a href="./层意象.html" title="层意象 [层意象]">层意象</a></span>定义) 对任意 $U\in\mathcal C$, 任意 $x\in F(U)$, 有函子性的同构 $G(U) \simeq \operatorname{Aut}_{F(U)}(x)$.</li>
+<li>(抽象表述) <span class="math math-inline">$F$</span> 的 <span class="math math-inline">$1$</span> 阶整体<span class="link local"><a href="./同伦群.html" title="同伦群 [同伦群]">同伦群</a></span>与 <span class="math math-inline">$G$</span> 的同构 <span class="math math-inline">$\pi_1(F)\simeq G_F := G\times F$</span>;</li>
+<li>(传统表述, 对于<span class="link local"><a href="./景.html" title="景 [景]">景</a></span> <span class="math math-inline">$(\mathcal C,J)$</span> 上的<span class="link local"><a href="./层意象.html" title="层意象 [层意象]">层意象</a></span>定义) 对任意 <span class="math math-inline">$U\in\mathcal C$</span>, 任意 <span class="math math-inline">$x\in F(U)$</span>, 有函子性的同构 <span class="math math-inline">$G(U) \simeq \operatorname{Aut}_{F(U)}(x)$</span>.</li>
 </ul>
-<p>注. 假设 $\pi_1(F)\simeq G_F$, 即 “对任意 $x\in F$” (只能在局部上或在<span class="link local"><a href="./意象的内语言.html" title="意象的内语言 [意象的内语言]">内语言</a></span>中解读) 有 $\pi_1(F,x)\simeq G$, 由<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断性</a></span>实际上有 $\Omega(F,x)\simeq G$; 那么 (外部语言) 对任意 $x\in F(U)$ 就有 $\operatorname{Aut}_{F(U)}(x)\simeq\operatorname{Hom}_{\mathcal{C}_{/U}}(U,\Omega (F\times U,x)) \simeq G(U)$.</p>
-<p>注. 对于 $1$-束 $F$, 上面的群 $G$ 不一定存在.</p>
-<p>$n\geq 2$ 情形.</p>
-<p><strong>定义</strong>. 设 $n\geq 2$, $A$ 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal{C}$ 中的 $0$-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span> Abel 群. 定义由 $A$ 控制的 $n$-束为一个 $n$-束 $F$ 带有一个同构 $\pi_n(F) \simeq A\times F$.</p>
-<p>直观上, $A$-束 $F$ 在每一点处的 $n$ 阶<span class="link local"><a href="./同伦群.html" title="同伦群 [同伦群]">同伦群</a></span>均为 $A$. 注意这不能推出 $F$ 同构于 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span> $\mathbf{B}^n A$. 因为 $F$ 甚至可以没有整体的点.</p>
-<p>记 Abel 群 $A$ 控制的 $n$-束的范畴为 $\mathsf{Gerb}_n^A(\mathcal{C})$.</p>
-<p><strong>命题</strong>. 设 $F$ 为意象 $\mathcal C$ 中的 $n$-束 ($n\geq 2$), 则存在 $\mathcal C$ 中的 $0$-截断 Abel 群 $A$, 使得
-$$
+<p>注. 假设 <span class="math math-inline">$\pi_1(F)\simeq G_F$</span>, 即 “对任意 <span class="math math-inline">$x\in F$</span>” (只能在局部上或在<span class="link local"><a href="./意象的内语言.html" title="意象的内语言 [意象的内语言]">内语言</a></span>中解读) 有 <span class="math math-inline">$\pi_1(F,x)\simeq G$</span>, 由<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断性</a></span>实际上有 <span class="math math-inline">$\Omega(F,x)\simeq G$</span>; 那么 (外部语言) 对任意 <span class="math math-inline">$x\in F(U)$</span> 就有 <span class="math math-inline">$\operatorname{Aut}_{F(U)}(x)\simeq\operatorname{Hom}_{\mathcal{C}_{/U}}(U,\Omega (F\times U,x)) \simeq G(U)$</span>.</p>
+<p>注. 对于 <span class="math math-inline">$1$</span>-束 <span class="math math-inline">$F$</span>, 上面的群 <span class="math math-inline">$G$</span> 不一定存在.</p>
+<p><span class="math math-inline">$n\geq 2$</span> 情形.</p>
+<p><strong>定义</strong>. 设 <span class="math math-inline">$n\geq 2$</span>, <span class="math math-inline">$A$</span> 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal{C}$</span> 中的 <span class="math math-inline">$0$</span>-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span> Abel 群. 定义由 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$n$</span>-束为一个 <span class="math math-inline">$n$</span>-束 <span class="math math-inline">$F$</span> 带有一个同构 <span class="math math-inline">$\pi_n(F) \simeq A\times F$</span>.</p>
+<p>直观上, <span class="math math-inline">$A$</span>-束 <span class="math math-inline">$F$</span> 在每一点处的 <span class="math math-inline">$n$</span> 阶<span class="link local"><a href="./同伦群.html" title="同伦群 [同伦群]">同伦群</a></span>均为 <span class="math math-inline">$A$</span>. 注意这不能推出 <span class="math math-inline">$F$</span> 同构于 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span> <span class="math math-inline">$\mathbf{B}^n A$</span>. 因为 <span class="math math-inline">$F$</span> 甚至可以没有整体的点.</p>
+<p>记 Abel 群 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$n$</span>-束的范畴为 <span class="math math-inline">$\mathsf{Gerb}_n^A(\mathcal{C})$</span>.</p>
+<p><strong>命题</strong>. 设 <span class="math math-inline">$F$</span> 为意象 <span class="math math-inline">$\mathcal C$</span> 中的 <span class="math math-inline">$n$</span>-束 (<span class="math math-inline">$n\geq 2$</span>), 则存在 <span class="math math-inline">$\mathcal C$</span> 中的 <span class="math math-inline">$0$</span>-截断 Abel 群 <span class="math math-inline">$A$</span>, 使得
+<span class="math math-display">$$
 \pi_n (F) \simeq A \times F.
-$$</p>
+$$</span></p>
 <p>证明.
-由于 $F$ 是 $(n-1)$-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象, 函子 $F\times (-) \colon \mathcal{C} \to\mathcal{C}_{/F}$ 诱导了<span class="link local"><a href="./俯意象.html" title="俯意象 [俯意象]">俯意象</a></span>的 $(n-2)$-截断部分的等价
-$$
+由于 <span class="math math-inline">$F$</span> 是 <span class="math math-inline">$(n-1)$</span>-<span class="link local"><a href="./连通性.html" title="连通性 [连通性]">连通</a></span>对象, 函子 <span class="math math-inline">$F\times (-) \colon \mathcal{C} \to\mathcal{C}_{/F}$</span> 诱导了<span class="link local"><a href="./俯意象.html" title="俯意象 [俯意象]">俯意象</a></span>的 <span class="math math-inline">$(n-2)$</span>-截断部分的等价
+<span class="math math-display">$$
 \mathcal{C}_{\leq n-2} \simeq (\mathcal{C}_{/F})_{\leq n-2}.
-$$
-特别地, 两边的 $0$-截断部分等价, 从而 $\pi_n (F) \in \mathsf{Ab}((\mathcal{C}_{/F})_{\leq 0})$ 对应于 $A\in\mathsf{Ab}(\mathcal{C}_{\leq 0})$.</p>
+$$</span>
+特别地, 两边的 <span class="math math-inline">$0$</span>-截断部分等价, 从而 <span class="math math-inline">$\pi_n (F) \in \mathsf{Ab}((\mathcal{C}_{/F})_{\leq 0})$</span> 对应于 <span class="math math-inline">$A\in\mathsf{Ab}(\mathcal{C}_{\leq 0})$</span>.</p>
 <h3>平凡性与局部平凡性</h3>
-<p>对于 $0$-截断群 $A$, 由 $A$ 控制的带点 $n$-束即为 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span> $K(A,n)=\mathbf{B}^n A$. 定义一个 $A$ 控制的 $n$-束 $F$ 的<strong>平凡化</strong>为其 (<span class="link local"><a href="./整体截面.html" title="整体截面 [整体截面]">整体</a></span>) 点; 也等同于其到 $\mathbf{B}^n A$ 的等价.</p>
-<p>设 $A$ 是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal C$ 中的 $0$-截断 Abel 群, 对于 $X$ 上 $A$ 控制的 $n$-束 $\tilde{X} \to X$, 若有 $\mathcal C_{/X}$ 中的同构 $\tilde{X} \simeq X\times\mathbf{B}^{n}A$, 则称 $\tilde{X}\to X$ 为<strong>平凡</strong> $n$-束, 称同构 $\tilde{X} \simeq X\times\mathbf{B}^{n}A$ 为 $\tilde{X}$ 的 <strong>平凡化</strong>.</p>
-<p><strong>命题</strong>. 若 $n$-束 $\tilde{X}\to X$ 有截面 $s\colon X\to \tilde{X}$, 则它是平凡 $n$-束.</p>
-<p><strong>命题</strong>. $X$ 上的 $n$-束 $\tilde{X} \to X$ 在 $X$ 的<strong>局部</strong>有截面; 即沿某个<span class="link local"><a href="./意象中的满射.html" title="意象中的满射 [意象中的满射]">满射</a></span> $U\to X$ 的拉回有截面 (从而为平凡 $n$-束).</p>
+<p>对于 <span class="math math-inline">$0$</span>-截断群 <span class="math math-inline">$A$</span>, 由 <span class="math math-inline">$A$</span> 控制的带点 <span class="math math-inline">$n$</span>-束即为 <span class="link local"><a href="./Eilenberg–MacLane空间.html" title="Eilenberg–MacLane 对象 [Eilenberg–MacLane空间]">Eilenberg–MacLane 对象</a></span> <span class="math math-inline">$K(A,n)=\mathbf{B}^n A$</span>. 定义一个 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$n$</span>-束 <span class="math math-inline">$F$</span> 的<strong>平凡化</strong>为其 (<span class="link local"><a href="./整体截面.html" title="整体截面 [整体截面]">整体</a></span>) 点; 也等同于其到 <span class="math math-inline">$\mathbf{B}^n A$</span> 的等价.</p>
+<p>设 <span class="math math-inline">$A$</span> 是<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal C$</span> 中的 <span class="math math-inline">$0$</span>-截断 Abel 群, 对于 <span class="math math-inline">$X$</span> 上 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$n$</span>-束 <span class="math math-inline">$\tilde{X} \to X$</span>, 若有 <span class="math math-inline">$\mathcal C_{/X}$</span> 中的同构 <span class="math math-inline">$\tilde{X} \simeq X\times\mathbf{B}^{n}A$</span>, 则称 <span class="math math-inline">$\tilde{X}\to X$</span> 为<strong>平凡</strong> <span class="math math-inline">$n$</span>-束, 称同构 <span class="math math-inline">$\tilde{X} \simeq X\times\mathbf{B}^{n}A$</span> 为 <span class="math math-inline">$\tilde{X}$</span> 的 <strong>平凡化</strong>.</p>
+<p><strong>命题</strong>. 若 <span class="math math-inline">$n$</span>-束 <span class="math math-inline">$\tilde{X}\to X$</span> 有截面 <span class="math math-inline">$s\colon X\to \tilde{X}$</span>, 则它是平凡 <span class="math math-inline">$n$</span>-束.</p>
+<p><strong>命题</strong>. <span class="math math-inline">$X$</span> 上的 <span class="math math-inline">$n$</span>-束 <span class="math math-inline">$\tilde{X} \to X$</span> 在 <span class="math math-inline">$X$</span> 的<strong>局部</strong>有截面; 即沿某个<span class="link local"><a href="./意象中的满射.html" title="意象中的满射 [意象中的满射]">满射</a></span> <span class="math math-inline">$U\to X$</span> 的拉回有截面 (从而为平凡 <span class="math math-inline">$n$</span>-束).</p>
 <h3>与上同调的关系</h3>
-<p><strong>命题</strong>. 设 $A$ 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> $\mathcal{C}$ 中的 $0$-截断 Abel 群, $n\geq 2$. 则有<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>的等价
-$$
+<p><strong>命题</strong>. 设 <span class="math math-inline">$A$</span> 为<span class="link local"><a href="./意象.html" title="意象 [意象]">意象</a></span> <span class="math math-inline">$\mathcal{C}$</span> 中的 <span class="math math-inline">$0$</span>-截断 Abel 群, <span class="math math-inline">$n\geq 2$</span>. 则有<span class="link local"><a href="./生象.html" title="生象, ∞-群胚 [生象]">生象</a></span>的等价
+<span class="math math-display">$$
 \operatorname{Hom}_{\mathcal{C}}(X,\mathbf{B}^n A) \simeq \mathsf{Gerb}_{n-1}^A(\mathcal C_{/X}),
-$$
-将 $X\to\mathbf{B}^n A$ 对应到拉回 $(n-1)$-束
-$$
+$$</span>
+将 <span class="math math-inline">$X\to\mathbf{B}^n A$</span> 对应到拉回 <span class="math math-inline">$(n-1)$</span>-束
+<span class="math math-display">$$
 \begin{array}
     {ccc}
     \tilde{X} &amp; \to &amp; * \\
     \downarrow &amp; &amp; \downarrow \\
     X &amp; \to &amp; \mathbf{B}^n A.
 \end{array}
-$$
-换言之, $*\to \mathbf{B}^n A$ 是<strong>万有</strong>的 $A$ 控制的 $(n-1)$-束.</p>
-<p>特别地 (取 $0$-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span>), $X$ 的 $A$-系数<span class="link local"><a href="./上同调.html" title="上同调 [上同调]">上同调</a></span> $H^n(X,A)$ 等同于 $A$ 控制的 $(n-1)$-束的等价类.</p>
-<p><em>证明</em>. 要证的是对任意由 $A$ 控制的 $(n-1)$-束 $\tilde{X}\to X$, 存在唯一如上的拉回图.</p>
-<p>采用从局部到整体的方法. 首先, 要证明的结论关于 $X$ 是<strong>局部</strong>的; 也就是对任意<span class="link local"><a href="./意象中的满射.html" title="意象中的满射 [意象中的满射]">满射</a></span> $U\to X$, 只要结论对拉回 $(n-1)$-束 $\tilde{X}\times_X U \to U$ 成立, 就有结论对 $(n-1)$-束 $\tilde{X}\to X$ 成立.</p>
+$$</span>
+换言之, <span class="math math-inline">$*\to \mathbf{B}^n A$</span> 是<strong>万有</strong>的 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$(n-1)$</span>-束.</p>
+<p>特别地 (取 <span class="math math-inline">$0$</span>-<span class="link local"><a href="./截断性.html" title="截断性 [截断性]">截断</a></span>), <span class="math math-inline">$X$</span> 的 <span class="math math-inline">$A$</span>-系数<span class="link local"><a href="./上同调.html" title="上同调 [上同调]">上同调</a></span> <span class="math math-inline">$H^n(X,A)$</span> 等同于 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$(n-1)$</span>-束的等价类.</p>
+<p><em>证明</em>. 要证的是对任意由 <span class="math math-inline">$A$</span> 控制的 <span class="math math-inline">$(n-1)$</span>-束 <span class="math math-inline">$\tilde{X}\to X$</span>, 存在唯一如上的拉回图.</p>
+<p>采用从局部到整体的方法. 首先, 要证明的结论关于 <span class="math math-inline">$X$</span> 是<strong>局部</strong>的; 也就是对任意<span class="link local"><a href="./意象中的满射.html" title="意象中的满射 [意象中的满射]">满射</a></span> <span class="math math-inline">$U\to X$</span>, 只要结论对拉回 <span class="math math-inline">$(n-1)$</span>-束 <span class="math math-inline">$\tilde{X}\times_X U \to U$</span> 成立, 就有结论对 <span class="math math-inline">$(n-1)$</span>-束 <span class="math math-inline">$\tilde{X}\to X$</span> 成立.</p>
 <h3>扭层</h3>
-<p>(集合值的) <span class="link local"><a href="./层.html" title="拓扑空间上的层 [层]">层</a></span>可以视为平凡束的截面; 一般地, 每一个束的截面给出一种<strong>扭层</strong>的概念, 用传统的观点即一个 “粘合条件被 $2$-上圈扭过” 的层.</p>
+<p>(集合值的) <span class="link local"><a href="./层.html" title="拓扑空间上的层 [层]">层</a></span>可以视为平凡束的截面; 一般地, 每一个束的截面给出一种<strong>扭层</strong>的概念, 用传统的观点即一个 “粘合条件被 <span class="math math-inline">$2$</span>-上圈扭过” 的层.</p>
 </details></section><footer><section class="block link-list" id="backlinks"><details open><summary><header><h1>关联页面</h1></header></summary><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>Azumaya 代数 <a class="slug" href="./Azumaya代数.html">[Azumaya代数]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>平展上同调讨论班 : 非 Abel 上同调, 主齐性空间与 Brauer 群 <a class="slug" href="./EC-H1-H2.html">[EC-H1-H2]</a></h1><div class="metadata"><ul><li class="meta-item">讲义</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>Eilenberg–MacLane 对象 <a class="slug" href="./Eilenberg–MacLane空间.html">[Eilenberg–MacLane空间]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>Postnikov 塔 <a class="slug" href="./Postnikov塔.html">[Postnikov塔]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section><section class="block" data-taxon="" style="margin-bottom: 0.4em;"><header><h1><span class="taxon"></span>可逆线性范畴层 <a class="slug" href="./可逆线性范畴层.html">[可逆线性范畴层]</a></h1><div class="metadata"><ul><li class="meta-item">百科</li><li class="meta-item"><span class="link local"><a href="./SimplicialCat.html" title="单纯猫 [SimplicialCat]">SimplicialCat</a></span></li></ul></div></header></section></details></section></footer></article></div></body></html>
