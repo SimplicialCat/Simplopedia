@@ -6,16 +6,17 @@ html {
   color-scheme: light dark;
   --content-gap: 15px;
   --radius: 5px;
-  --article-max-width: 75ex;
-  --toc-max-width: 75ex;
-  --text-font-family: "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", "Noto Sans", "Droid Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --article-max-width: 90ex;
+  --toc-max-width: 90ex;
+  --text-font-family: "Inria Sans", sans-serif;
+  --kaiti-font-family: "LXGW WenKai TC", "FandolKai", "KaiTi", "SimKai", "STKaiti", "Kaiti SC", "Kaiti TC", "华文楷体", "楷体", serif;
 
   /* root font size: 16px */
-  /* 11pt; */
-  --pre-font-size: 0.917rem;
+  --pre-font-size: 1rem;
   --code-font-size: 1rem;
+  --cjk-kaiti-font-size: 1rem;
   /* If this value is not 1rem, the CJK text in Typst will not match the size of the CJK text in KaTeX. */
-  --katex-font-size: 1.15em;
+  --katex-font-size: 1em;
   --katex-frac-line-font-size: 1.25em;
   --details-h1-font-size: 1.2rem;
   /* 13pt */
@@ -48,6 +49,8 @@ html {
   --article-taxon-color: #888;
   --mark-color: rgb(255, 255, 151);
   --em-color: var(--text-color);
+
+  --alert-border-color: gray;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -86,6 +89,52 @@ html {
   cursor: pointer;
 }
 
+theme-option {
+  display: inline-block;
+}
+
+theme-option>input {
+  display: none;
+}
+
+theme-option>label {
+  color: var(--slug-color);
+}
+
+theme-option>label:hover {
+  background-color: var(--hover-color-link);
+}
+
+theme-option:has(input:checked)>label {
+  color: var(--link-color);
+}
+
+theme-option>label::before {
+  content: "[";
+  color: rgba(0, 0, 0, 0);
+}
+
+theme-option>label::after {
+  content: "]";
+  color: rgba(0, 0, 0, 0);
+}
+
+theme-option:has(input:checked)>label::before {
+  color: var(--link-color);
+}
+
+theme-option:has(input:checked)>label::after {
+  color: var(--link-color);
+}
+
+#theme-options:not(:empty)::before {
+  content: "(";
+}
+
+#theme-options:not(:empty)::after {
+  content: ")";
+}
+
 body {
   color: var(--text-color);
   font-optical-sizing: auto;
@@ -113,10 +162,7 @@ pre {
   margin-top: 0rem;
   overflow-x: auto;
   white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
-  white-space: -pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 code {
@@ -131,13 +177,15 @@ code {
   font-family: monospace;
 }
 
-em {
-  color: var(--em-color);
-}
-
 table {
   border-collapse: collapse;
   margin-bottom: 1rem;
+  display: block; 
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-collapse: separate;
+  border-spacing: 0 5px;
 }
 
 /* !forest */
@@ -233,8 +281,66 @@ section+p:empty {
   display: none;
 }
 
+em {
+  color: var(--em-color);
+  font-style: italic;
+}
+
+em span:is([lang=zh], [lang=ja], [lang=ko]) {
+  font-style: normal;
+  font-family: var(--kaiti-font-family);
+  font-size: var(--cjk-kaiti-font-size);
+}
+
 blockquote {
   font-style: italic;
+  --blockquote-cjk-font-family: var(--kaiti-font-family);
+}
+
+blockquote span:is([lang=zh], [lang=ja], [lang=ko]) {
+  font-style: normal;
+  font-family: var(--blockquote-cjk-font-family);
+  font-size: var(--cjk-kaiti-font-size);
+}
+
+/* GFM Blockquote tags: https://github.com/orgs/community/discussions/16925 */
+
+blockquote:is(.markdown-alert-note, .markdown-alert-tip, .markdown-alert-important, .markdown-alert-warning, .markdown-alert-caution) {
+  --blockquote-cjk-font-family: var(--text-font-family);
+  margin: 0.5rem 0.5rem;
+  padding: 0rem 0.5rem;
+  font-style: normal;
+  border-left: .25rem double var(--alert-border-color);
+}
+
+blockquote:is(.markdown-alert-note, .markdown-alert-tip, .markdown-alert-important, .markdown-alert-warning, .markdown-alert-caution)>p:first-child::before {
+  font-size: var(--section-details-h1-font-size);
+  font-family: monospace;
+  font-style: normal;
+  color: var(--span-taxon-color);
+  margin-right: 0.5rem;
+  display: block;
+  content: var(--alert-label);
+}
+
+blockquote.markdown-alert-note {
+  --alert-label: "[# NOTE]";
+}
+
+blockquote.markdown-alert-tip {
+  --alert-label: "[# TIP]";
+}
+
+blockquote.markdown-alert-important {
+  --alert-label: "[# IMPORTANT]";
+}
+
+blockquote.markdown-alert-warning {
+  --alert-label: "[# WARNING]";
+}
+
+blockquote.markdown-alert-caution {
+  --alert-label: "[# CAUTION]";
 }
 
 h1,
@@ -250,7 +356,6 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: normal;
   font-weight: 500;
   margin-bottom: 0;
 }
@@ -278,10 +383,6 @@ details>summary::-webkit-details-marker {
 details h1 {
   font-size: var(--details-h1-font-size);
   display: inline;
-}
-
-details>summary {
-  list-style-type: none;
 }
 
 span.taxon {
@@ -342,22 +443,10 @@ section.block.link-list>details>section.block>details {
   margin-bottom: 0.25em;
 }
 
-/* class */
-.inline-typst {
-  display: inline;
-  margin: 0 0;
-  font-size: var(--katex-font-size);
-}
-
 .block {
   padding-left: 5px;
   padding-right: 10px;
   padding-bottom: 2px;
-  border-radius: 5px;
-}
-
-.block {
-  /* width: fit-content; */
   border-radius: var(--radius);
 }
 
@@ -462,31 +551,31 @@ a {
 
 a.slug:hover,
 a.edit:hover,
+a.hash:hover,
 a.bullet:hover,
 .link:hover {
   background-color: var(--hover-color-link);
 }
 
-.link.external {
-  text-decoration: underline;
-}
-
+.link.external,
 .link.asset {
   text-decoration: underline;
 }
 
 .link.asset::before {
   content: "[F] ";
+  /* file */
 }
 
 a.link.local,
 .link.local a,
 a.slug,
-a.edit {
+a.edit,
+a.hash {
   box-shadow: none;
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .slug,
@@ -508,8 +597,8 @@ body>header {
 }
 
 @media only screen and (max-width: 1000px) {
-  html {
-    font-size: 18px;
+  :root body {
+    --code-font-size: 0.9rem;
   }
 
   figure {
@@ -596,18 +685,52 @@ nav#toc a.bullet {
   text-decoration: none;
 }
 
-.typst-text use[fill="#000000"] {
+/* markdown inline typst */
+.inline-typst {
+  display: inline;
+  margin: 0 0;
+  font-size: var(--katex-font-size);
+}
+
+/* typst html figure */
+figure:has(.auto-frame) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* typst html math block */
+.typst-block {
+  text-align: center;
+  margin: 1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.typst-block svg {
+  margin-inline: auto;
+}
+
+figure.typst-block>img {
+  max-width: none;
+}
+
+.typst-inline [fill="#000000"],
+.typst-block [fill="#000000"],
+.inline-typst [fill="#000000"] {
   fill: var(--text-color);
 }
 
-.typst-group use[fill="#000000"] {
-  fill: var(--text-color);
-}
-
-path.typst-shape[fill="#000000"] {
-  fill: var(--text-color);
-}
-
-path.typst-shape[stroke="#000000"] {
+.typst-inline [stroke="#000000"],
+.typst-block [stroke="#000000"],
+.inline-typst [stroke="#000000"] {
   stroke: var(--text-color);
 }
+
+.auto-frame [fill="#000000"] {
+  fill: var(--text-color);
+}
+
+.auto-frame [stroke="#000000"] {
+  stroke: var(--text-color);
+}
+
