@@ -32,18 +32,48 @@
   }
 
   #local-search .local-search-result {
+    position: relative;
     display: block;
     padding: 0.55em 0;
     border-bottom: 1px solid var(--slug-color);
-    color: inherit;
-    text-decoration: none;
   }
 
   #local-search .local-search-result:last-child {
     border-bottom: none;
   }
 
-  #local-search .local-search-result:hover .local-search-result-title {
+  #local-search .local-search-result-link {
+    display: block;
+    padding-right: 5em;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #local-search .local-search-result-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  #local-search .local-search-result-link:hover .local-search-result-title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #local-search .local-search-result-map {
+    position: absolute;
+    top: 0.55em;
+    right: 0;
+    z-index: 2;
+    color: var(--link-color);
+    font-size: 0.85em;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  #local-search .local-search-result-map:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }

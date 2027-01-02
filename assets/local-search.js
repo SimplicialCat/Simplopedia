@@ -92,8 +92,11 @@
   }
 
   function renderPage(page, terms, regex) {
+    const result = document.createElement("div");
+    result.className = "local-search-result";
+
     const link = document.createElement("a");
-    link.className = "local-search-result";
+    link.className = "local-search-result-link";
     link.href = page.url;
 
     const title = document.createElement("span");
@@ -108,15 +111,22 @@
       link.append(tag);
     }
 
+    const mapLink = document.createElement("a");
+    mapLink.className = "local-search-result-map";
+    mapLink.href = "./map/?node=" + encodeURIComponent(page.slug);
+    mapLink.textContent = "进入地图";
+
+    result.append(link, mapLink);
+
     const snippet = makeSnippet(page.text || "", terms);
     if (snippet) {
       const paragraph = document.createElement("p");
       paragraph.className = "local-search-result-snippet";
       appendHighlighted(paragraph, snippet, regex);
-      link.append(paragraph);
+      result.append(paragraph);
     }
 
-    return link;
+    return result;
   }
 
   function update() {
